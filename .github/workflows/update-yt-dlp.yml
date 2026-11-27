@@ -1,0 +1,144 @@
+name: Update yt-dlp Toolchain Entry
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: catalog-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  update-yt-dlp:
+    name: Refresh yt-dlp Version & SHA-256 Checksums
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout cobham-releases
+        uses: actions/checkout@v4
+
+      - name: Fetch latest yt-dlp release and SHA2-256SUMS
+        id: fetch
+        run: |
+          set -euo pipefail
+          effective_url="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/yt-dlp/yt-dlp/releases/latest)"
+          latest_tag="${effective_url##*/}"
+          if [ -z "${latest_tag}" ] || [ "${latest_tag}" = "latest" ]; then
+            echo "failed to resolve latest yt-dlp tag from ${effective_url}" >&2
+            exit 1
+          fi
+          echo "Resolved latest yt-dlp tag: ${latest_tag}"
+
+          sums_file="/tmp/yt-dlp-SHA2-256SUMS"
+          curl -fsSL -o "${sums_file}" "https://github.com/yt-dlp/yt-dlp/releases/download/${latest_tag}/SHA2-256SUMS"
+
+          export LATEST_TAG="${latest_tag}"
+          export SUMS_FILE="${sums_file}"
+          changed="$(python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["LATEST_TAG"].strip()
+          sums_path = Path(os.environ["SUMS_FILE"])
+          toolchains_path = Path("manifests/toolchains.json")
+
+          sums = {}
+          for line in sums_path.read_text(encoding="utf-8").splitlines():
+              parts = line.strip().split()
+              if len(parts) >= 2:
+                  digest, filename = parts[0].lower(), parts[1].lstrip("*")
+                  if re.fullmatch(r"[0-9a-f]{64}", digest):
+                      sums[filename] = digest
+
+          required_assets = {
+              "linux-amd64": ("yt-dlp_linux", "yt-dlp"),
+              "windows-amd64": ("yt-dlp.exe", "yt-dlp.exe"),
+              "darwin-arm64": ("yt-dlp_macos", "yt-dlp"),
+              "darwin-amd64": ("yt-dlp_macos", "yt-dlp"),
+          }
+          for plat, (asset_name, _) in required_assets.items():
+              if asset_name not in sums:
+                  raise SystemExit(f"missing {asset_name} in SHA2-256SUMS for yt-dlp {tag}")
+
+          data = json.loads(toolchains_path.read_text(encoding="utf-8"))
+          sidecars = data.setdefault("sidecars", {})
+          current = sidecars.get("yt-dlp") or {}
+
+          new_entry = {
+              "version": tag,
+              "binary_name": "yt-dlp",
+              "license": current.get("license", "Unlicense"),
+              "homepage": current.get("homepage", "https://github.com/yt-dlp/yt-dlp"),
+              "artifacts": {
+                  plat: {
+                      "url": f"https://github.com/yt-dlp/yt-dlp/releases/download/{tag}/{asset_name}",
+                      "sha256": sums[asset_name],
+                      "archive_type": "raw",
+                      "binary_name": bin_name,
+                  }
+                  for plat, (asset_name, bin_name) in required_assets.items()
+              },
+          }
+
+          if current == new_entry:
+              print("false")
+          else:
+              sidecars["yt-dlp"] = new_entry
+              toolchains_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+              print("true")
+          PY
+          )"
+          echo "changed=${changed}" >> "$GITHUB_OUTPUT"
+          echo "tag=${latest_tag}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate updated manifests with catalog-gen
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/catalog-tools
+          gh release download catalog-tools \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pattern "catalog-gen-linux-amd64" \
+            --pattern "catalog-gen-linux-amd64.sha256" \
+            --dir /tmp/catalog-tools
+          (cd /tmp/catalog-tools && sha256sum -c catalog-gen-linux-amd64.sha256)
+          chmod 0755 /tmp/catalog-tools/catalog-gen-linux-amd64
+          /tmp/catalog-tools/catalog-gen-linux-amd64 --manifests-dir manifests --channel stable --out /tmp/validate-stable.json
+          /tmp/catalog-tools/catalog-gen-linux-amd64 --manifests-dir manifests --channel beta --out /tmp/validate-beta.json
+
+      - name: Commit updated toolchains.json and trigger publish-catalog
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.COBHAM_RELEASE_PAT || github.token }}
+          YTDLP_TAG: ${{ steps.fetch.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifests/toolchains.json
+          git commit -m "chore(toolchains): bump yt-dlp to ${YTDLP_TAG}"
+          pushed=0
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              pushed=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "${pushed}" -ne 1 ]; then
+            echo "Failed to push yt-dlp update after rebase retries." >&2
+            exit 1
+          fi
+          gh workflow run publish-catalog.yml \
+            --repo "${GITHUB_REPOSITORY}" \
+            --ref "${GITHUB_REF_NAME}" \
+            -f reason="yt-dlp-${YTDLP_TAG}"

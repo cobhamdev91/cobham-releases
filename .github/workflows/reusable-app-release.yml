@@ -1,0 +1,743 @@
+name: Reusable Cobham App Release
+
+on:
+  workflow_call:
+    inputs:
+      app_dir:
+        description: "Relative path to the application root containing cobham-app.json"
+        required: false
+        type: string
+        default: "."
+      frontend_pm:
+        description: "Frontend package manager: bun | npm | pnpm"
+        required: false
+        type: string
+        default: "bun"
+      release_notes_vi:
+        description: "Optional Vietnamese release notes"
+        required: false
+        type: string
+        default: ""
+      release_notes_en:
+        description: "Optional English release notes"
+        required: false
+        type: string
+        default: ""
+      run_tests:
+        description: "Run Go, frontend, and Python test suites before building"
+        required: false
+        type: boolean
+        default: true
+      release_repo:
+        description: "Public distribution repository (owner/name)"
+        required: false
+        type: string
+        default: "cobhamdev91/cobham-releases"
+    secrets:
+      COBHAM_RELEASE_PAT:
+        description: "Fine-grained PAT with contents:write + actions:write on cobham-releases"
+        required: true
+
+jobs:
+  prepare:
+    name: Inspect Manifest & Run Tests
+    runs-on: ubuntu-24.04
+    outputs:
+      app_id: ${{ steps.meta.outputs.app_id }}
+      version: ${{ steps.meta.outputs.version }}
+      channel: ${{ steps.meta.outputs.channel }}
+      release_tag: ${{ steps.meta.outputs.release_tag }}
+      app_dir: ${{ steps.meta.outputs.app_dir }}
+      frontend_pm: ${{ steps.meta.outputs.frontend_pm }}
+      python_project_dir: ${{ steps.meta.outputs.python_project_dir }}
+      matrix_json: ${{ steps.meta.outputs.matrix_json }}
+      manifest_b64: ${{ steps.meta.outputs.manifest_b64 }}
+    steps:
+      - name: Checkout application repository
+        uses: actions/checkout@v4
+
+      - name: Validate inputs and cobham-app.json
+        id: meta
+        env:
+          INPUT_APP_DIR: ${{ inputs.app_dir }}
+          INPUT_FRONTEND_PM: ${{ inputs.frontend_pm }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_REF_TYPE: ${{ github.ref_type }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          app_dir_raw = (os.environ.get("INPUT_APP_DIR") or ".").strip()
+          if not app_dir_raw or app_dir_raw.startswith("/") or "\\" in app_dir_raw or ".." in Path(app_dir_raw).parts:
+              raise SystemExit(f"invalid app_dir: {app_dir_raw!r}")
+          app_dir = Path(app_dir_raw)
+
+          pm = (os.environ.get("INPUT_FRONTEND_PM") or "bun").strip().lower()
+          if pm not in ("bun", "npm", "pnpm"):
+              raise SystemExit(f"unsupported frontend_pm: {pm!r} (expected bun | npm | pnpm)")
+
+          manifest_path = app_dir / "cobham-app.json"
+          if not manifest_path.is_file():
+              raise SystemExit(f"missing manifest: {manifest_path}")
+
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          app_id = str(manifest.get("id", "")).strip()
+          version = str(manifest.get("version", "")).strip()
+          if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", app_id) or ".." in app_id:
+              raise SystemExit(f"invalid manifest id: {app_id!r}")
+          if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", version) or ".." in version:
+              raise SystemExit(f"invalid manifest version: {version!r}")
+
+          if os.environ.get("GITHUB_REF_TYPE") == "tag":
+              ref_name = os.environ.get("GITHUB_REF_NAME", "")
+              if ref_name.startswith("v"):
+                  tag_ver = ref_name[1:]
+                  if tag_ver != version:
+                      raise SystemExit(f"git tag {ref_name!r} does not match cobham-app.json version {version!r}")
+
+          entrypoints = manifest.get("entrypoints") or {}
+          if not isinstance(entrypoints, dict) or not entrypoints:
+              raise SystemExit("cobham-app.json must define non-empty entrypoints")
+
+          for k, v in entrypoints.items():
+              if not v or v.startswith("/") or "\\" in v or ".." in Path(v).parts:
+                  raise SystemExit(f"unsafe entrypoint for {k}: {v!r}")
+
+          python_spec = manifest.get("python") or {}
+          py_dir = ""
+          if isinstance(python_spec, dict):
+              py_dir = str(python_spec.get("project_dir") or "").strip()
+              if not py_dir and (bool(python_spec.get("required")) or len(manifest.get("addons") or []) > 0):
+                  py_dir = "."
+          if py_dir:
+              if py_dir.startswith("/") or "\\" in py_dir or ".." in Path(py_dir).parts:
+                  raise SystemExit(f"unsafe python.project_dir: {py_dir!r}")
+              if not (app_dir / py_dir / "pyproject.toml").is_file():
+                  raise SystemExit(f"missing pyproject.toml in {app_dir / py_dir}")
+              if not (app_dir / py_dir / "uv.lock").is_file():
+                  raise SystemExit(f"missing uv.lock in {app_dir / py_dir}")
+
+          core_pre = version.split("+", 1)[0]
+          channel = "beta" if "-" in core_pre else "stable"
+
+          target_specs = [
+              {
+                  "platform_key": "windows-amd64",
+                  "runner": "windows-latest",
+                  "wails_platform": "windows/amd64",
+                  "tags": "",
+                  "goos": "windows",
+                  "goarch": "amd64",
+                  "candidates": ["windows-amd64", "windows", "default"],
+              },
+              {
+                  "platform_key": "linux-amd64-webkit41",
+                  "runner": "ubuntu-24.04",
+                  "wails_platform": "linux/amd64",
+                  "tags": "webkit2_41",
+                  "webkit_pkg": "libwebkit2gtk-4.1-dev",
+                  "goos": "linux",
+                  "goarch": "amd64",
+                  "candidates": ["linux-amd64-webkit41", "linux-amd64", "linux", "default"],
+              },
+              {
+                  "platform_key": "linux-amd64-webkit40",
+                  "runner": "ubuntu-22.04",
+                  "wails_platform": "linux/amd64",
+                  "tags": "webkit2_40",
+                  "webkit_pkg": "libwebkit2gtk-4.0-dev",
+                  "goos": "linux",
+                  "goarch": "amd64",
+                  "candidates": ["linux-amd64-webkit40", "linux-amd64", "linux", "default"],
+              },
+              {
+                  "platform_key": "darwin-arm64",
+                  "runner": "macos-latest",
+                  "wails_platform": "darwin/arm64",
+                  "tags": "",
+                  "goos": "darwin",
+                  "goarch": "arm64",
+                  "candidates": ["darwin-arm64", "darwin", "default"],
+              },
+              {
+                  "platform_key": "darwin-amd64",
+                  "runner": "macos-latest",
+                  "wails_platform": "darwin/amd64",
+                  "tags": "",
+                  "goos": "darwin",
+                  "goarch": "amd64",
+                  "candidates": ["darwin-amd64", "darwin", "default"],
+              },
+          ]
+
+          matrix_items = []
+          for spec in target_specs:
+              rel_entry = ""
+              for cand in spec["candidates"]:
+                  val = entrypoints.get(cand, "")
+                  if isinstance(val, str) and val.strip():
+                      rel_entry = val.strip()
+                      break
+              if rel_entry:
+                  item = dict(spec)
+                  item.pop("candidates", None)
+                  item["entrypoint"] = rel_entry
+                  matrix_items.append(item)
+
+          if not matrix_items:
+              raise SystemExit("no supported platform entrypoints found in cobham-app.json")
+
+          encoded_manifest = base64.b64encode(json.dumps(manifest, separators=(",", ":")).encode("utf-8")).decode("ascii")
+          out_path = Path(os.environ["GITHUB_OUTPUT"])
+          with out_path.open("a", encoding="utf-8") as fh:
+              fh.write(f"app_id={app_id}\n")
+              fh.write(f"version={version}\n")
+              fh.write(f"channel={channel}\n")
+              fh.write(f"release_tag={app_id}-v{version}\n")
+              fh.write(f"app_dir={app_dir_raw}\n")
+              fh.write(f"frontend_pm={pm}\n")
+              fh.write(f"python_project_dir={py_dir}\n")
+              fh.write(f"matrix_json={json.dumps(matrix_items)}\n")
+              fh.write(f"manifest_b64={encoded_manifest}\n")
+          PY
+
+      - name: Set up Go
+        if: inputs.run_tests
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ steps.meta.outputs.app_dir }}/go.mod
+          cache: true
+
+      - name: Set up Bun
+        if: inputs.run_tests && steps.meta.outputs.frontend_pm == 'bun'
+        uses: oven-sh/setup-bun@v2
+
+      - name: Set up Node.js
+        if: inputs.run_tests && steps.meta.outputs.frontend_pm != 'bun'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up pnpm
+        if: inputs.run_tests && steps.meta.outputs.frontend_pm == 'pnpm'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up uv
+        if: inputs.run_tests && steps.meta.outputs.python_project_dir != ''
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Linux test dependencies
+        if: inputs.run_tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-3-dev \
+            libwebkit2gtk-4.1-dev
+
+      - name: Run frontend typecheck and unit tests
+        if: inputs.run_tests
+        working-directory: ${{ steps.meta.outputs.app_dir }}/frontend
+        env:
+          FRONTEND_PM: ${{ steps.meta.outputs.frontend_pm }}
+        run: |
+          set -euo pipefail
+          has_script() {
+            python3 - "$1" <<'PY'
+          import json, sys
+          from pathlib import Path
+          pkg = json.loads(Path("package.json").read_text(encoding="utf-8"))
+          raise SystemExit(0 if sys.argv[1] in (pkg.get("scripts") or {}) else 1)
+          PY
+          }
+
+          case "${FRONTEND_PM}" in
+            bun)
+              bun install --frozen-lockfile
+              if has_script typecheck; then bun run typecheck; fi
+              if has_script test; then bun run test; elif [ -d tests ] || [ -d src/__tests__ ]; then bun test; fi
+              ;;
+            npm)
+              npm ci
+              if has_script typecheck; then npm run typecheck; fi
+              if has_script test; then npm test; fi
+              ;;
+            pnpm)
+              pnpm install --frozen-lockfile
+              if has_script typecheck; then pnpm run typecheck; fi
+              if has_script test; then pnpm test; fi
+              ;;
+          esac
+
+      - name: Run Go tests with race detector
+        if: inputs.run_tests
+        working-directory: ${{ steps.meta.outputs.app_dir }}
+        run: |
+          set -euo pipefail
+          if [ ! -f frontend/dist/index.html ]; then
+            mkdir -p frontend/dist
+            printf '<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>\n' > frontend/dist/index.html
+          fi
+          if grep -q "github.com/wailsapp/wails/v2" go.mod; then
+            go test -tags webkit2_41 -race -count=1 ./...
+          else
+            go test -race -count=1 ./...
+          fi
+
+      - name: Run Python project checks (when present)
+        if: inputs.run_tests && steps.meta.outputs.python_project_dir != ''
+        working-directory: ${{ steps.meta.outputs.app_dir }}/${{ steps.meta.outputs.python_project_dir }}
+        run: |
+          set -euo pipefail
+          if python3 -c 'import tomllib, pathlib; d=tomllib.loads(pathlib.Path("pyproject.toml").read_text()); raise SystemExit(0 if "dev" in d.get("dependency-groups", {}) else 1)'; then
+            uv sync --frozen --group dev
+            if uv run --group dev python -c "import pytest" >/dev/null 2>&1; then
+              uv run --group dev pytest
+            fi
+          else
+            uv sync --frozen
+          fi
+
+  build:
+    name: Build (${{ matrix.platform_key }})
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.prepare.outputs.matrix_json) }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout application repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ needs.prepare.outputs.app_dir }}/go.mod
+          cache: true
+
+      - name: Set up Bun
+        if: needs.prepare.outputs.frontend_pm == 'bun'
+        uses: oven-sh/setup-bun@v2
+
+      - name: Set up Node.js
+        if: needs.prepare.outputs.frontend_pm != 'bun'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up pnpm
+        if: needs.prepare.outputs.frontend_pm == 'pnpm'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Install Linux build dependencies
+        if: matrix.goos == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-3-dev \
+            ${{ matrix.webkit_pkg }} \
+            zstd
+
+      - name: Install Windows MinGW-w64 & zstd
+        if: matrix.goos == 'windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
+            foreach ($dir in @("C:\msys64\mingw64\bin", "C:\ProgramData\mingw64\mingw64\bin", "C:\mingw64\bin")) {
+              if (Test-Path -LiteralPath (Join-Path $dir "gcc.exe")) {
+                Add-Content -Path $env:GITHUB_PATH -Value $dir
+                $env:PATH = "$dir;$env:PATH"
+                break
+              }
+            }
+          }
+          if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
+            choco install mingw -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "choco install mingw failed ($LASTEXITCODE)" }
+            if (Test-Path -LiteralPath "C:\ProgramData\mingw64\mingw64\bin\gcc.exe") {
+              Add-Content -Path $env:GITHUB_PATH -Value "C:\ProgramData\mingw64\mingw64\bin"
+            }
+          }
+          if (-not (Get-Command zstd -ErrorAction SilentlyContinue)) {
+            choco install zstandard -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "choco install zstandard failed ($LASTEXITCODE)" }
+          }
+          zstd --version | Out-Null
+
+      - name: Install macOS zstd
+        if: matrix.goos == 'darwin'
+        run: brew install zstd
+
+      - name: Install Wails CLI v2.17.1
+        shell: bash
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+
+      - name: Install and build frontend
+        working-directory: ${{ needs.prepare.outputs.app_dir }}/frontend
+        shell: bash
+        env:
+          FRONTEND_PM: ${{ needs.prepare.outputs.frontend_pm }}
+        run: |
+          set -euo pipefail
+          case "${FRONTEND_PM}" in
+            bun)
+              bun install --frozen-lockfile
+              bun run build
+              ;;
+            npm)
+              npm ci
+              npm run build
+              ;;
+            pnpm)
+              pnpm install --frozen-lockfile
+              pnpm run build
+              ;;
+          esac
+
+      - name: Build GUI binary, companion binaries, and package .tar.zst
+        working-directory: ${{ needs.prepare.outputs.app_dir }}
+        shell: bash
+        env:
+          APP_ID: ${{ needs.prepare.outputs.app_id }}
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+          PLATFORM_KEY: ${{ matrix.platform_key }}
+          WAILS_PLATFORM: ${{ matrix.wails_platform }}
+          BUILD_TAGS: ${{ matrix.tags }}
+          ENTRYPOINT_REL: ${{ matrix.entrypoint }}
+          TARGET_GOOS: ${{ matrix.goos }}
+          TARGET_GOARCH: ${{ matrix.goarch }}
+        run: |
+          set -euo pipefail
+          WAILS_ARGS=(build -clean -s -platform "${WAILS_PLATFORM}" -ldflags "-X main.hubAppVersion=${APP_VERSION}")
+          if [ -n "${BUILD_TAGS}" ]; then
+            WAILS_ARGS+=(-tags "${BUILD_TAGS}")
+          fi
+          wails "${WAILS_ARGS[@]}"
+
+          STAGE_BASE="${RUNNER_TEMP:-/tmp}"
+          if command -v cygpath >/dev/null 2>&1; then
+            STAGE_BASE="$(cygpath -m "${STAGE_BASE}")"
+          fi
+          STAGE_DIR="${STAGE_BASE%/}/cobham-stage-${PLATFORM_KEY}"
+          rm -rf "${STAGE_DIR}"
+          mkdir -p "${STAGE_DIR}"
+          trap 'rm -rf "${STAGE_DIR}"' EXIT
+
+          export STAGE_DIR
+          python3 - <<'PY'
+          import json
+          import os
+          import plistlib
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          stage = Path(os.environ["STAGE_DIR"])
+          manifest = json.loads(Path("cobham-app.json").read_text(encoding="utf-8"))
+          entrypoint_rel = os.environ["ENTRYPOINT_REL"].replace("\\", "/").lstrip("./")
+          target_goos = os.environ["TARGET_GOOS"]
+          target_goarch = os.environ["TARGET_GOARCH"]
+
+          shutil.copy2("cobham-app.json", stage / "cobham-app.json")
+
+          # Locate Wails build output (.app bundle on macOS, executable binary on Windows/Linux).
+          build_bin_dir = Path("build/bin")
+          wails_cfg = {}
+          if Path("wails.json").is_file():
+              wails_cfg = json.loads(Path("wails.json").read_text(encoding="utf-8"))
+
+          out_filename = str(wails_cfg.get("outputfilename") or manifest.get("id") or "").strip()
+
+          if target_goos == "darwin" and ".app/" in entrypoint_rel:
+              bundle_rel = entrypoint_rel.split(".app/", 1)[0] + ".app"
+              app_bundles = sorted(build_bin_dir.glob("*.app"))
+              if not app_bundles:
+                  raise SystemExit("no .app bundle produced in build/bin")
+              src_bundle = app_bundles[0]
+              dst_bundle = stage / bundle_rel
+              dst_bundle.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copytree(src_bundle, dst_bundle, symlinks=True)
+              bin_dest = stage / entrypoint_rel
+              macos_dir = dst_bundle / "Contents" / "MacOS"
+              info_plist = dst_bundle / "Contents" / "Info.plist"
+              plist_data = None
+              if info_plist.is_file():
+                  with info_plist.open("rb") as fh:
+                      plist_data = plistlib.load(fh)
+              if not bin_dest.is_file():
+                  orig_name = str((plist_data or {}).get("CFBundleExecutable") or "").strip()
+                  src_exe = (macos_dir / orig_name) if orig_name and (macos_dir / orig_name).is_file() else None
+                  if src_exe is None:
+                      candidates = sorted(p for p in macos_dir.iterdir() if p.is_file())
+                      if not candidates:
+                          raise SystemExit(f"missing executable inside {macos_dir}")
+                      src_exe = candidates[0]
+                  bin_dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.move(str(src_exe), str(bin_dest))
+              if plist_data is not None and bin_dest.parent == macos_dir and plist_data.get("CFBundleExecutable") != bin_dest.name:
+                  plist_data["CFBundleExecutable"] = bin_dest.name
+                  with info_plist.open("wb") as fh:
+                      plistlib.dump(plist_data, fh)
+              bin_dest.chmod(0o755)
+              companion_dir = macos_dir
+          else:
+              candidates = []
+              if out_filename:
+                  suffix = ".exe" if target_goos == "windows" else ""
+                  if (build_bin_dir / f"{out_filename}{suffix}").is_file():
+                      candidates.append(build_bin_dir / f"{out_filename}{suffix}")
+                  elif (build_bin_dir / out_filename).is_file():
+                      candidates.append(build_bin_dir / out_filename)
+              if not candidates:
+                  candidates = [p for p in sorted(build_bin_dir.iterdir()) if p.is_file()]
+              if not candidates:
+                  raise SystemExit("no Wails binary produced in build/bin")
+              dst_entry = stage / entrypoint_rel
+              dst_entry.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(candidates[0], dst_entry)
+              if target_goos != "windows":
+                  dst_entry.chmod(0o755)
+              companion_dir = dst_entry.parent
+
+          # Build declared companion_binaries alongside the GUI binary.
+          env = os.environ.copy()
+          env["GOOS"] = target_goos
+          env["GOARCH"] = target_goarch
+          for comp in manifest.get("companion_binaries") or []:
+              comp_str = str(comp).strip()
+              if not comp_str:
+                  continue
+              name = Path(comp_str).name
+              if target_goos == "windows" and not name.lower().endswith(".exe"):
+                  name += ".exe"
+              out_bin = companion_dir / name
+              out_bin.parent.mkdir(parents=True, exist_ok=True)
+              subprocess.run(
+                  ["go", "build", "-trimpath", "-ldflags=-s -w", "-o", str(out_bin), comp_str],
+                  check=True,
+                  env=env,
+              )
+              if target_goos != "windows":
+                  out_bin.chmod(0o755)
+              if target_goos == "darwin":
+                  root_copy = stage / Path(comp_str).name
+                  if not root_copy.exists():
+                      shutil.copy2(out_bin, root_copy)
+                      root_copy.chmod(0o755)
+
+          # Copy declared icon asset if present.
+          icon_rel = str(manifest.get("icon") or "").strip().replace("\\", "/")
+          if icon_rel:
+              dst_icon = stage / icon_rel
+              dst_icon.parent.mkdir(parents=True, exist_ok=True)
+              if Path(icon_rel).is_file():
+                  shutil.copy2(icon_rel, dst_icon)
+              elif Path("build/appicon.png").is_file() and icon_rel.lower().endswith(".png"):
+                  shutil.copy2("build/appicon.png", dst_icon)
+              elif Path("build/windows/icon.ico").is_file() and icon_rel.lower().endswith(".ico"):
+                  shutil.copy2("build/windows/icon.ico", dst_icon)
+
+          # Copy clean Python project_dir excluding ephemeral caches, virtualenvs, and tests.
+          py_spec = manifest.get("python") or {}
+          py_dir = ""
+          if isinstance(py_spec, dict):
+              py_dir = str(py_spec.get("project_dir") or "").strip().replace("\\", "/")
+              if not py_dir and (bool(py_spec.get("required")) or len(manifest.get("addons") or []) > 0):
+                  py_dir = "."
+          if py_dir:
+              src_py = Path(py_dir)
+              repo_root = Path(".").resolve()
+              is_repo_root = src_py.resolve() == repo_root
+              dst_py = stage if is_repo_root else (stage / py_dir)
+              excluded_dirs = {
+                  ".venv", "venv", ".uv-cache", "__pycache__", ".pytest_cache",
+                  ".ruff_cache", ".mypy_cache", ".git", ".github", ".worktrees",
+                  ".superpowers", "tests", "test", ".tox",
+              }
+              root_excluded_dirs = excluded_dirs | {
+                  "node_modules", "frontend", "build", "dist", "bin", "cmd",
+                  "internal", "pkg", "contexts", "docs", "scripts",
+              }
+              excluded_files = {".DS_Store", "Thumbs.db", "go.mod", "go.sum", "wails.json", "Makefile"}
+
+              def ignore_common(_dir: str, names: list[str]) -> set[str]:
+                  ignored = set()
+                  for n in names:
+                      if (
+                          n in excluded_dirs
+                          or n in excluded_files
+                          or n.startswith(".cobham-stage-")
+                          or n.endswith((".pyc", ".pyo", ".go", ".test", ".out"))
+                      ):
+                          ignored.add(n)
+                  return ignored
+
+              if is_repo_root:
+                  # Copy strictly Python worker files and Python package directories from repo root.
+                  for item in sorted(src_py.iterdir()):
+                      name = item.name
+                      if name.startswith(".cobham-stage-") or name in excluded_files:
+                          continue
+                      if item.is_file():
+                          if (
+                              name in {"pyproject.toml", "uv.lock", ".python-version"}
+                              or name.startswith(("README", "LICENSE"))
+                              or name.endswith((".py", ".pyi"))
+                          ):
+                              shutil.copy2(item, dst_py / name)
+                      elif item.is_dir() and name not in root_excluded_dirs:
+                          has_py = False
+                          for _root, dirs, files in os.walk(item):
+                              dirs[:] = [d for d in dirs if d not in excluded_dirs and not d.startswith(".cobham-stage-")]
+                              if any(f.endswith((".py", ".pyi")) for f in files):
+                                  has_py = True
+                                  break
+                          if has_py or name == "src":
+                              shutil.copytree(item, dst_py / name, dirs_exist_ok=True, ignore=ignore_common)
+              else:
+                  shutil.copytree(src_py, dst_py, dirs_exist_ok=True, ignore=ignore_common)
+          PY
+
+          mkdir -p dist
+          ARCHIVE_NAME="${APP_ID}-${APP_VERSION}-${PLATFORM_KEY}.tar.zst"
+          (cd "${STAGE_DIR}" && tar -cf - .) | zstd -q -T0 -o "dist/${ARCHIVE_NAME}"
+
+      - name: Upload built platform archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.platform_key }}
+          path: ${{ needs.prepare.outputs.app_dir }}/dist/*.tar.zst
+
+  publish:
+    name: Publish Release & Dispatch Catalog Update
+    needs:
+      - prepare
+      - build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download platform archives
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Compute SHA-256 sums and build release manifest
+        id: pkg
+        env:
+          APP_ID: ${{ needs.prepare.outputs.app_id }}
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+          CHANNEL: ${{ needs.prepare.outputs.channel }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+          RELEASE_REPO: ${{ inputs.release_repo }}
+          NOTES_VI: ${{ inputs.release_notes_vi }}
+          NOTES_EN: ${{ inputs.release_notes_en }}
+          MANIFEST_B64: ${{ needs.prepare.outputs.manifest_b64 }}
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum *.tar.zst > SHA256SUMS
+          python3 - <<'PY'
+          import base64
+          import datetime
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          app_id = os.environ["APP_ID"]
+          version = os.environ["APP_VERSION"]
+          channel = os.environ["CHANNEL"]
+          release_tag = os.environ["RELEASE_TAG"]
+          release_repo = os.environ["RELEASE_REPO"]
+          manifest = json.loads(base64.b64decode(os.environ["MANIFEST_B64"]).decode("utf-8"))
+
+          prefix = f"{app_id}-{version}-"
+          suffix = ".tar.zst"
+          artifacts = {}
+          for path in sorted(Path(".").glob(f"{prefix}*{suffix}")):
+              plat = path.name[len(prefix):-len(suffix)]
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              artifacts[plat] = {
+                  "url": f"https://github.com/{release_repo}/releases/download/{release_tag}/{path.name}",
+                  "sha256": digest,
+                  "size_bytes": path.stat().st_size,
+                  "archive_type": "tar.zst",
+              }
+
+          if not artifacts:
+              raise SystemExit("no built platform archives found to publish")
+
+          release_doc = {
+              "manifest": manifest,
+              "published_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "release_notes": {
+                  "vi": os.environ.get("NOTES_VI", ""),
+                  "en": os.environ.get("NOTES_EN", ""),
+              },
+              "artifacts": artifacts,
+          }
+          dispatch_payload = {
+              "event_type": "catalog-update",
+              "client_payload": {
+                  "kind": "app",
+                  "app_id": app_id,
+                  "channel": channel,
+                  "release": release_doc,
+              },
+          }
+          Path("/tmp/catalog-dispatch.json").write_text(json.dumps(dispatch_payload), encoding="utf-8")
+          PY
+
+      - name: Upload assets to cobham-releases
+        env:
+          GH_TOKEN: ${{ secrets.COBHAM_RELEASE_PAT }}
+          RELEASE_REPO: ${{ inputs.release_repo }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+          APP_ID: ${{ needs.prepare.outputs.app_id }}
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+          CHANNEL: ${{ needs.prepare.outputs.channel }}
+        run: |
+          set -euo pipefail
+          if gh release view "${RELEASE_TAG}" --repo "${RELEASE_REPO}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" \
+              --repo "${RELEASE_REPO}" \
+              --clobber \
+              dist/*.tar.zst \
+              dist/SHA256SUMS
+          else
+            CREATE_ARGS=(
+              release create "${RELEASE_TAG}"
+              --repo "${RELEASE_REPO}"
+              --title "${APP_ID} v${APP_VERSION}"
+              --notes "Automated release of ${APP_ID} v${APP_VERSION} (${CHANNEL} channel)."
+            )
+            if [ "${CHANNEL}" = "beta" ]; then
+              CREATE_ARGS+=(--prerelease)
+            fi
+            gh "${CREATE_ARGS[@]}" dist/*.tar.zst dist/SHA256SUMS
+          fi
+
+      - name: Dispatch catalog-update to cobham-releases
+        env:
+          GH_TOKEN: ${{ secrets.COBHAM_RELEASE_PAT }}
+          RELEASE_REPO: ${{ inputs.release_repo }}
+        run: |
+          set -euo pipefail
+          gh api \
+            --method POST \
+            "repos/${RELEASE_REPO}/dispatches" \
+            --input /tmp/catalog-dispatch.json

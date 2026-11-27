@@ -1,0 +1,195 @@
+name: Publish Catalog
+
+on:
+  repository_dispatch:
+    types:
+      - catalog-update
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Optional trigger reason for audit logs"
+        required: false
+        default: "manual"
+
+concurrency:
+  group: catalog-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Compile and Publish Static Catalogs
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout cobham-releases
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download and verify catalog-gen-linux-amd64
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/catalog-tools
+          gh release download catalog-tools \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pattern "catalog-gen-linux-amd64" \
+            --pattern "catalog-gen-linux-amd64.sha256" \
+            --dir /tmp/catalog-tools
+          (cd /tmp/catalog-tools && sha256sum -c catalog-gen-linux-amd64.sha256)
+          chmod 0755 /tmp/catalog-tools/catalog-gen-linux-amd64
+
+      - name: Apply catalog-update dispatch payload
+        if: github.event_name == 'repository_dispatch'
+        env:
+          PAYLOAD_JSON: ${{ toJson(github.event.client_payload) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          raw = os.environ.get("PAYLOAD_JSON", "{}")
+          payload = json.loads(raw or "{}")
+          if not payload:
+              raise SystemExit("empty repository_dispatch client_payload")
+
+          def is_safe_token(value: str) -> bool:
+              return bool(value) and ".." not in value and bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value))
+
+          def resolve_channel(version: str, explicit: str) -> str:
+              ch = (explicit or "").strip().lower()
+              if ch in ("stable", "beta"):
+                  return ch
+              core_and_pre = version.split("+", 1)[0]
+              return "beta" if "-" in core_and_pre else "stable"
+
+          kind = (payload.get("kind") or "").strip().lower()
+          if not kind:
+              if "hub" in payload:
+                  kind = "hub"
+              elif "release" in payload:
+                  kind = "app"
+              elif "toolchains" in payload:
+                  kind = "toolchains"
+
+          manifests_dir = Path("manifests")
+          manifests_dir.mkdir(parents=True, exist_ok=True)
+
+          if kind == "hub":
+              hub = payload.get("hub")
+              if not isinstance(hub, dict):
+                  raise SystemExit("hub payload missing 'hub' object")
+              version = str(hub.get("version", "")).strip()
+              if not version:
+                  raise SystemExit("hub payload missing version")
+              channel = resolve_channel(version, str(payload.get("channel", "")))
+              target_name = "hub-beta.json" if channel == "beta" else "hub.json"
+              target_path = manifests_dir / target_name
+              target_path.write_text(json.dumps(hub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+              print(f"Updated {target_path} for Cobham Hub {version} ({channel})")
+          elif kind == "app":
+              app_id = str(payload.get("app_id", "")).strip()
+              release = payload.get("release")
+              if not isinstance(release, dict):
+                  raise SystemExit("app payload missing 'release' object")
+              manifest = release.get("manifest") or {}
+              if not app_id:
+                  app_id = str(manifest.get("id", "")).strip()
+              if not is_safe_token(app_id):
+                  raise SystemExit(f"unsafe app_id: {app_id!r}")
+              if str(manifest.get("id", "")).strip() != app_id:
+                  raise SystemExit(f"manifest.id {manifest.get('id')!r} does not match app_id {app_id!r}")
+              version = str(manifest.get("version", "")).strip()
+              if not version:
+                  raise SystemExit("release manifest missing version")
+              channel = resolve_channel(version, str(payload.get("channel", "")))
+              channel_dir = manifests_dir / channel
+              channel_dir.mkdir(parents=True, exist_ok=True)
+              target_path = channel_dir / f"{app_id}.json"
+              target_path.write_text(json.dumps(release, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+              print(f"Updated {target_path} for {app_id} {version} ({channel})")
+          elif kind == "toolchains":
+              print("Recompiling catalogs from existing manifests/toolchains.json")
+          else:
+              raise SystemExit(f"unsupported catalog-update kind: {kind!r}")
+          PY
+
+      - name: Compile, commit updated manifests, and keep catalogs aligned on rebase
+        run: |
+          set -euo pipefail
+          compile_catalogs() {
+            /tmp/catalog-tools/catalog-gen-linux-amd64 \
+              --manifests-dir manifests \
+              --channel stable \
+              --out /tmp/catalog-stable.json
+            /tmp/catalog-tools/catalog-gen-linux-amd64 \
+              --manifests-dir manifests \
+              --channel beta \
+              --out /tmp/catalog-beta.json
+          }
+
+          compile_catalogs
+
+          if [ -n "$(git status --porcelain manifests/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add manifests/
+            git commit -m "chore(catalog): update release manifests"
+            pushed=0
+            for attempt in 1 2 3; do
+              before_parent="$(git rev-parse HEAD~1)"
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+              after_parent="$(git rev-parse HEAD~1)"
+              if [ "${before_parent}" != "${after_parent}" ]; then
+                compile_catalogs
+              fi
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                pushed=1
+                break
+              fi
+              sleep 2
+            done
+            if [ "${pushed}" -ne 1 ]; then
+              echo "Failed to push manifest commit after rebase retries." >&2
+              exit 1
+            fi
+          else
+            before_head="$(git rev-parse HEAD)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            after_head="$(git rev-parse HEAD)"
+            if [ "${before_head}" != "${after_head}" ]; then
+              compile_catalogs
+            fi
+          fi
+
+      - name: Upload catalog.json atomically to catalog-stable and catalog-beta releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for ch in stable beta; do
+            tag="catalog-${ch}"
+            stage_dir="$(mktemp -d)"
+            cp "/tmp/catalog-${ch}.json" "${stage_dir}/catalog.json"
+            (cd "${stage_dir}" && sha256sum catalog.json > SHA256SUMS)
+            if gh release view "${tag}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+              gh release upload "${tag}" \
+                --repo "${GITHUB_REPOSITORY}" \
+                --clobber \
+                "${stage_dir}/catalog.json" \
+                "${stage_dir}/SHA256SUMS"
+            else
+              gh release create "${tag}" \
+                --repo "${GITHUB_REPOSITORY}" \
+                --title "Cobham Catalog (${ch})" \
+                --notes "Automated static ${ch} channel catalog for Cobham Hub." \
+                "${stage_dir}/catalog.json" \
+                "${stage_dir}/SHA256SUMS"
+            fi
+            rm -rf "${stage_dir}"
+          done

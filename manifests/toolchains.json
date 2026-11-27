@@ -1,0 +1,294 @@
+{
+  "uv": {
+    "version": "0.13.10",
+    "binary_name": "uv",
+    "license": "Apache-2.0 OR MIT",
+    "homepage": "https://github.com/astral-sh/uv",
+    "artifacts": {
+      "linux-amd64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "5597970380083a340b7983af05a84824b4db1c62b7059c796935b7fd6dc95fd2",
+        "archive_type": "tar.gz",
+        "binary_name": "uv"
+      },
+      "windows-amd64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip",
+        "sha256": "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683",
+        "archive_type": "zip",
+        "binary_name": "uv.exe"
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-apple-darwin.tar.gz",
+        "sha256": "e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d",
+        "archive_type": "tar.gz",
+        "binary_name": "uv"
+      },
+      "darwin-amd64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-apple-darwin.tar.gz",
+        "sha256": "153e03197588204c04fc4c81cc4bafbfa4280222a385e4ee36a87aeec0ae63b4",
+        "archive_type": "tar.gz",
+        "binary_name": "uv"
+      }
+    }
+  },
+  "python_default_version": "3.12",
+  "sidecars": {
+    "ffmpeg": {
+      "version": "n8.1.3",
+      "binary_name": "ffmpeg",
+      "license": "GPL-3.0",
+      "homepage": "https://ffmpeg.org/",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-21-12-37/ffmpeg-n8.1.3-39-g660b5aa7db-linux64-gpl-8.1.tar.xz",
+          "sha256": "85d6d2c617fa4e2bee9ea105b5532c66ac866ada0a9a650a088e6fb096c7eeff",
+          "archive_type": "tar.xz",
+          "binary_name": "ffmpeg"
+        },
+        "windows-amd64": {
+          "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-21-12-37/ffmpeg-n8.1.3-39-g660b5aa7db-win64-gpl-8.1.zip",
+          "sha256": "bac21c7550d0daee47ab58f19e93d285fdb040c95252e63d18c36978a131f1ca",
+          "archive_type": "zip",
+          "binary_name": "ffmpeg.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffmpeg.zip",
+          "sha256": "1f66e9a690a7f1c9e60b012379f8869c11818d1797f45b21dbb2f2564ba61ae1",
+          "archive_type": "zip",
+          "binary_name": "ffmpeg"
+        },
+        "darwin-amd64": {
+          "url": "https://ffmpeg.martin-riedl.de/download/macos/amd64/1795212433_9.1/ffmpeg.zip",
+          "sha256": "35b3d82cccc2c1d644d49d15f5e57eb913a08ef68f798042c90eecec62c51f1e",
+          "archive_type": "zip",
+          "binary_name": "ffmpeg"
+        }
+      }
+    },
+    "ffprobe": {
+      "version": "n8.1.3",
+      "binary_name": "ffprobe",
+      "license": "GPL-3.0",
+      "homepage": "https://ffmpeg.org/",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-21-12-37/ffmpeg-n8.1.3-39-g660b5aa7db-linux64-gpl-8.1.tar.xz",
+          "sha256": "85d6d2c617fa4e2bee9ea105b5532c66ac866ada0a9a650a088e6fb096c7eeff",
+          "archive_type": "tar.xz",
+          "binary_name": "ffprobe"
+        },
+        "windows-amd64": {
+          "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-21-12-37/ffmpeg-n8.1.3-39-g660b5aa7db-win64-gpl-8.1.zip",
+          "sha256": "bac21c7550d0daee47ab58f19e93d285fdb040c95252e63d18c36978a131f1ca",
+          "archive_type": "zip",
+          "binary_name": "ffprobe.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffprobe.zip",
+          "sha256": "6ef2df5f575042923a28537ab37adf936f28bf3e7b85de23a1447ed447ec1dbd",
+          "archive_type": "zip",
+          "binary_name": "ffprobe"
+        },
+        "darwin-amd64": {
+          "url": "https://ffmpeg.martin-riedl.de/download/macos/amd64/1795212433_9.1/ffprobe.zip",
+          "sha256": "41ca7b7cba7992e33f1da3f1bf54db8ec103a4d387b1bfac3162062e8b1074ad",
+          "archive_type": "zip",
+          "binary_name": "ffprobe"
+        }
+      }
+    },
+    "pandoc": {
+      "version": "3.14",
+      "binary_name": "pandoc",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://pandoc.org/",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz",
+          "sha256": "c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8",
+          "archive_type": "tar.gz",
+          "binary_name": "pandoc"
+        },
+        "windows-amd64": {
+          "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-windows-x86_64.zip",
+          "sha256": "0144b96e8c7b023fd382ec5ef5bdc475e873f1019d6fa72502492df2c9a94a3b",
+          "archive_type": "zip",
+          "binary_name": "pandoc.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-arm64-macOS.zip",
+          "sha256": "58d6593884fec9d4424b641b92503c316d9c36decb2891ff8d73ae74dd3b6304",
+          "archive_type": "zip",
+          "binary_name": "pandoc"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-x86_64-macOS.zip",
+          "sha256": "891708579061e7b1c1a6ce0df30ebb3cb2b6d0ca045ed3c8554ab830c1e0c270",
+          "archive_type": "zip",
+          "binary_name": "pandoc"
+        }
+      }
+    },
+    "typst": {
+      "version": "v0.15.1",
+      "binary_name": "typst",
+      "license": "Apache-2.0",
+      "homepage": "https://typst.app/",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz",
+          "sha256": "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c",
+          "archive_type": "tar.xz",
+          "binary_name": "typst"
+        },
+        "windows-amd64": {
+          "url": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-pc-windows-msvc.zip",
+          "sha256": "19ce3551153c2fe7ee9fa2f95208310c8f4d3209fedb699e0333faf8913f6736",
+          "archive_type": "zip",
+          "binary_name": "typst.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/typst/typst/releases/download/v0.15.1/typst-aarch64-apple-darwin.tar.xz",
+          "sha256": "48f62ed034aa3a7978309579ac6ca00045e2ef0da73114e8af27cfd8e74dc05a",
+          "archive_type": "tar.xz",
+          "binary_name": "typst"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-apple-darwin.tar.xz",
+          "sha256": "7f9fdd9584866245de9a79e0add8f9236fae6f40a8a45e2c4771ccc14db4e0fa",
+          "archive_type": "tar.xz",
+          "binary_name": "typst"
+        }
+      }
+    },
+    "pdftotext": {
+      "version": "v26.06.0-1",
+      "binary_name": "pdftotext",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://poppler.freedesktop.org/",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/unpins/poppler-utils/releases/download/v26.06.0-1/poppler-utils-26.06.0-1-x86_64-linux.zst",
+          "sha256": "2764246c1e70669942883bbc2fbf32408ffde786304f9904b1be65efbba3ce2c",
+          "archive_type": "zst",
+          "binary_name": "pdftotext"
+        },
+        "windows-amd64": {
+          "url": "https://github.com/oschwartz10612/poppler-windows/releases/download/v26.09.0-0/Release-26.09.0-0.zip",
+          "sha256": "7a6f256a0ddf7536182246a5733331bf4677cbcc34f4663774947ad34556c8d0",
+          "archive_type": "zip",
+          "binary_name": "pdftotext.exe",
+          "include_sibling_dlls": true
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/unpins/poppler-utils/releases/download/v26.06.0-1/poppler-utils-26.06.0-1-aarch64-darwin.zst",
+          "sha256": "e4b77ba89b44d407b4e0930179229e847bd18018f7073b667b0727bfbb5fe321",
+          "archive_type": "zst",
+          "binary_name": "pdftotext"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/unpins/poppler-utils/releases/download/v26.06.0-1/poppler-utils-26.06.0-1-x86_64-darwin.zst",
+          "sha256": "4c626388e8db026d67218a63796952fd26310e97011ae8e571c86f6d79d9a86e",
+          "archive_type": "zst",
+          "binary_name": "pdftotext"
+        }
+      }
+    },
+    "resvg": {
+      "version": "v0.50.0",
+      "binary_name": "resvg",
+      "license": "MPL-2.0",
+      "homepage": "https://github.com/linebender/resvg",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/linebender/resvg/releases/download/v0.50.0/resvg-linux-x86_64.tar.gz",
+          "sha256": "5d1c9ffd43c82fb802d92cef8100055c612cd3e248d5a787c20079293a456e21",
+          "archive_type": "tar.gz",
+          "binary_name": "resvg"
+        },
+        "windows-amd64": {
+          "url": "https://github.com/linebender/resvg/releases/download/v0.50.0/resvg-win-x86_64.zip",
+          "sha256": "e4817e40ac63d3eb5c9e5762526cf6cc91f0cc108de38cd09dd60be765184efd",
+          "archive_type": "zip",
+          "binary_name": "resvg.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/linebender/resvg/releases/download/v0.50.0/resvg-macos-aarch64.zip",
+          "sha256": "8155b569f2b93723ba3645b53536eead3b591c8faf62bdaafd3033ba37838837",
+          "archive_type": "zip",
+          "binary_name": "resvg"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/linebender/resvg/releases/download/v0.50.0/resvg-macos-x86_64.zip",
+          "sha256": "f47150b41b41842c629ea9c397ce0f3373451549f47ea1c44f950866a992363f",
+          "archive_type": "zip",
+          "binary_name": "resvg"
+        }
+      }
+    },
+    "vtracer": {
+      "version": "0.6.4",
+      "binary_name": "vtracer",
+      "license": "MIT",
+      "homepage": "https://github.com/visioncortex/vtracer",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/visioncortex/vtracer/releases/download/0.6.4/vtracer-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "9290ba0c90e224d6d212836dff5491407c1718bcb72f80b2b5a4a01816df5e40",
+          "archive_type": "tar.gz",
+          "binary_name": "vtracer"
+        },
+        "windows-amd64": {
+          "url": "https://github.com/visioncortex/vtracer/releases/download/0.6.4/vtracer-x86_64-pc-windows-msvc.zip",
+          "sha256": "6b5bc17a6b017129ee40461df254f65d16f3b494c001a8541d41861066b716bf",
+          "archive_type": "zip",
+          "binary_name": "vtracer.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/visioncortex/vtracer/releases/download/0.6.4/vtracer-aarch64-apple-darwin.tar.gz",
+          "sha256": "4a597fd2df8b961d60620df40a7436109427d86e5c028758e6e8796b02d3d996",
+          "archive_type": "tar.gz",
+          "binary_name": "vtracer"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/visioncortex/vtracer/releases/download/0.6.4/vtracer-x86_64-apple-darwin.tar.gz",
+          "sha256": "f0d755292c2602d772d63d658a3498b23eca8b5620d4b92a991bd035d5abed16",
+          "archive_type": "tar.gz",
+          "binary_name": "vtracer"
+        }
+      }
+    },
+    "yt-dlp": {
+      "version": "2026.11.23",
+      "binary_name": "yt-dlp",
+      "license": "Unlicense",
+      "homepage": "https://github.com/yt-dlp/yt-dlp",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_linux",
+          "sha256": "249ddb058234276bc449b9cd9492aad9f133bda5923c61a9e39983ae114ef17d",
+          "archive_type": "raw",
+          "binary_name": "yt-dlp"
+        },
+        "windows-amd64": {
+          "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.exe",
+          "sha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+          "archive_type": "raw",
+          "binary_name": "yt-dlp.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos",
+          "sha256": "57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb",
+          "archive_type": "raw",
+          "binary_name": "yt-dlp"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos",
+          "sha256": "57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb",
+          "archive_type": "raw",
+          "binary_name": "yt-dlp"
+        }
+      }
+    }
+  }
+}
