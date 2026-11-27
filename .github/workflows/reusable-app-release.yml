@@ -8,6 +8,11 @@ on:
         required: false
         type: string
         default: "."
+      wails_dir:
+        description: "Optional relative path to directory with wails.json & frontend/ (defaults to app_dir)"
+        required: false
+        type: string
+        default: ""
       frontend_pm:
         description: "Frontend package manager: bun | npm | pnpm"
         required: false
@@ -48,6 +53,7 @@ jobs:
       channel: ${{ steps.meta.outputs.channel }}
       release_tag: ${{ steps.meta.outputs.release_tag }}
       app_dir: ${{ steps.meta.outputs.app_dir }}
+      wails_dir: ${{ steps.meta.outputs.wails_dir }}
       frontend_pm: ${{ steps.meta.outputs.frontend_pm }}
       python_project_dir: ${{ steps.meta.outputs.python_project_dir }}
       matrix_json: ${{ steps.meta.outputs.matrix_json }}
@@ -60,6 +66,7 @@ jobs:
         id: meta
         env:
           INPUT_APP_DIR: ${{ inputs.app_dir }}
+          INPUT_WAILS_DIR: ${{ inputs.wails_dir }}
           INPUT_FRONTEND_PM: ${{ inputs.frontend_pm }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
           GITHUB_REF_TYPE: ${{ github.ref_type }}
@@ -75,6 +82,15 @@ jobs:
           if not app_dir_raw or app_dir_raw.startswith("/") or "\\" in app_dir_raw or ".." in Path(app_dir_raw).parts:
               raise SystemExit(f"invalid app_dir: {app_dir_raw!r}")
           app_dir = Path(app_dir_raw)
+
+          wails_dir_raw = (os.environ.get("INPUT_WAILS_DIR") or "").strip() or app_dir_raw
+          if not wails_dir_raw or wails_dir_raw.startswith("/") or "\\" in wails_dir_raw or ".." in Path(wails_dir_raw).parts:
+              raise SystemExit(f"invalid wails_dir: {wails_dir_raw!r}")
+          wails_dir = Path(wails_dir_raw)
+          if not (app_dir / "go.mod").is_file():
+              raise SystemExit(f"missing go.mod in app_dir: {app_dir}")
+          if not (wails_dir / "wails.json").is_file():
+              raise SystemExit(f"missing wails.json in wails_dir: {wails_dir}")
 
           pm = (os.environ.get("INPUT_FRONTEND_PM") or "bun").strip().lower()
           if pm not in ("bun", "npm", "pnpm"):
@@ -199,6 +215,7 @@ jobs:
               fh.write(f"channel={channel}\n")
               fh.write(f"release_tag={app_id}-v{version}\n")
               fh.write(f"app_dir={app_dir_raw}\n")
+              fh.write(f"wails_dir={wails_dir_raw}\n")
               fh.write(f"frontend_pm={pm}\n")
               fh.write(f"python_project_dir={py_dir}\n")
               fh.write(f"matrix_json={json.dumps(matrix_items)}\n")
@@ -242,7 +259,7 @@ jobs:
 
       - name: Run frontend typecheck and unit tests
         if: inputs.run_tests
-        working-directory: ${{ steps.meta.outputs.app_dir }}/frontend
+        working-directory: ${{ steps.meta.outputs.wails_dir }}/frontend
         env:
           FRONTEND_PM: ${{ steps.meta.outputs.frontend_pm }}
         run: |
@@ -256,32 +273,53 @@ jobs:
           PY
           }
 
+          is_bare_vitest() {
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          scripts = json.loads(Path("package.json").read_text(encoding="utf-8")).get("scripts") or {}
+          test_cmd = str(scripts.get("test") or "").strip()
+          raise SystemExit(0 if test_cmd == "vitest" else 1)
+          PY
+          }
+
           case "${FRONTEND_PM}" in
             bun)
               bun install --frozen-lockfile
-              if has_script typecheck; then bun run typecheck; fi
-              if has_script test; then bun run test; elif [ -d tests ] || [ -d src/__tests__ ]; then bun test; fi
+              if has_script typecheck; then bun run typecheck; elif has_script type-check; then bun run type-check; fi
+              if has_script test; then
+                if is_bare_vitest; then bunx vitest run; else bun run test; fi
+              elif [ -d tests ] || [ -d src/__tests__ ]; then
+                bun test
+              fi
               ;;
             npm)
               npm ci
-              if has_script typecheck; then npm run typecheck; fi
-              if has_script test; then npm test; fi
+              if has_script typecheck; then npm run typecheck; elif has_script type-check; then npm run type-check; fi
+              if has_script test; then
+                if is_bare_vitest; then npx vitest run; else npm test; fi
+              fi
               ;;
             pnpm)
               pnpm install --frozen-lockfile
-              if has_script typecheck; then pnpm run typecheck; fi
-              if has_script test; then pnpm test; fi
+              if has_script typecheck; then pnpm run typecheck; elif has_script type-check; then pnpm run type-check; fi
+              if has_script test; then
+                if is_bare_vitest; then pnpm exec vitest run; else pnpm test; fi
+              fi
               ;;
           esac
 
       - name: Run Go tests with race detector
         if: inputs.run_tests
         working-directory: ${{ steps.meta.outputs.app_dir }}
+        env:
+          WAILS_DIR: ${{ steps.meta.outputs.wails_dir }}
         run: |
           set -euo pipefail
-          if [ ! -f frontend/dist/index.html ]; then
-            mkdir -p frontend/dist
-            printf '<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>\n' > frontend/dist/index.html
+          WAILS_FE_DIST="${GITHUB_WORKSPACE}/${WAILS_DIR#./}/frontend/dist"
+          if [ ! -f "${WAILS_FE_DIST}/index.html" ]; then
+            mkdir -p "${WAILS_FE_DIST}"
+            printf '<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>\n' > "${WAILS_FE_DIST}/index.html"
           fi
           if grep -q "github.com/wailsapp/wails/v2" go.mod; then
             go test -tags webkit2_41 -race -count=1 ./...
@@ -301,6 +339,9 @@ jobs:
             fi
           else
             uv sync --frozen
+            if [ -d tests ]; then
+              PYTHONPATH=. uv run --no-sync python -m unittest discover -s tests
+            fi
           fi
 
       - name: Ensure draft release exists on cobham-releases
@@ -416,7 +457,7 @@ jobs:
         run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
 
       - name: Install and build frontend
-        working-directory: ${{ needs.prepare.outputs.app_dir }}/frontend
+        working-directory: ${{ needs.prepare.outputs.wails_dir }}/frontend
         shell: bash
         env:
           FRONTEND_PM: ${{ needs.prepare.outputs.frontend_pm }}
@@ -443,6 +484,7 @@ jobs:
         env:
           APP_ID: ${{ needs.prepare.outputs.app_id }}
           APP_VERSION: ${{ needs.prepare.outputs.version }}
+          WAILS_DIR: ${{ needs.prepare.outputs.wails_dir }}
           PLATFORM_KEY: ${{ matrix.platform_key }}
           WAILS_PLATFORM: ${{ matrix.wails_platform }}
           BUILD_TAGS: ${{ matrix.tags }}
@@ -451,11 +493,23 @@ jobs:
           TARGET_GOARCH: ${{ matrix.goarch }}
         run: |
           set -euo pipefail
+          if [ "${WAILS_DIR}" = "." ] || [ -z "${WAILS_DIR}" ]; then
+            WAILS_ABS="$(pwd)"
+          else
+            WAILS_ABS="${GITHUB_WORKSPACE}/${WAILS_DIR#./}"
+          fi
+          if command -v cygpath >/dev/null 2>&1; then
+            WAILS_ABS="$(cygpath -m "${WAILS_ABS}")"
+          fi
+          if [ ! -f "${WAILS_ABS}/build/appicon.png" ] && [ -f "${WAILS_ABS}/assets/appicon.png" ]; then
+            mkdir -p "${WAILS_ABS}/build"
+            cp "${WAILS_ABS}/assets/appicon.png" "${WAILS_ABS}/build/appicon.png"
+          fi
           WAILS_ARGS=(build -clean -s -platform "${WAILS_PLATFORM}" -ldflags "-X main.hubAppVersion=${APP_VERSION}")
           if [ -n "${BUILD_TAGS}" ]; then
             WAILS_ARGS+=(-tags "${BUILD_TAGS}")
           fi
-          wails "${WAILS_ARGS[@]}"
+          (cd "${WAILS_ABS}" && wails "${WAILS_ARGS[@]}")
 
           STAGE_BASE="${RUNNER_TEMP:-/tmp}"
           if command -v cygpath >/dev/null 2>&1; then
@@ -467,6 +521,7 @@ jobs:
           trap 'rm -rf "${STAGE_DIR}"' EXIT
 
           export STAGE_DIR
+          export WAILS_ABS
           python3 - <<'PY'
           import json
           import os
@@ -476,6 +531,7 @@ jobs:
           from pathlib import Path
 
           stage = Path(os.environ["STAGE_DIR"])
+          wails_root = Path(os.environ["WAILS_ABS"])
           manifest = json.loads(Path("cobham-app.json").read_text(encoding="utf-8"))
           entrypoint_rel = os.environ["ENTRYPOINT_REL"].replace("\\", "/").lstrip("./")
           target_goos = os.environ["TARGET_GOOS"]
@@ -484,10 +540,11 @@ jobs:
           shutil.copy2("cobham-app.json", stage / "cobham-app.json")
 
           # Locate Wails build output (.app bundle on macOS, executable binary on Windows/Linux).
-          build_bin_dir = Path("build/bin")
+          build_bin_dir = wails_root / "build/bin"
           wails_cfg = {}
-          if Path("wails.json").is_file():
-              wails_cfg = json.loads(Path("wails.json").read_text(encoding="utf-8"))
+          wails_json_path = wails_root / "wails.json"
+          if wails_json_path.is_file():
+              wails_cfg = json.loads(wails_json_path.read_text(encoding="utf-8"))
 
           out_filename = str(wails_cfg.get("outputfilename") or manifest.get("id") or "").strip()
 
@@ -576,12 +633,21 @@ jobs:
           if icon_rel:
               dst_icon = stage / icon_rel
               dst_icon.parent.mkdir(parents=True, exist_ok=True)
-              if Path(icon_rel).is_file():
-                  shutil.copy2(icon_rel, dst_icon)
-              elif Path("build/appicon.png").is_file() and icon_rel.lower().endswith(".png"):
-                  shutil.copy2("build/appicon.png", dst_icon)
-              elif Path("build/windows/icon.ico").is_file() and icon_rel.lower().endswith(".ico"):
-                  shutil.copy2("build/windows/icon.ico", dst_icon)
+              icon_candidates = [
+                  Path(icon_rel),
+                  wails_root / icon_rel,
+                  wails_root / "build/appicon.png",
+                  wails_root / "assets/appicon.png",
+                  Path("build/appicon.png"),
+                  Path("build/windows/icon.ico"),
+              ]
+              for src_icon in icon_candidates:
+                  if src_icon.is_file() and (
+                      src_icon.suffix.lower() == dst_icon.suffix.lower()
+                      or not dst_icon.suffix
+                  ):
+                      shutil.copy2(src_icon, dst_icon)
+                      break
 
           # Copy clean Python project_dir excluding ephemeral caches, virtualenvs, and tests.
           py_spec = manifest.get("python") or {}
