@@ -303,6 +303,35 @@ jobs:
             uv sync --frozen
           fi
 
+      - name: Ensure draft release exists on cobham-releases
+        env:
+          GH_TOKEN: ${{ secrets.COBHAM_RELEASE_PAT }}
+          RELEASE_REPO: ${{ inputs.release_repo }}
+          APP_ID: ${{ steps.meta.outputs.app_id }}
+          APP_VERSION: ${{ steps.meta.outputs.version }}
+          CHANNEL: ${{ steps.meta.outputs.channel }}
+          RELEASE_TAG: ${{ steps.meta.outputs.release_tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "COBHAM_RELEASE_PAT secret is required to publish to ${RELEASE_REPO}" >&2
+            exit 1
+          fi
+          existing_id="$(gh api "repos/${RELEASE_REPO}/releases" --paginate --jq ".[] | select(.tag_name == \"${RELEASE_TAG}\") | .id" | head -n 1 || true)"
+          if [ -z "${existing_id}" ]; then
+            CREATE_ARGS=(
+              release create "${RELEASE_TAG}"
+              --repo "${RELEASE_REPO}"
+              --draft
+              --title "${APP_ID} v${APP_VERSION}"
+              --notes "Automated release of ${APP_ID} v${APP_VERSION} (${CHANNEL} channel)."
+            )
+            if [ "${CHANNEL}" = "beta" ]; then
+              CREATE_ARGS+=(--prerelease)
+            fi
+            gh "${CREATE_ARGS[@]}"
+          fi
+
   build:
     name: Build (${{ matrix.platform_key }})
     needs: prepare
@@ -476,8 +505,11 @@ jobs:
               info_plist = dst_bundle / "Contents" / "Info.plist"
               plist_data = None
               if info_plist.is_file():
-                  with info_plist.open("rb") as fh:
-                      plist_data = plistlib.load(fh)
+                  raw_plist = info_plist.read_bytes()
+                  try:
+                      plist_data = plistlib.loads(raw_plist)
+                  except plistlib.InvalidFileException:
+                      plist_data = plistlib.loads(raw_plist, fmt=plistlib.FMT_XML)
               if not bin_dest.is_file():
                   orig_name = str((plist_data or {}).get("CFBundleExecutable") or "").strip()
                   src_exe = (macos_dir / orig_name) if orig_name and (macos_dir / orig_name).is_file() else None
@@ -616,11 +648,29 @@ jobs:
           ARCHIVE_NAME="${APP_ID}-${APP_VERSION}-${PLATFORM_KEY}.tar.zst"
           (cd "${STAGE_DIR}" && tar -cf - .) | zstd -q -T0 -o "dist/${ARCHIVE_NAME}"
 
-      - name: Upload built platform archive
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-${{ matrix.platform_key }}
-          path: ${{ needs.prepare.outputs.app_dir }}/dist/*.tar.zst
+      - name: Upload platform archive to draft release
+        working-directory: ${{ needs.prepare.outputs.app_dir }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.COBHAM_RELEASE_PAT }}
+          RELEASE_REPO: ${{ inputs.release_repo }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+          APP_ID: ${{ needs.prepare.outputs.app_id }}
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+          PLATFORM_KEY: ${{ matrix.platform_key }}
+        run: |
+          set -euo pipefail
+          ARCHIVE_PATH="dist/${APP_ID}-${APP_VERSION}-${PLATFORM_KEY}.tar.zst"
+          for attempt in 1 2 3; do
+            if gh release upload "${RELEASE_TAG}" --repo "${RELEASE_REPO}" --clobber "${ARCHIVE_PATH}"; then
+              break
+            fi
+            if [ "${attempt}" -eq 3 ]; then
+              echo "gh release upload failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep $((attempt * 3))
+          done
 
   publish:
     name: Publish Release & Dispatch Catalog Update
@@ -629,11 +679,25 @@ jobs:
       - build
     runs-on: ubuntu-24.04
     steps:
-      - name: Download platform archives
-        uses: actions/download-artifact@v4
-        with:
-          path: dist
-          merge-multiple: true
+      - name: Download platform archives from draft release
+        env:
+          GH_TOKEN: ${{ secrets.COBHAM_RELEASE_PAT }}
+          RELEASE_REPO: ${{ inputs.release_repo }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+          APP_ID: ${{ needs.prepare.outputs.app_id }}
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "COBHAM_RELEASE_PAT secret is required to publish to ${RELEASE_REPO}" >&2
+            exit 1
+          fi
+          mkdir -p dist
+          gh release download "${RELEASE_TAG}" \
+            --repo "${RELEASE_REPO}" \
+            --dir dist \
+            --clobber \
+            --pattern "${APP_ID}-${APP_VERSION}-*.tar.zst"
 
       - name: Compute SHA-256 sums and build release manifest
         id: pkg
@@ -702,34 +766,20 @@ jobs:
           Path("/tmp/catalog-dispatch.json").write_text(json.dumps(dispatch_payload), encoding="utf-8")
           PY
 
-      - name: Upload assets to cobham-releases
+      - name: Publish release & SHA256SUMS to cobham-releases
         env:
           GH_TOKEN: ${{ secrets.COBHAM_RELEASE_PAT }}
           RELEASE_REPO: ${{ inputs.release_repo }}
           RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
-          APP_ID: ${{ needs.prepare.outputs.app_id }}
-          APP_VERSION: ${{ needs.prepare.outputs.version }}
-          CHANNEL: ${{ needs.prepare.outputs.channel }}
         run: |
           set -euo pipefail
-          if gh release view "${RELEASE_TAG}" --repo "${RELEASE_REPO}" >/dev/null 2>&1; then
-            gh release upload "${RELEASE_TAG}" \
-              --repo "${RELEASE_REPO}" \
-              --clobber \
-              dist/*.tar.zst \
-              dist/SHA256SUMS
-          else
-            CREATE_ARGS=(
-              release create "${RELEASE_TAG}"
-              --repo "${RELEASE_REPO}"
-              --title "${APP_ID} v${APP_VERSION}"
-              --notes "Automated release of ${APP_ID} v${APP_VERSION} (${CHANNEL} channel)."
-            )
-            if [ "${CHANNEL}" = "beta" ]; then
-              CREATE_ARGS+=(--prerelease)
-            fi
-            gh "${CREATE_ARGS[@]}" dist/*.tar.zst dist/SHA256SUMS
-          fi
+          gh release upload "${RELEASE_TAG}" \
+            --repo "${RELEASE_REPO}" \
+            --clobber \
+            dist/SHA256SUMS
+          gh release edit "${RELEASE_TAG}" \
+            --repo "${RELEASE_REPO}" \
+            --draft=false
 
       - name: Dispatch catalog-update to cobham-releases
         env:
