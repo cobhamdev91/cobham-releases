@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: "bun"
+      pnpm_version:
+        description: "pnpm version when frontend_pm is pnpm"
+        required: false
+        type: string
+        default: "12"
       release_notes_vi:
         description: "Optional Vietnamese release notes"
         required: false
@@ -243,7 +248,7 @@ jobs:
         if: inputs.run_tests && steps.meta.outputs.frontend_pm == 'pnpm'
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: ${{ inputs.pnpm_version }}
 
       - name: Set up uv
         if: inputs.run_tests && steps.meta.outputs.python_project_dir != ''
@@ -410,7 +415,7 @@ jobs:
         if: needs.prepare.outputs.frontend_pm == 'pnpm'
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: ${{ inputs.pnpm_version }}
 
       - name: Install Linux build dependencies
         if: matrix.goos == 'linux'
