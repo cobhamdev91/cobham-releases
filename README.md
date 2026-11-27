@@ -6,16 +6,19 @@ Public binary distribution hub, static application/toolchain catalogs, shared CI
 
 ## Download Cobham Hub
 
-Download the latest **Cobham Hub** installer for your operating system from the [`hub-v*` releases](https://github.com/cobhamdev91/cobham-releases/releases):
+Download the latest **Cobham Hub** installer from the [**Latest Release**](https://github.com/cobhamdev91/cobham-releases/releases/latest) page:
 
-- **Windows (x64, User-Scope Installer):** `CobhamHub-Setup-x64.exe`
-  Installs `cobham-hub.exe`, `cobham-run.exe`, and `cobham-cli.exe` into `%LOCALAPPDATA%\Programs\CobhamHub\` without requiring Administrator elevation and registers the `cobham-hub://` protocol handler under `HKCU\Software\Classes\cobham-hub`.
-- **Linux (x86_64):**
-  - AppImage (WebKit2GTK 4.1 — Ubuntu 24.04+, Fedora, Arch): `CobhamHub-x86_64-webkit41.AppImage`
-  - AppImage (WebKit2GTK 4.0 — Ubuntu 22.04 / older distros): `CobhamHub-x86_64-webkit40.AppImage`
-  - Tarball + Installer Script: `CobhamHub-linux-amd64-webkit41.tar.zst` (or `webkit40`) + `install.sh`
-- **macOS (Apple Silicon & Intel Universal):** `CobhamHub-universal.dmg`
+- **Windows (x64, User-Scope Installer):** `CobhamHub-Windows-x64-Setup.exe`
+  Installs `cobham-hub.exe`, `cobham-run.exe`, and `cobham-cli.exe` into `%LOCALAPPDATA%\Programs\CobhamHub\` without requiring Administrator elevation and registers `cobham-hub://` under `HKCU\Software\Classes\cobham-hub`.
+- **macOS (Apple Silicon & Intel Universal):** `CobhamHub-macOS-universal.dmg`
   Drag `Cobham Hub.app` into `/Applications` or `~/Applications`.
+- **Linux (x64):**
+  - **Fedora / RHEL / openSUSE (`.rpm`):** `CobhamHub-Linux-x64.rpm` (`sudo dnf install ./CobhamHub-Linux-x64.rpm`)
+  - **Ubuntu 24.04+ / Debian 13+ / Mint 22 (`.deb`):** `CobhamHub-Linux-x64-Ubuntu24+.deb` (`sudo apt install ./CobhamHub-Linux-x64-Ubuntu24+.deb`)
+  - **Ubuntu 22.04 / Debian 12 / Mint 21 (`.deb`):** `CobhamHub-Linux-x64-Ubuntu22.deb` (`sudo apt install ./CobhamHub-Linux-x64-Ubuntu22.deb`)
+  - **Portable AppImage (Fedora, Arch, Ubuntu 24.04+):** `CobhamHub-Linux-x64.AppImage`
+  - **Portable AppImage (Ubuntu 22.04 / older distros):** `CobhamHub-Linux-x64-Ubuntu22.AppImage`
+  - **One-line per-user installer:** `curl -fsSL https://github.com/cobhamdev91/cobham-releases/releases/latest/download/install.sh | bash` (downloads the matching `CobhamHub-Linux-x64-*.tar.zst` from catalog)
 
 ## Static Catalog Endpoints
 

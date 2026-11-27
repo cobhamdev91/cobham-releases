@@ -850,7 +850,8 @@ jobs:
             dist/SHA256SUMS
           gh release edit "${RELEASE_TAG}" \
             --repo "${RELEASE_REPO}" \
-            --draft=false
+            --draft=false \
+            --latest=false
 
       - name: Dispatch catalog-update to cobham-releases
         env:

@@ -186,6 +186,7 @@ jobs:
             else
               gh release create "${tag}" \
                 --repo "${GITHUB_REPOSITORY}" \
+                --latest=false \
                 --title "Cobham Catalog (${ch})" \
                 --notes "Automated static ${ch} channel catalog for Cobham Hub." \
                 "${stage_dir}/catalog.json" \
