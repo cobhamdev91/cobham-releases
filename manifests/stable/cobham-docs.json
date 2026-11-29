@@ -1,0 +1,78 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "8de68f1a40fa58ee3cb61e8f3c3efe6384f21b648ef9cf1eb9aabc9b8b911c25",
+      "size_bytes": 12822741,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-docs-v0.1.0/cobham-docs-0.1.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "a0461585a65cfab3c65a3a15214d8ea04847ba40686b04fd34f8fa2ba64df1da",
+      "size_bytes": 11692499,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-docs-v0.1.0/cobham-docs-0.1.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "archive_type": "tar.zst",
+      "sha256": "52977509b27653e062dfb652ed89abca702abf322407801d2f99d737475d5066",
+      "size_bytes": 9300834,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-docs-v0.1.0/cobham-docs-0.1.0-linux-amd64-webkit40.tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "54e35e5327eb852662da73065048535f9774c2eef43ca88862c5c1c843e6704f",
+      "size_bytes": 9294416,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-docs-v0.1.0/cobham-docs-0.1.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "df80194364b0165ee3a36a84946f578f25debc8a6718a34da71423874389b176",
+      "size_bytes": 10033453,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-docs-v0.1.0/cobham-docs-0.1.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "cli_shims": [
+      {
+        "name": "cbdoc",
+        "target": "cbdoc"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cbdoc"
+    ],
+    "entrypoints": {
+      "darwin-amd64": "cobham-docs.app/Contents/MacOS/cobham-docs",
+      "darwin-arm64": "cobham-docs.app/Contents/MacOS/cobham-docs",
+      "linux-amd64": "cobham-docs",
+      "linux-arm64": "cobham-docs",
+      "windows-amd64": "cobham-docs.exe"
+    },
+    "env": {
+      "CBDOC_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-docs",
+    "name": "Cobham Docs",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "resvg"
+    ],
+    "summary": {
+      "en": "Local-first OOXML Word document studio with Live A4 Preview, 1:1 A4 SVG diagrams, and cross-agent MCP server",
+      "vi": "Trình soạn thảo tài liệu Word OOXML chuẩn học thuật và kỹ thuật với Live A4 Preview & MCP Server"
+    },
+    "version": "0.1.0",
+    "wm_class": "cobham-docs"
+  },
+  "published_at": "2026-11-29T14:12:52Z",
+  "release_notes": {
+    "en": "",
+    "vi": ""
+  }
+}
