@@ -303,7 +303,7 @@ jobs:
         uses: oven-sh/setup-bun@v2
 
       - name: Set up Node.js
-        if: inputs.run_tests && steps.meta.outputs.app_kind == 'wails' && steps.meta.outputs.frontend_pm != 'bun'
+        if: (inputs.run_tests && steps.meta.outputs.app_kind == 'wails' && steps.meta.outputs.frontend_pm != 'bun') || (inputs.run_tests && inputs.pre_build_cmd != '')
         uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -377,6 +377,16 @@ jobs:
               fi
               ;;
           esac
+
+      - name: Run pre-build command (test phase)
+        if: inputs.run_tests && inputs.pre_build_cmd != ''
+        working-directory: ${{ steps.meta.outputs.app_dir }}
+        shell: bash
+        env:
+          PRE_BUILD_CMD: ${{ inputs.pre_build_cmd }}
+        run: |
+          set -euo pipefail
+          bash -c "${PRE_BUILD_CMD}"
 
       - name: Run Go tests with race detector
         if: inputs.run_tests
@@ -680,7 +690,7 @@ jobs:
                       "CFBundleName": str(manifest.get("name") or app_id),
                       "CFBundleIdentifier": bundle_id,
                       "CFBundleVersion": app_version,
-                      "CFBundleShortVersionString": app_version.split("-", 1)[0],
+                      "CFBundleShortVersionString": app_version.split("+", 1)[0].split("-", 1)[0],
                       "CFBundlePackageType": "APPL",
                       "LSUIElement": True,
                   }
@@ -757,6 +767,8 @@ jobs:
           env = os.environ.copy()
           env["GOOS"] = target_goos
           env["GOARCH"] = target_goarch
+          if app_kind == "go":
+              env["CGO_ENABLED"] = "0"
           for comp in manifest.get("companion_binaries") or []:
               comp_str = str(comp).strip()
               if not comp_str:
