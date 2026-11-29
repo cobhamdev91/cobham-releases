@@ -43,6 +43,16 @@ on:
         required: false
         type: string
         default: "cobhamdev91/cobham-releases"
+      app_kind:
+        description: "Build target kind: wails | go"
+        required: false
+        type: string
+        default: "wails"
+      pre_build_cmd:
+        description: "Optional shell command run in app_dir before Go build"
+        required: false
+        type: string
+        default: ""
     secrets:
       COBHAM_RELEASE_PAT:
         description: "Fine-grained PAT with contents:write + actions:write on cobham-releases"
@@ -57,6 +67,7 @@ jobs:
       version: ${{ steps.meta.outputs.version }}
       channel: ${{ steps.meta.outputs.channel }}
       release_tag: ${{ steps.meta.outputs.release_tag }}
+      app_kind: ${{ steps.meta.outputs.app_kind }}
       app_dir: ${{ steps.meta.outputs.app_dir }}
       wails_dir: ${{ steps.meta.outputs.wails_dir }}
       frontend_pm: ${{ steps.meta.outputs.frontend_pm }}
@@ -73,6 +84,7 @@ jobs:
           INPUT_APP_DIR: ${{ inputs.app_dir }}
           INPUT_WAILS_DIR: ${{ inputs.wails_dir }}
           INPUT_FRONTEND_PM: ${{ inputs.frontend_pm }}
+          INPUT_APP_KIND: ${{ inputs.app_kind }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
           GITHUB_REF_TYPE: ${{ github.ref_type }}
         run: |
@@ -82,6 +94,10 @@ jobs:
           import os
           import re
           from pathlib import Path
+
+          app_kind = (os.environ.get("INPUT_APP_KIND") or "wails").strip().lower()
+          if app_kind not in ("wails", "go"):
+              raise SystemExit(f"unsupported app_kind: {app_kind!r} (expected wails | go)")
 
           app_dir_raw = (os.environ.get("INPUT_APP_DIR") or ".").strip()
           if not app_dir_raw or app_dir_raw.startswith("/") or "\\" in app_dir_raw or ".." in Path(app_dir_raw).parts:
@@ -94,7 +110,7 @@ jobs:
           wails_dir = Path(wails_dir_raw)
           if not (app_dir / "go.mod").is_file():
               raise SystemExit(f"missing go.mod in app_dir: {app_dir}")
-          if not (wails_dir / "wails.json").is_file():
+          if app_kind == "wails" and not (wails_dir / "wails.json").is_file():
               raise SystemExit(f"missing wails.json in wails_dir: {wails_dir}")
 
           pm = (os.environ.get("INPUT_FRONTEND_PM") or "bun").strip().lower()
@@ -145,55 +161,102 @@ jobs:
           core_pre = version.split("+", 1)[0]
           channel = "beta" if "-" in core_pre else "stable"
 
-          target_specs = [
-              {
-                  "platform_key": "windows-amd64",
-                  "runner": "windows-latest",
-                  "wails_platform": "windows/amd64",
-                  "tags": "",
-                  "goos": "windows",
-                  "goarch": "amd64",
-                  "candidates": ["windows-amd64", "windows", "default"],
-              },
-              {
-                  "platform_key": "linux-amd64-webkit41",
-                  "runner": "ubuntu-24.04",
-                  "wails_platform": "linux/amd64",
-                  "tags": "webkit2_41",
-                  "webkit_pkg": "libwebkit2gtk-4.1-dev",
-                  "goos": "linux",
-                  "goarch": "amd64",
-                  "candidates": ["linux-amd64-webkit41", "linux-amd64", "linux", "default"],
-              },
-              {
-                  "platform_key": "linux-amd64-webkit40",
-                  "runner": "ubuntu-22.04",
-                  "wails_platform": "linux/amd64",
-                  "tags": "webkit2_40",
-                  "webkit_pkg": "libwebkit2gtk-4.0-dev",
-                  "goos": "linux",
-                  "goarch": "amd64",
-                  "candidates": ["linux-amd64-webkit40", "linux-amd64", "linux", "default"],
-              },
-              {
-                  "platform_key": "darwin-arm64",
-                  "runner": "macos-latest",
-                  "wails_platform": "darwin/arm64",
-                  "tags": "",
-                  "goos": "darwin",
-                  "goarch": "arm64",
-                  "candidates": ["darwin-arm64", "darwin", "default"],
-              },
-              {
-                  "platform_key": "darwin-amd64",
-                  "runner": "macos-latest",
-                  "wails_platform": "darwin/amd64",
-                  "tags": "",
-                  "goos": "darwin",
-                  "goarch": "amd64",
-                  "candidates": ["darwin-amd64", "darwin", "default"],
-              },
-          ]
+          if app_kind == "go":
+              target_specs = [
+                  {
+                      "platform_key": "windows-amd64",
+                      "runner": "windows-latest",
+                      "wails_platform": "",
+                      "tags": "",
+                      "webkit_pkg": "",
+                      "goos": "windows",
+                      "goarch": "amd64",
+                      "candidates": ["windows-amd64", "windows", "default"],
+                  },
+                  {
+                      "platform_key": "linux-amd64",
+                      "runner": "ubuntu-24.04",
+                      "wails_platform": "",
+                      "tags": "",
+                      "webkit_pkg": "",
+                      "goos": "linux",
+                      "goarch": "amd64",
+                      "candidates": ["linux-amd64", "linux", "default"],
+                  },
+                  {
+                      "platform_key": "darwin-arm64",
+                      "runner": "macos-latest",
+                      "wails_platform": "",
+                      "tags": "",
+                      "webkit_pkg": "",
+                      "goos": "darwin",
+                      "goarch": "arm64",
+                      "candidates": ["darwin-arm64", "darwin", "default"],
+                  },
+                  {
+                      "platform_key": "darwin-amd64",
+                      "runner": "macos-latest",
+                      "wails_platform": "",
+                      "tags": "",
+                      "webkit_pkg": "",
+                      "goos": "darwin",
+                      "goarch": "amd64",
+                      "candidates": ["darwin-amd64", "darwin", "default"],
+                  },
+              ]
+          else:
+              target_specs = [
+                  {
+                      "platform_key": "windows-amd64",
+                      "runner": "windows-latest",
+                      "wails_platform": "windows/amd64",
+                      "tags": "",
+                      "webkit_pkg": "",
+                      "goos": "windows",
+                      "goarch": "amd64",
+                      "candidates": ["windows-amd64", "windows", "default"],
+                  },
+                  {
+                      "platform_key": "linux-amd64-webkit41",
+                      "runner": "ubuntu-24.04",
+                      "wails_platform": "linux/amd64",
+                      "tags": "webkit2_41",
+                      "webkit_pkg": "libwebkit2gtk-4.1-dev",
+                      "goos": "linux",
+                      "goarch": "amd64",
+                      "candidates": ["linux-amd64-webkit41", "linux-amd64", "linux", "default"],
+                  },
+                  {
+                      "platform_key": "linux-amd64-webkit40",
+                      "runner": "ubuntu-22.04",
+                      "wails_platform": "linux/amd64",
+                      "tags": "webkit2_40",
+                      "webkit_pkg": "libwebkit2gtk-4.0-dev",
+                      "goos": "linux",
+                      "goarch": "amd64",
+                      "candidates": ["linux-amd64-webkit40", "linux-amd64", "linux", "default"],
+                  },
+                  {
+                      "platform_key": "darwin-arm64",
+                      "runner": "macos-latest",
+                      "wails_platform": "darwin/arm64",
+                      "tags": "",
+                      "webkit_pkg": "",
+                      "goos": "darwin",
+                      "goarch": "arm64",
+                      "candidates": ["darwin-arm64", "darwin", "default"],
+                  },
+                  {
+                      "platform_key": "darwin-amd64",
+                      "runner": "macos-latest",
+                      "wails_platform": "darwin/amd64",
+                      "tags": "",
+                      "webkit_pkg": "",
+                      "goos": "darwin",
+                      "goarch": "amd64",
+                      "candidates": ["darwin-amd64", "darwin", "default"],
+                  },
+              ]
 
           matrix_items = []
           for spec in target_specs:
@@ -219,6 +282,7 @@ jobs:
               fh.write(f"version={version}\n")
               fh.write(f"channel={channel}\n")
               fh.write(f"release_tag={app_id}-v{version}\n")
+              fh.write(f"app_kind={app_kind}\n")
               fh.write(f"app_dir={app_dir_raw}\n")
               fh.write(f"wails_dir={wails_dir_raw}\n")
               fh.write(f"frontend_pm={pm}\n")
@@ -235,17 +299,17 @@ jobs:
           cache: true
 
       - name: Set up Bun
-        if: inputs.run_tests && steps.meta.outputs.frontend_pm == 'bun'
+        if: inputs.run_tests && steps.meta.outputs.app_kind == 'wails' && steps.meta.outputs.frontend_pm == 'bun'
         uses: oven-sh/setup-bun@v2
 
       - name: Set up Node.js
-        if: inputs.run_tests && steps.meta.outputs.frontend_pm != 'bun'
+        if: inputs.run_tests && steps.meta.outputs.app_kind == 'wails' && steps.meta.outputs.frontend_pm != 'bun'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Set up pnpm
-        if: inputs.run_tests && steps.meta.outputs.frontend_pm == 'pnpm'
+        if: inputs.run_tests && steps.meta.outputs.app_kind == 'wails' && steps.meta.outputs.frontend_pm == 'pnpm'
         uses: pnpm/action-setup@v4
         with:
           version: ${{ inputs.pnpm_version }}
@@ -255,7 +319,7 @@ jobs:
         uses: astral-sh/setup-uv@v5
 
       - name: Install Linux test dependencies
-        if: inputs.run_tests
+        if: inputs.run_tests && steps.meta.outputs.app_kind == 'wails'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -263,7 +327,7 @@ jobs:
             libwebkit2gtk-4.1-dev
 
       - name: Run frontend typecheck and unit tests
-        if: inputs.run_tests
+        if: inputs.run_tests && steps.meta.outputs.app_kind == 'wails'
         working-directory: ${{ steps.meta.outputs.wails_dir }}/frontend
         env:
           FRONTEND_PM: ${{ steps.meta.outputs.frontend_pm }}
@@ -318,15 +382,18 @@ jobs:
         if: inputs.run_tests
         working-directory: ${{ steps.meta.outputs.app_dir }}
         env:
+          APP_KIND: ${{ steps.meta.outputs.app_kind }}
           WAILS_DIR: ${{ steps.meta.outputs.wails_dir }}
         run: |
           set -euo pipefail
-          WAILS_FE_DIST="${GITHUB_WORKSPACE}/${WAILS_DIR#./}/frontend/dist"
-          if [ ! -f "${WAILS_FE_DIST}/index.html" ]; then
-            mkdir -p "${WAILS_FE_DIST}"
-            printf '<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>\n' > "${WAILS_FE_DIST}/index.html"
+          if [ "${APP_KIND}" = "wails" ]; then
+            WAILS_FE_DIST="${GITHUB_WORKSPACE}/${WAILS_DIR#./}/frontend/dist"
+            if [ ! -f "${WAILS_FE_DIST}/index.html" ]; then
+              mkdir -p "${WAILS_FE_DIST}"
+              printf '<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>\n' > "${WAILS_FE_DIST}/index.html"
+            fi
           fi
-          if grep -q "github.com/wailsapp/wails/v2" go.mod; then
+          if [ "${APP_KIND}" = "wails" ] && grep -q "github.com/wailsapp/wails/v2" go.mod; then
             go test -tags webkit2_41 -race -count=1 ./...
           else
             go test -race -count=1 ./...
@@ -402,49 +469,59 @@ jobs:
           cache: true
 
       - name: Set up Bun
-        if: needs.prepare.outputs.frontend_pm == 'bun'
+        if: needs.prepare.outputs.app_kind == 'wails' && needs.prepare.outputs.frontend_pm == 'bun'
         uses: oven-sh/setup-bun@v2
 
       - name: Set up Node.js
-        if: needs.prepare.outputs.frontend_pm != 'bun'
+        if: (needs.prepare.outputs.app_kind == 'wails' && needs.prepare.outputs.frontend_pm != 'bun') || inputs.pre_build_cmd != ''
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Set up pnpm
-        if: needs.prepare.outputs.frontend_pm == 'pnpm'
+        if: needs.prepare.outputs.app_kind == 'wails' && needs.prepare.outputs.frontend_pm == 'pnpm'
         uses: pnpm/action-setup@v4
         with:
           version: ${{ inputs.pnpm_version }}
 
       - name: Install Linux build dependencies
         if: matrix.goos == 'linux'
+        env:
+          APP_KIND: ${{ needs.prepare.outputs.app_kind }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            libgtk-3-dev \
-            ${{ matrix.webkit_pkg }} \
-            zstd
+          if [ "${APP_KIND}" = "wails" ]; then
+            sudo apt-get install -y --no-install-recommends \
+              libgtk-3-dev \
+              ${{ matrix.webkit_pkg }} \
+              zstd
+          else
+            sudo apt-get install -y --no-install-recommends zstd
+          fi
 
       - name: Install Windows MinGW-w64 & zstd
         if: matrix.goos == 'windows'
         shell: pwsh
+        env:
+          APP_KIND: ${{ needs.prepare.outputs.app_kind }}
         run: |
           $ErrorActionPreference = "Stop"
-          if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
-            foreach ($dir in @("C:\msys64\mingw64\bin", "C:\ProgramData\mingw64\mingw64\bin", "C:\mingw64\bin")) {
-              if (Test-Path -LiteralPath (Join-Path $dir "gcc.exe")) {
-                Add-Content -Path $env:GITHUB_PATH -Value $dir
-                $env:PATH = "$dir;$env:PATH"
-                break
+          if ($env:APP_KIND -eq "wails") {
+            if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
+              foreach ($dir in @("C:\msys64\mingw64\bin", "C:\ProgramData\mingw64\mingw64\bin", "C:\mingw64\bin")) {
+                if (Test-Path -LiteralPath (Join-Path $dir "gcc.exe")) {
+                  Add-Content -Path $env:GITHUB_PATH -Value $dir
+                  $env:PATH = "$dir;$env:PATH"
+                  break
+                }
               }
             }
-          }
-          if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
-            choco install mingw -y --no-progress
-            if ($LASTEXITCODE -ne 0) { throw "choco install mingw failed ($LASTEXITCODE)" }
-            if (Test-Path -LiteralPath "C:\ProgramData\mingw64\mingw64\bin\gcc.exe") {
-              Add-Content -Path $env:GITHUB_PATH -Value "C:\ProgramData\mingw64\mingw64\bin"
+            if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
+              choco install mingw -y --no-progress
+              if ($LASTEXITCODE -ne 0) { throw "choco install mingw failed ($LASTEXITCODE)" }
+              if (Test-Path -LiteralPath "C:\ProgramData\mingw64\mingw64\bin\gcc.exe") {
+                Add-Content -Path $env:GITHUB_PATH -Value "C:\ProgramData\mingw64\mingw64\bin"
+              }
             }
           }
           if (-not (Get-Command zstd -ErrorAction SilentlyContinue)) {
@@ -458,10 +535,12 @@ jobs:
         run: brew install zstd
 
       - name: Install Wails CLI v2.17.1
+        if: needs.prepare.outputs.app_kind == 'wails'
         shell: bash
         run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
 
       - name: Install and build frontend
+        if: needs.prepare.outputs.app_kind == 'wails'
         working-directory: ${{ needs.prepare.outputs.wails_dir }}/frontend
         shell: bash
         env:
@@ -483,12 +562,23 @@ jobs:
               ;;
           esac
 
+      - name: Run pre-build command
+        if: inputs.pre_build_cmd != ''
+        working-directory: ${{ needs.prepare.outputs.app_dir }}
+        shell: bash
+        env:
+          PRE_BUILD_CMD: ${{ inputs.pre_build_cmd }}
+        run: |
+          set -euo pipefail
+          bash -c "${PRE_BUILD_CMD}"
+
       - name: Build GUI binary, companion binaries, and package .tar.zst
         working-directory: ${{ needs.prepare.outputs.app_dir }}
         shell: bash
         env:
           APP_ID: ${{ needs.prepare.outputs.app_id }}
           APP_VERSION: ${{ needs.prepare.outputs.version }}
+          APP_KIND: ${{ needs.prepare.outputs.app_kind }}
           WAILS_DIR: ${{ needs.prepare.outputs.wails_dir }}
           PLATFORM_KEY: ${{ matrix.platform_key }}
           WAILS_PLATFORM: ${{ matrix.wails_platform }}
@@ -506,15 +596,17 @@ jobs:
           if command -v cygpath >/dev/null 2>&1; then
             WAILS_ABS="$(cygpath -m "${WAILS_ABS}")"
           fi
-          if [ ! -f "${WAILS_ABS}/build/appicon.png" ] && [ -f "${WAILS_ABS}/assets/appicon.png" ]; then
-            mkdir -p "${WAILS_ABS}/build"
-            cp "${WAILS_ABS}/assets/appicon.png" "${WAILS_ABS}/build/appicon.png"
+          if [ "${APP_KIND}" = "wails" ]; then
+            if [ ! -f "${WAILS_ABS}/build/appicon.png" ] && [ -f "${WAILS_ABS}/assets/appicon.png" ]; then
+              mkdir -p "${WAILS_ABS}/build"
+              cp "${WAILS_ABS}/assets/appicon.png" "${WAILS_ABS}/build/appicon.png"
+            fi
+            WAILS_ARGS=(build -clean -s -platform "${WAILS_PLATFORM}" -ldflags "-X main.hubAppVersion=${APP_VERSION}")
+            if [ -n "${BUILD_TAGS}" ]; then
+              WAILS_ARGS+=(-tags "${BUILD_TAGS}")
+            fi
+            (cd "${WAILS_ABS}" && wails "${WAILS_ARGS[@]}")
           fi
-          WAILS_ARGS=(build -clean -s -platform "${WAILS_PLATFORM}" -ldflags "-X main.hubAppVersion=${APP_VERSION}")
-          if [ -n "${BUILD_TAGS}" ]; then
-            WAILS_ARGS+=(-tags "${BUILD_TAGS}")
-          fi
-          (cd "${WAILS_ABS}" && wails "${WAILS_ARGS[@]}")
 
           STAGE_BASE="${RUNNER_TEMP:-/tmp}"
           if command -v cygpath >/dev/null 2>&1; then
@@ -531,12 +623,16 @@ jobs:
           import json
           import os
           import plistlib
+          import re
           import shutil
           import subprocess
           from pathlib import Path
 
           stage = Path(os.environ["STAGE_DIR"])
           wails_root = Path(os.environ["WAILS_ABS"])
+          app_kind = os.environ["APP_KIND"]
+          app_id = os.environ["APP_ID"]
+          app_version = os.environ["APP_VERSION"]
           manifest = json.loads(Path("cobham-app.json").read_text(encoding="utf-8"))
           entrypoint_rel = os.environ["ENTRYPOINT_REL"].replace("\\", "/").lstrip("./")
           target_goos = os.environ["TARGET_GOOS"]
@@ -544,68 +640,118 @@ jobs:
 
           shutil.copy2("cobham-app.json", stage / "cobham-app.json")
 
-          # Locate Wails build output (.app bundle on macOS, executable binary on Windows/Linux).
-          build_bin_dir = wails_root / "build/bin"
-          wails_cfg = {}
-          wails_json_path = wails_root / "wails.json"
-          if wails_json_path.is_file():
-              wails_cfg = json.loads(wails_json_path.read_text(encoding="utf-8"))
+          if app_kind == "go":
+              entry_stem = Path(entrypoint_rel).stem
+              main_pkg = "."
+              for cand in (Path("cmd") / app_id, Path("cmd") / entry_stem):
+                  if cand.is_dir():
+                      main_pkg = "./" + cand.as_posix()
+                      break
 
-          out_filename = str(wails_cfg.get("outputfilename") or manifest.get("id") or "").strip()
+              ldflags = f"-s -w -X main.hubAppVersion={app_version}"
+              if target_goos == "windows":
+                  ldflags += " -H windowsgui"
 
-          if target_goos == "darwin" and ".app/" in entrypoint_rel:
-              bundle_rel = entrypoint_rel.split(".app/", 1)[0] + ".app"
-              app_bundles = sorted(build_bin_dir.glob("*.app"))
-              if not app_bundles:
-                  raise SystemExit("no .app bundle produced in build/bin")
-              src_bundle = app_bundles[0]
-              dst_bundle = stage / bundle_rel
-              dst_bundle.parent.mkdir(parents=True, exist_ok=True)
-              shutil.copytree(src_bundle, dst_bundle, symlinks=True)
-              bin_dest = stage / entrypoint_rel
-              macos_dir = dst_bundle / "Contents" / "MacOS"
-              info_plist = dst_bundle / "Contents" / "Info.plist"
-              plist_data = None
-              if info_plist.is_file():
-                  raw_plist = info_plist.read_bytes()
-                  try:
-                      plist_data = plistlib.loads(raw_plist)
-                  except plistlib.InvalidFileException:
-                      plist_data = plistlib.loads(raw_plist, fmt=plistlib.FMT_XML)
-              if not bin_dest.is_file():
-                  orig_name = str((plist_data or {}).get("CFBundleExecutable") or "").strip()
-                  src_exe = (macos_dir / orig_name) if orig_name and (macos_dir / orig_name).is_file() else None
-                  if src_exe is None:
-                      candidates = sorted(p for p in macos_dir.iterdir() if p.is_file())
-                      if not candidates:
-                          raise SystemExit(f"missing executable inside {macos_dir}")
-                      src_exe = candidates[0]
-                  bin_dest.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.move(str(src_exe), str(bin_dest))
-              if plist_data is not None and bin_dest.parent == macos_dir and plist_data.get("CFBundleExecutable") != bin_dest.name:
-                  plist_data["CFBundleExecutable"] = bin_dest.name
-                  with info_plist.open("wb") as fh:
-                      plistlib.dump(plist_data, fh)
-              bin_dest.chmod(0o755)
-              companion_dir = macos_dir
-          else:
-              candidates = []
-              if out_filename:
-                  suffix = ".exe" if target_goos == "windows" else ""
-                  if (build_bin_dir / f"{out_filename}{suffix}").is_file():
-                      candidates.append(build_bin_dir / f"{out_filename}{suffix}")
-                  elif (build_bin_dir / out_filename).is_file():
-                      candidates.append(build_bin_dir / out_filename)
-              if not candidates:
-                  candidates = [p for p in sorted(build_bin_dir.iterdir()) if p.is_file()]
-              if not candidates:
-                  raise SystemExit("no Wails binary produced in build/bin")
+              go_env = os.environ.copy()
+              go_env["CGO_ENABLED"] = "0"
+              go_env["GOOS"] = target_goos
+              go_env["GOARCH"] = target_goarch
+
               dst_entry = stage / entrypoint_rel
               dst_entry.parent.mkdir(parents=True, exist_ok=True)
-              shutil.copy2(candidates[0], dst_entry)
+              subprocess.run(
+                  ["go", "build", "-trimpath", f"-ldflags={ldflags}", "-o", str(dst_entry), main_pkg],
+                  check=True,
+                  env=go_env,
+              )
               if target_goos != "windows":
                   dst_entry.chmod(0o755)
-              companion_dir = dst_entry.parent
+
+              if target_goos == "darwin" and ".app/" in entrypoint_rel:
+                  bundle_rel = entrypoint_rel.split(".app/", 1)[0] + ".app"
+                  dst_bundle = stage / bundle_rel
+                  contents_dir = dst_bundle / "Contents"
+                  macos_dir = contents_dir / "MacOS"
+                  info_plist = contents_dir / "Info.plist"
+                  contents_dir.mkdir(parents=True, exist_ok=True)
+                  bundle_id = "com.cobham." + re.sub(r"[^A-Za-z0-9.-]+", "-", app_id).strip("-").lower()
+                  plist_data = {
+                      "CFBundleExecutable": dst_entry.name,
+                      "CFBundleName": str(manifest.get("name") or app_id),
+                      "CFBundleIdentifier": bundle_id,
+                      "CFBundleVersion": app_version,
+                      "CFBundleShortVersionString": app_version.split("-", 1)[0],
+                      "CFBundlePackageType": "APPL",
+                      "LSUIElement": True,
+                  }
+                  with info_plist.open("wb") as fh:
+                      plistlib.dump(plist_data, fh)
+                  companion_dir = macos_dir
+              else:
+                  companion_dir = dst_entry.parent
+          else:
+              # Locate Wails build output (.app bundle on macOS, executable binary on Windows/Linux).
+              build_bin_dir = wails_root / "build/bin"
+              wails_cfg = {}
+              wails_json_path = wails_root / "wails.json"
+              if wails_json_path.is_file():
+                  wails_cfg = json.loads(wails_json_path.read_text(encoding="utf-8"))
+
+              out_filename = str(wails_cfg.get("outputfilename") or manifest.get("id") or "").strip()
+
+              if target_goos == "darwin" and ".app/" in entrypoint_rel:
+                  bundle_rel = entrypoint_rel.split(".app/", 1)[0] + ".app"
+                  app_bundles = sorted(build_bin_dir.glob("*.app"))
+                  if not app_bundles:
+                      raise SystemExit("no .app bundle produced in build/bin")
+                  src_bundle = app_bundles[0]
+                  dst_bundle = stage / bundle_rel
+                  dst_bundle.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copytree(src_bundle, dst_bundle, symlinks=True)
+                  bin_dest = stage / entrypoint_rel
+                  macos_dir = dst_bundle / "Contents" / "MacOS"
+                  info_plist = dst_bundle / "Contents" / "Info.plist"
+                  plist_data = None
+                  if info_plist.is_file():
+                      raw_plist = info_plist.read_bytes()
+                      try:
+                          plist_data = plistlib.loads(raw_plist)
+                      except plistlib.InvalidFileException:
+                          plist_data = plistlib.loads(raw_plist, fmt=plistlib.FMT_XML)
+                  if not bin_dest.is_file():
+                      orig_name = str((plist_data or {}).get("CFBundleExecutable") or "").strip()
+                      src_exe = (macos_dir / orig_name) if orig_name and (macos_dir / orig_name).is_file() else None
+                      if src_exe is None:
+                          candidates = sorted(p for p in macos_dir.iterdir() if p.is_file())
+                          if not candidates:
+                              raise SystemExit(f"missing executable inside {macos_dir}")
+                          src_exe = candidates[0]
+                      bin_dest.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.move(str(src_exe), str(bin_dest))
+                  if plist_data is not None and bin_dest.parent == macos_dir and plist_data.get("CFBundleExecutable") != bin_dest.name:
+                      plist_data["CFBundleExecutable"] = bin_dest.name
+                      with info_plist.open("wb") as fh:
+                          plistlib.dump(plist_data, fh)
+                  bin_dest.chmod(0o755)
+                  companion_dir = macos_dir
+              else:
+                  candidates = []
+                  if out_filename:
+                      suffix = ".exe" if target_goos == "windows" else ""
+                      if (build_bin_dir / f"{out_filename}{suffix}").is_file():
+                          candidates.append(build_bin_dir / f"{out_filename}{suffix}")
+                      elif (build_bin_dir / out_filename).is_file():
+                          candidates.append(build_bin_dir / out_filename)
+                  if not candidates:
+                      candidates = [p for p in sorted(build_bin_dir.iterdir()) if p.is_file()]
+                  if not candidates:
+                      raise SystemExit("no Wails binary produced in build/bin")
+                  dst_entry = stage / entrypoint_rel
+                  dst_entry.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(candidates[0], dst_entry)
+                  if target_goos != "windows":
+                      dst_entry.chmod(0o755)
+                  companion_dir = dst_entry.parent
 
           # Build declared companion_binaries alongside the GUI binary.
           env = os.environ.copy()
