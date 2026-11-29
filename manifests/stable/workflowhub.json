@@ -2,33 +2,33 @@
   "artifacts": {
     "darwin-amd64": {
       "archive_type": "tar.zst",
-      "sha256": "a4892fee2114efce9f5ee02b120b485719b4ada549bbef5d12549ee461198736",
-      "size_bytes": 30359728,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.1.0/workflowhub-0.1.0-darwin-amd64.tar.zst"
+      "sha256": "b8017b454221cdd8027766b1f74a7ea32578c19c220b6aae0a1ce2ef9f7b121a",
+      "size_bytes": 30403889,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.2.0/workflowhub-0.2.0-darwin-amd64.tar.zst"
     },
     "darwin-arm64": {
       "archive_type": "tar.zst",
-      "sha256": "70f2f24c56e23909f2538c67aba4db7cd4244a9a2f12fa01a2450e26acd2ea92",
-      "size_bytes": 28262480,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.1.0/workflowhub-0.1.0-darwin-arm64.tar.zst"
+      "sha256": "05641eab6d7c45924e5174ff55e977546f909c42328510a58ba8bf40ec23eefe",
+      "size_bytes": 28275028,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.2.0/workflowhub-0.2.0-darwin-arm64.tar.zst"
     },
     "linux-amd64-webkit40": {
       "archive_type": "tar.zst",
-      "sha256": "ea3428c3ec4db34714282e848540c42b15382c589cab0d84ae7aabe056d91696",
-      "size_bytes": 19915287,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.1.0/workflowhub-0.1.0-linux-amd64-webkit40.tar.zst"
+      "sha256": "978f631ef33ab7b9839d012ccb12e8f763456775167cd19c0ecd0b19ebd6ddb7",
+      "size_bytes": 19946666,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.2.0/workflowhub-0.2.0-linux-amd64-webkit40.tar.zst"
     },
     "linux-amd64-webkit41": {
       "archive_type": "tar.zst",
-      "sha256": "81b28f584b1d55c892a3e70b1f776ce602613bd0eab9412fd5b6926df95342f6",
-      "size_bytes": 19753275,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.1.0/workflowhub-0.1.0-linux-amd64-webkit41.tar.zst"
+      "sha256": "93625dd6b89f20a71d2a4599ad0b6b96121c5e4a56753b93c316c0d695a4db3f",
+      "size_bytes": 19773784,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.2.0/workflowhub-0.2.0-linux-amd64-webkit41.tar.zst"
     },
     "windows-amd64": {
       "archive_type": "tar.zst",
-      "sha256": "fd3d85f187e62230a2534fcf3e8eb3a3c45f0968e1b14b67ca6c940e0d9d5214",
-      "size_bytes": 20224257,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.1.0/workflowhub-0.1.0-windows-amd64.tar.zst"
+      "sha256": "b8df484e47112387a49fa05b715f35c46981eba0efe4bbfce32def2358cc0dfe",
+      "size_bytes": 20251139,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.2.0/workflowhub-0.2.0-windows-amd64.tar.zst"
     }
   },
   "manifest": {
@@ -80,10 +80,10 @@
       "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
       "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
     },
-    "version": "0.1.0",
+    "version": "0.2.0",
     "wm_class": "workflowhub-v3"
   },
-  "published_at": "2026-11-27T14:18:37Z",
+  "published_at": "2026-11-29T19:42:55Z",
   "release_notes": {
     "en": "",
     "vi": ""
