@@ -1,0 +1,62 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "b6037e9866bcbeead01b4a0674ded800eb04170e48e512cf088e17a35b1b27db",
+      "size_bytes": 7189158,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.0/cobham-driving-simulator-0.3.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "6fcfc004e6dbaab2f89974dc2b51413b726bd2d6632824a2c81959b5d53258c6",
+      "size_bytes": 6597103,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.0/cobham-driving-simulator-0.3.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "archive_type": "tar.zst",
+      "sha256": "3e870e5d62778fd1463d789469a679f84f26e98818534c761ea59ed810b2f088",
+      "size_bytes": 6932545,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.0/cobham-driving-simulator-0.3.0-linux-amd64-webkit40.tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "b15c51ecac2bc9b8941696362da6ffdce9791ba586d987234cb3f34717bbea3b",
+      "size_bytes": 6927688,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.0/cobham-driving-simulator-0.3.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "98de89ed7ddc4ff52b14e0bac9a88c8bb7e1e132ce7120e9f01d26571d1cee1b",
+      "size_bytes": 7242052,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.0/cobham-driving-simulator-0.3.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "entrypoints": {
+      "darwin-amd64": "cobham-driving-simulator.app/Contents/MacOS/cobham-driving-simulator",
+      "darwin-arm64": "cobham-driving-simulator.app/Contents/MacOS/cobham-driving-simulator",
+      "linux-amd64": "cobham-driving-simulator",
+      "linux-arm64": "cobham-driving-simulator",
+      "windows-amd64": "cobham-driving-simulator.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-driving-simulator",
+    "name": "Cobham Driving Simulator",
+    "schema_version": 1,
+    "sidecars": [
+      "yt-dlp",
+      "ffmpeg"
+    ],
+    "summary": {
+      "en": "Relaxing 3D Vietnamese corridor driving simulator with weather, lighting, autopilot cruise, and radio",
+      "vi": "Mô phỏng lái xe thư giãn 3D qua 11 cung đường Việt Nam cùng radio, thời tiết và tự lái"
+    },
+    "version": "0.3.0",
+    "wm_class": "cobham-driving-simulator"
+  },
+  "published_at": "2026-11-29T19:05:23Z",
+  "release_notes": {
+    "en": "",
+    "vi": ""
+  }
+}
