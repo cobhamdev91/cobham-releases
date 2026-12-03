@@ -1,0 +1,87 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "cobham-voice",
+    "name": "Cobham Voice App",
+    "summary": {
+      "vi": "Ứng dụng chuyển văn bản thành giọng nói tiếng Việt offline (VieNeu-TTS)",
+      "en": "Offline Vietnamese text-to-speech & voice cloning studio (VieNeu-TTS)"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.2.0",
+    "wm_class": "cobham-voice",
+    "icon": "build/appicon.png",
+    "entrypoints": {
+      "darwin-amd64": "cobham-voice-app.app/Contents/MacOS/cobham-voice-app",
+      "darwin-arm64": "cobham-voice-app.app/Contents/MacOS/cobham-voice-app",
+      "linux-amd64": "cobham-voice-app",
+      "linux-arm64": "cobham-voice-app",
+      "windows-amd64": "cobham-voice-app.exe"
+    },
+    "python": {
+      "required": true,
+      "version": "3.12",
+      "project_dir": "pyworker"
+    },
+    "addons": [
+      {
+        "id": "gpu-cuda",
+        "title": {
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)",
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)"
+        },
+        "description": {
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình GPU nhanh hơn CPU.",
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU acceleration."
+        },
+        "approx_size_mb": 2500,
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64"
+        ],
+        "auto_recommend": "nvidia_gpu",
+        "uv_group": "gpu"
+      }
+    ]
+  },
+  "published_at": "2026-12-03T09:06:22Z",
+  "release_notes": {
+    "vi": "Automated release of cobham-voice v0.2.0 (stable channel).",
+    "en": "Automated release of cobham-voice v0.2.0 (stable channel)."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-darwin-amd64.tar.zst",
+      "sha256": "340d8abebb0ceaccf2ee3dcb3795879be8fcc970aee2613b2017905df5e0462d",
+      "size_bytes": 6244369,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-darwin-arm64.tar.zst",
+      "sha256": "a1f5f381a5f158b9b1b23eedb936421579fb8a995620308e38fa2eff73b08ffc",
+      "size_bytes": 5755122,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-linux-amd64-webkit40.tar.zst",
+      "sha256": "63a81bfa229ea93df2918f6509b7c6981509073a23bb93d51586fd6bfc035abe",
+      "size_bytes": 6173939,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-linux-amd64-webkit41.tar.zst",
+      "sha256": "d856df1d241455305d82366bcae0c95aa7cec82a83a50d88d27d3a15d87d1a3a",
+      "size_bytes": 6171104,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-windows-amd64.tar.zst",
+      "sha256": "71d2ba67831ceb6cef30a20cd902cd76af10ecb1a8ffffabbbd1ace39284ea67",
+      "size_bytes": 6582162,
+      "archive_type": "tar.zst"
+    }
+  }
+}

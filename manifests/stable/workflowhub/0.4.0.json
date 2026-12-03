@@ -1,0 +1,95 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "workflowhub",
+    "name": "WorkflowHub v3",
+    "summary": {
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)",
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.4.0",
+    "wm_class": "workflowhub-v3",
+    "icon": "apps/desktop/assets/appicon.png",
+    "entrypoints": {
+      "darwin-amd64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "darwin-arm64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "linux-amd64": "workflowhub-v3",
+      "linux-arm64": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "python": {
+      "required": false,
+      "version": "3.12",
+      "project_dir": "python/ai_worker"
+    },
+    "addons": [
+      {
+        "id": "ai-rag",
+        "title": {
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)",
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)"
+        },
+        "description": {
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức.",
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction."
+        },
+        "approx_size_mb": 2200,
+        "uv_extra": "ml"
+      }
+    ]
+  },
+  "published_at": "2026-12-03T01:49:43Z",
+  "release_notes": {
+    "vi": "Automated release of workflowhub v0.4.0 (stable channel).",
+    "en": "Automated release of workflowhub v0.4.0 (stable channel)."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.4.0/workflowhub-0.4.0-darwin-amd64.tar.zst",
+      "sha256": "e78961ff33892379f0c847a269ea7ddac796b3e2dc96634bec656b406e4685c5",
+      "size_bytes": 30956101,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.4.0/workflowhub-0.4.0-darwin-arm64.tar.zst",
+      "sha256": "6d17e4f9cfdd85be8676d15d13282870963117b3467a328fd403bb6be2bd929c",
+      "size_bytes": 28762157,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.4.0/workflowhub-0.4.0-linux-amd64-webkit40.tar.zst",
+      "sha256": "7aa9101cabbe36c9d654d5cbd12b6988b4cee0ae71cecf87f2ebe7bb57a70550",
+      "size_bytes": 20264808,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.4.0/workflowhub-0.4.0-linux-amd64-webkit41.tar.zst",
+      "sha256": "1ae84560fc4a819d6f4a891c043cf0bff705c9b6d3add4d48c323747187b07c5",
+      "size_bytes": 20097476,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.4.0/workflowhub-0.4.0-windows-amd64.tar.zst",
+      "sha256": "8573cf8fe0c950ac5f7725454383fb4c8751c95a45e034acf77d1fa2955461e4",
+      "size_bytes": 20566466,
+      "archive_type": "tar.zst"
+    }
+  }
+}

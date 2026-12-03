@@ -1,0 +1,66 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "cobham-driving-simulator",
+    "name": "Cobham Driving Simulator",
+    "summary": {
+      "vi": "Mô phỏng lái xe thư giãn 3D qua 11 cung đường Việt Nam cùng radio, thời tiết và tự lái",
+      "en": "Relaxing 3D Vietnamese corridor driving simulator with weather, lighting, autopilot cruise, and radio"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.3.1",
+    "wm_class": "cobham-driving-simulator",
+    "icon": "build/appicon.png",
+    "entrypoints": {
+      "darwin-amd64": "cobham-driving-simulator.app/Contents/MacOS/cobham-driving-simulator",
+      "darwin-arm64": "cobham-driving-simulator.app/Contents/MacOS/cobham-driving-simulator",
+      "linux-amd64": "cobham-driving-simulator",
+      "linux-arm64": "cobham-driving-simulator",
+      "windows-amd64": "cobham-driving-simulator.exe"
+    },
+    "sidecars": [
+      "yt-dlp",
+      "ffmpeg"
+    ]
+  },
+  "published_at": "2026-12-03T05:57:33Z",
+  "release_notes": {
+    "vi": "Automated release of cobham-driving-simulator v0.3.1 (stable channel).",
+    "en": "Automated release of cobham-driving-simulator v0.3.1 (stable channel)."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.1/cobham-driving-simulator-0.3.1-darwin-amd64.tar.zst",
+      "sha256": "191490f9e249366054ceb4cf8129f02d94795f6e688f77ce6a26a3a6b81bf47a",
+      "size_bytes": 7193566,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.1/cobham-driving-simulator-0.3.1-darwin-arm64.tar.zst",
+      "sha256": "a3698114f218f1aa03f0714c1789efc2b00fe9822fc0ae504dd16b30663b21e0",
+      "size_bytes": 6601932,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.1/cobham-driving-simulator-0.3.1-linux-amd64-webkit40.tar.zst",
+      "sha256": "8843901ae542eea6d5d0721e915db031b15d6dccd7ebcd5b4bd846f304404e47",
+      "size_bytes": 6938599,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.1/cobham-driving-simulator-0.3.1-linux-amd64-webkit41.tar.zst",
+      "sha256": "1ffe0ad36402312d8e43390d503931a23bb3acc34af9d275c1e68ef8343c89ff",
+      "size_bytes": 6928757,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-driving-simulator-v0.3.1/cobham-driving-simulator-0.3.1-windows-amd64.tar.zst",
+      "sha256": "ea115155b646678863fe69819a3ff13727f126adeab0bf8a76ef13e3fcf46c99",
+      "size_bytes": 7247365,
+      "archive_type": "tar.zst"
+    }
+  }
+}

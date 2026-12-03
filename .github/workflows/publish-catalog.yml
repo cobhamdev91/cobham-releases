@@ -59,7 +59,7 @@ jobs:
               raise SystemExit("empty repository_dispatch client_payload")
 
           def is_safe_token(value: str) -> bool:
-              return bool(value) and ".." not in value and bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value))
+              return bool(value) and ".." not in value and bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", value))
 
           def resolve_channel(version: str, explicit: str) -> str:
               ch = (explicit or "").strip().lower()
@@ -105,12 +105,12 @@ jobs:
               if str(manifest.get("id", "")).strip() != app_id:
                   raise SystemExit(f"manifest.id {manifest.get('id')!r} does not match app_id {app_id!r}")
               version = str(manifest.get("version", "")).strip()
-              if not version:
-                  raise SystemExit("release manifest missing version")
+              if not is_safe_token(version):
+                  raise SystemExit(f"unsafe or missing release manifest version: {version!r}")
               channel = resolve_channel(version, str(payload.get("channel", "")))
-              channel_dir = manifests_dir / channel
-              channel_dir.mkdir(parents=True, exist_ok=True)
-              target_path = channel_dir / f"{app_id}.json"
+              app_dir = manifests_dir / channel / app_id
+              app_dir.mkdir(parents=True, exist_ok=True)
+              target_path = app_dir / f"{version}.json"
               target_path.write_text(json.dumps(release, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
               print(f"Updated {target_path} for {app_id} {version} ({channel})")
           elif kind == "toolchains":

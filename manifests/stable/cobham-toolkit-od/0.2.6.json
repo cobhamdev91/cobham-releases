@@ -1,0 +1,55 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "cobham-toolkit-od",
+    "name": "Cobham Toolkit OD",
+    "summary": {
+      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)",
+      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.2.6",
+    "wm_class": "cobham-toolkit-od",
+    "icon": "assets/appicon.png",
+    "entrypoints": {
+      "darwin-amd64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
+      "darwin-arm64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
+      "linux-amd64": "cobham-toolkit-od",
+      "windows-amd64": "cobham-toolkit-od.exe"
+    }
+  },
+  "published_at": "2026-12-03T09:02:01Z",
+  "release_notes": {
+    "vi": "Automated release of cobham-toolkit-od v0.2.6 (stable channel).",
+    "en": "Automated release of cobham-toolkit-od v0.2.6 (stable channel)."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.2.6/cobham-toolkit-od-0.2.6-darwin-amd64.tar.zst",
+      "sha256": "671d69ff6122a6158588a186a33b8f49d7b4b02830a0f83dd6e9b78151e95198",
+      "size_bytes": 4734817,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.2.6/cobham-toolkit-od-0.2.6-darwin-arm64.tar.zst",
+      "sha256": "81e32577c100992c547982ef35af91d9840f7d4cbb679521b6b827090260ecc6",
+      "size_bytes": 4470438,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.2.6/cobham-toolkit-od-0.2.6-linux-amd64.tar.zst",
+      "sha256": "5300a7d8a1a431035071ad1ab50cbcee177742344aae0115d372ccb8b0b9ff47",
+      "size_bytes": 5378437,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.2.6/cobham-toolkit-od-0.2.6-windows-amd64.tar.zst",
+      "sha256": "80069b7befa0688e53ea3d05c35ae44f46c94d7fdc96f47d082f34554b7b4d1f",
+      "size_bytes": 4722039,
+      "archive_type": "tar.zst"
+    }
+  }
+}

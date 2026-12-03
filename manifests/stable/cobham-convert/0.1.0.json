@@ -1,0 +1,91 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "cobham-convert",
+    "name": "CobhamConvert",
+    "summary": {
+      "vi": "Chuyển đổi hàng loạt ngoại tuyến cho hình ảnh, vector SVG, video, âm thanh và tài liệu",
+      "en": "Offline batch converter for images, vector SVG, video, audio, and documents"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.1.0",
+    "wm_class": "cobhamconvert",
+    "icon": "build/appicon.png",
+    "entrypoints": {
+      "darwin-amd64": "CobhamConvert.app/Contents/MacOS/cobhamconvert",
+      "darwin-arm64": "CobhamConvert.app/Contents/MacOS/cobhamconvert",
+      "linux-amd64": "cobhamconvert",
+      "linux-arm64": "cobhamconvert",
+      "windows-amd64": "cobhamconvert.exe"
+    },
+    "sidecars": [
+      "ffmpeg",
+      "ffprobe",
+      "pandoc",
+      "typst",
+      "pdftotext",
+      "resvg",
+      "vtracer"
+    ],
+    "python": {
+      "required": false,
+      "version": "3.12",
+      "project_dir": "python/pdf_worker"
+    },
+    "addons": [
+      {
+        "id": "pdf-layout",
+        "title": {
+          "vi": "Gói Bố cục PDF sang Word (pdf2docx)",
+          "en": "PDF Layout Pack for Word (pdf2docx)"
+        },
+        "description": {
+          "vi": "Cài đặt pdf2docx (PyMuPDF + python-docx) để chuyển PDF sang DOCX giữ nguyên bảng biểu, hình ảnh và định dạng.",
+          "en": "Installs pdf2docx (PyMuPDF + python-docx) for layout-preserving PDF to DOCX conversion with tables, images, and formatting."
+        },
+        "approx_size_mb": 120,
+        "uv_extra": "layout"
+      }
+    ]
+  },
+  "published_at": "2026-11-29T16:05:18Z",
+  "release_notes": {
+    "vi": "Automated release of cobham-convert v0.1.0 (stable channel).",
+    "en": "Automated release of cobham-convert v0.1.0 (stable channel)."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.1.0/cobham-convert-0.1.0-darwin-amd64.tar.zst",
+      "sha256": "e3f3b31285860732a3041579a10d4b8d0d3ca8f12033175e672e2e1f3e13de0e",
+      "size_bytes": 5025336,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.1.0/cobham-convert-0.1.0-darwin-arm64.tar.zst",
+      "sha256": "f19475c416244942257dedd9af7a53a83cae6d8a96a3df634ed2e622a3e72911",
+      "size_bytes": 4537734,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.1.0/cobham-convert-0.1.0-linux-amd64-webkit40.tar.zst",
+      "sha256": "df4db17e770481605d2eea04bc3d5600147b8b36aa9fa28c8d77e23d21c49d92",
+      "size_bytes": 4908775,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.1.0/cobham-convert-0.1.0-linux-amd64-webkit41.tar.zst",
+      "sha256": "23ef84d396663e79340d34d94138fb72095dfad2c5377b5aa0b29b37f6bd2a3f",
+      "size_bytes": 4911381,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.1.0/cobham-convert-0.1.0-windows-amd64.tar.zst",
+      "sha256": "ea75fc5928fe9c5b5a531e0c4ad7a5df8812ce065dff85efaacfedadd8e0064b",
+      "size_bytes": 5384799,
+      "archive_type": "tar.zst"
+    }
+  }
+}
