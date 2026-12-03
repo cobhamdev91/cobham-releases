@@ -2,33 +2,33 @@
   "artifacts": {
     "darwin-amd64": {
       "archive_type": "tar.zst",
-      "sha256": "2f8a9cb28e3a25705c752e8bf2eba7441f90945802d2b38113c11bf9c3024b2d",
-      "size_bytes": 6078370,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.1.0/cobham-voice-0.1.0-darwin-amd64.tar.zst"
+      "sha256": "340d8abebb0ceaccf2ee3dcb3795879be8fcc970aee2613b2017905df5e0462d",
+      "size_bytes": 6244369,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-darwin-amd64.tar.zst"
     },
     "darwin-arm64": {
       "archive_type": "tar.zst",
-      "sha256": "1b7d050d989870cf5445d4aeaa5e31c0d8e70a70be475623b39f165c146308e9",
-      "size_bytes": 5569286,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.1.0/cobham-voice-0.1.0-darwin-arm64.tar.zst"
+      "sha256": "a1f5f381a5f158b9b1b23eedb936421579fb8a995620308e38fa2eff73b08ffc",
+      "size_bytes": 5755122,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-darwin-arm64.tar.zst"
     },
     "linux-amd64-webkit40": {
       "archive_type": "tar.zst",
-      "sha256": "de342830723ff952c813b4b9ae13b43f2da42ce72e16139960518728a747bedb",
-      "size_bytes": 5999987,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.1.0/cobham-voice-0.1.0-linux-amd64-webkit40.tar.zst"
+      "sha256": "63a81bfa229ea93df2918f6509b7c6981509073a23bb93d51586fd6bfc035abe",
+      "size_bytes": 6173939,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-linux-amd64-webkit40.tar.zst"
     },
     "linux-amd64-webkit41": {
       "archive_type": "tar.zst",
-      "sha256": "e7a4a118603fa7db9c847924a4f137277b5aa16b784929671dc53462437701c0",
-      "size_bytes": 5997075,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.1.0/cobham-voice-0.1.0-linux-amd64-webkit41.tar.zst"
+      "sha256": "d856df1d241455305d82366bcae0c95aa7cec82a83a50d88d27d3a15d87d1a3a",
+      "size_bytes": 6171104,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-linux-amd64-webkit41.tar.zst"
     },
     "windows-amd64": {
       "archive_type": "tar.zst",
-      "sha256": "9b83744102758c71f9a3ed6eef67768c4fd422b76de2d538c7be8b3b5ea19d90",
-      "size_bytes": 6409809,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.1.0/cobham-voice-0.1.0-windows-amd64.tar.zst"
+      "sha256": "71d2ba67831ceb6cef30a20cd902cd76af10ecb1a8ffffabbbd1ace39284ea67",
+      "size_bytes": 6582162,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.0/cobham-voice-0.2.0-windows-amd64.tar.zst"
     }
   },
   "manifest": {
@@ -72,10 +72,10 @@
       "en": "Offline Vietnamese text-to-speech & voice cloning studio (VieNeu-TTS)",
       "vi": "Ứng dụng chuyển văn bản thành giọng nói tiếng Việt offline (VieNeu-TTS)"
     },
-    "version": "0.1.0",
+    "version": "0.2.0",
     "wm_class": "cobham-voice"
   },
-  "published_at": "2026-11-27T13:49:00Z",
+  "published_at": "2026-12-03T09:06:18Z",
   "release_notes": {
     "en": "",
     "vi": ""
