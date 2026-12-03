@@ -3,43 +3,43 @@
     "darwin-amd64": {
       "archive_type": "raw",
       "binary_name": "CobhamHub-macOS-universal.dmg",
-      "sha256": "81f1f738a1a41b17db954d986079a5f979b0aa25145addc52185ab4abd5248c9",
-      "size_bytes": 15861710,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.2.0/CobhamHub-macOS-universal.dmg"
+      "sha256": "e29612f2db36b70732a84270b88d7f1714efa4e24028a57d290bc012c3f3d4cf",
+      "size_bytes": 15994310,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-macOS-universal.dmg"
     },
     "darwin-arm64": {
       "archive_type": "raw",
       "binary_name": "CobhamHub-macOS-universal.dmg",
-      "sha256": "81f1f738a1a41b17db954d986079a5f979b0aa25145addc52185ab4abd5248c9",
-      "size_bytes": 15861710,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.2.0/CobhamHub-macOS-universal.dmg"
+      "sha256": "e29612f2db36b70732a84270b88d7f1714efa4e24028a57d290bc012c3f3d4cf",
+      "size_bytes": 15994310,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-macOS-universal.dmg"
     },
     "linux-amd64-webkit40": {
       "archive_type": "tar.zst",
       "binary_name": "cobham-hub",
-      "sha256": "9737a6a7b15a194eef22968b5e0b9f9ade52a54cab68b4f0fcd6a4be9e179615",
-      "size_bytes": 7683418,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.2.0/CobhamHub-Linux-x64-webkit40.tar.zst"
+      "sha256": "4c227e2b836bde3506c16b3eb8cacf4a7b7818b947c1a47bba2088e638ff8070",
+      "size_bytes": 7758234,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-Linux-x64-webkit40.tar.zst"
     },
     "linux-amd64-webkit41": {
       "archive_type": "tar.zst",
       "binary_name": "cobham-hub",
-      "sha256": "4c2b208950f195c69cb242b992e9c22d56817a7590812a406eee9ff75148ce5d",
-      "size_bytes": 7681615,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.2.0/CobhamHub-Linux-x64-webkit41.tar.zst"
+      "sha256": "acd2f91e2b8db0fe77e4b848134b28f856bfa5589ed25c01c021208a469456b1",
+      "size_bytes": 7752637,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-Linux-x64-webkit41.tar.zst"
     },
     "windows-amd64": {
       "archive_type": "raw",
       "binary_name": "CobhamHub-Windows-x64-Setup.exe",
-      "sha256": "c84ece316f8505551c5aef29367e180f0775442a828f10a442543d1e11af155d",
-      "size_bytes": 9904220,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.2.0/CobhamHub-Windows-x64-Setup.exe"
+      "sha256": "02adbc4311c9314e3b3f2f854f4ce183c21223b980d3a2de54b690b86139297f",
+      "size_bytes": 9969634,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-Windows-x64-Setup.exe"
     }
   },
-  "published_at": "2026-12-03T06:05:55Z",
+  "published_at": "2026-12-03T10:13:21Z",
   "release_notes": {
     "en": "",
     "vi": ""
   },
-  "version": "0.2.0"
+  "version": "0.3.0"
 }
