@@ -1,0 +1,87 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "1e7903b69008a31640167ba85eba6a8ce49084eaab172bab7adc39adea3cf974",
+      "size_bytes": 5238141,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "18271b208cf3f1fea68fb7f3b1fa52245f545ba25863630df272c98f9cd1de01",
+      "size_bytes": 4737343,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "archive_type": "tar.zst",
+      "sha256": "d152eef8d5b53448ffe01e3f3bbc7c244c72d77858f6740749b655f1b329f17e",
+      "size_bytes": 5106288,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-linux-amd64-webkit40.tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "66b8c8199de5e5910588a2a7a5e6877858338690b14d71862dae70598a1142e4",
+      "size_bytes": 5112423,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "4335021057ef18468c47558ac738b2262e6c2bce4f2336a75b45b74acb343c29",
+      "size_bytes": 5591994,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 120,
+        "description": {
+          "en": "Installs pdf2docx (PyMuPDF + python-docx) for layout-preserving PDF to DOCX conversion with tables, images, and formatting.",
+          "vi": "Cài đặt pdf2docx (PyMuPDF + python-docx) để chuyển PDF sang DOCX giữ nguyên bảng biểu, hình ảnh và định dạng."
+        },
+        "id": "pdf-layout",
+        "title": {
+          "en": "PDF Layout Pack for Word (pdf2docx)",
+          "vi": "Gói Bố cục PDF sang Word (pdf2docx)"
+        },
+        "uv_extra": "layout"
+      }
+    ],
+    "entrypoints": {
+      "darwin-amd64": "CobhamConvert.app/Contents/MacOS/cobhamconvert",
+      "darwin-arm64": "CobhamConvert.app/Contents/MacOS/cobhamconvert",
+      "linux-amd64": "cobhamconvert",
+      "linux-arm64": "cobhamconvert",
+      "windows-amd64": "cobhamconvert.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-convert",
+    "name": "CobhamConvert",
+    "python": {
+      "project_dir": "python/pdf_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "ffprobe",
+      "pandoc",
+      "typst",
+      "pdftotext",
+      "resvg",
+      "vtracer"
+    ],
+    "summary": {
+      "en": "Offline batch converter for images, vector SVG, video, audio, and documents",
+      "vi": "Chuyển đổi hàng loạt ngoại tuyến cho hình ảnh, vector SVG, video, âm thanh và tài liệu"
+    },
+    "version": "0.2.0",
+    "wm_class": "cobhamconvert"
+  },
+  "published_at": "2026-12-05T06:04:26Z",
+  "release_notes": {
+    "en": "",
+    "vi": ""
+  }
+}
