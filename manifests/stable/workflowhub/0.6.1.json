@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "b353b6738c371f287ec392270b8d30c3b738880e75f525ab75b7dcdef789e0b2",
+      "size_bytes": 31214571,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.6.1/workflowhub-0.6.1-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "7f9df9fcd2b850eb380f91fb782d630c9709d968c4f5d002502fd8256f46c40b",
+      "size_bytes": 29037028,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.6.1/workflowhub-0.6.1-darwin-arm64.tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "archive_type": "tar.zst",
+      "sha256": "accdf92cbe3e3ed14b5db6c69d07c0603fc68d48e505a824582e6b7d77a83d2a",
+      "size_bytes": 20411351,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.6.1/workflowhub-0.6.1-linux-amd64-webkit40.tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "67c62738619d070ef2338a6b0cb74f78ae9be138eb8697ce83b50a59fc501f95",
+      "size_bytes": 20257906,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.6.1/workflowhub-0.6.1-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "ad25d03b6db9bdf6611d826a0f56deb560e1b25110c7809a470fc4cdfc02960a",
+      "size_bytes": 20737055,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.6.1/workflowhub-0.6.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "darwin-amd64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "darwin-arm64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "linux-amd64": "workflowhub-v3",
+      "linux-arm64": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "WorkflowHub v3",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "0.6.1",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-05T16:30:13Z",
+  "release_notes": {
+    "en": "",
+    "vi": ""
+  }
+}
