@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "4aa4300136ea998e0c85aefe37eb6a7152b9277263b30d7932ea240549ec1692",
+      "size_bytes": 31234768,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.0/workflowhub-0.7.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "31f2b8f8b6c7e986beacfa2392301b535aa88be21c2a183c728c6a62f5de5d61",
+      "size_bytes": 29051059,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.0/workflowhub-0.7.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "archive_type": "tar.zst",
+      "sha256": "386a15e5f58fa5e3a7c4aa59ffbce835b491bae947e0b16cc154ee93131f0fd6",
+      "size_bytes": 20425959,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.0/workflowhub-0.7.0-linux-amd64-webkit40.tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "d03049c40a72ba19c97f1bc70543fdadc63f0d9bdd4399ea1bd896bb46530d2f",
+      "size_bytes": 20342925,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.0/workflowhub-0.7.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "8d383ab0f4fa7ddfb31a17e97bccf51537c5f2e14a2d664e39c189cac11160e4",
+      "size_bytes": 20756370,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.0/workflowhub-0.7.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "darwin-amd64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "darwin-arm64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "linux-amd64": "workflowhub-v3",
+      "linux-arm64": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "WorkflowHub v3",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "0.7.0",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-05T18:19:54Z",
+  "release_notes": {
+    "en": "### Added\n- **Incremental Vector RAG Sync & Stale Pruning (`aiaddon`, `ai_worker`):**\n  - Added SHA-256 `content_hash` skip checks in `VectorStore.sync_documents` alongside project-scoped pruning of archived/deleted documents and pruned `kg_entity` nodes (including empty LanceDB table cleanup).\n  - Added offline `dirtyProjects` tracking in `aiaddon.Service` so changes made while the Python AI worker is stopped automatically resync on worker start or the next `HybridSearch`.\n- **Built-in `context-doc-hygiene` Rule & Doc Conventions:**\n  - Seeded a global `always_on` rule (`context-doc-hygiene`) once on `wfh-daemon` startup via `EnsureBuiltinRules` (preserving user edits and deletions), and expanded `DocConventionsPrompt` with KG/RAG authoring hygiene rules.\n\n### Improved\n- **Knowledge Graph Noise Filtering:** Excluded repetitive template `##` headings (`Review Focus`, `Global Constraints`, `Summary`, `Verification`, `Task N`, `Step N`, etc.) from becoming `concept` hub nodes in `extractH2Headings`, and skipped `category=\"plan\"` docs during Layer-2 LLM enrichment.\n- **`contexts/` Cleanup & Bilingual CI Release Notes:** Updated `contexts/MASTER-CONTEXT.md`, distilled completed `contexts/plan/` docs, annotated superseded early specs, and wired bilingual (`vi`/`en`) release notes extraction into `release-hub.yml`.\n- Bumped Hub release version to `0.7.0` (`cobham-app.json`, `HubAppVersion`, frontend `package.json`) and RPC `AppVersion` to `0.10.0`.",
+    "vi": "### Tính năng mới\n- **Vector RAG tăng trưởng & Tự dọn rác theo Project (`aiaddon`, `ai_worker`):**\n  - `VectorStore.sync_documents` kiểm tra SHA-256 `content_hash` để bỏ qua các bản ghi không đổi, đồng thời dọn sạch vector của tài liệu đã xoá/archive và node `kg_entity` cũ bị Knowledge Graph cắt tỉa (kể cả xoá bảng LanceDB khi project rỗng).\n  - Theo dõi trạng thái thay đổi (`dirtyProjects`) khi Python AI worker đang tắt và tự động đồng bộ lại ngay khi worker khởi chạy hoặc khi gọi `HybridSearch`.\n- **Rule mặc định `context-doc-hygiene` & Quy chuẩn viết tài liệu:**\n  - Tự động seed global rule `context-doc-hygiene` (`kind: rule`, `trigger: always_on`) một lần khi `wfh-daemon` khởi chạy (tôn trọng chỉnh sửa hoặc xoá thủ công của người dùng), kết hợp mở rộng `DocConventionsPrompt` giúp tài liệu `contexts/` gọn sạch cho KG và RAG.\n\n### Cải thiện\n- **Lọc nhiễu Knowledge Graph:** `extractH2Headings` bỏ qua các tiêu đề khung/template lặp lại (`Review Focus`, `Global Constraints`, `Summary`, `Verification`, `Task N`, `Step N`, ...) và Layer-2 LLM enrichment bỏ qua tài liệu `category = \"plan\"`.\n- **Chuẩn hoá tài liệu `contexts/` & CI Release Notes:** Cập nhật `contexts/MASTER-CONTEXT.md`, rút gọn các file `contexts/plan/` đã hoàn thành, gắn ghi chú chuyển tiếp cho spec cũ, và trích xuất release notes song ngữ (`vi`/`en`) tự động cho workflow phát hành Cobham Hub.\n- Đồng bộ phiên bản ứng dụng `0.7.0` (`cobham-app.json`, `HubAppVersion`, `package.json`) và `AppVersion` RPC `0.10.0`."
+  }
+}
