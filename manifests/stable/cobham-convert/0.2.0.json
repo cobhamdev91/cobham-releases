@@ -1,52 +1,19 @@
 {
-  "artifacts": {
-    "darwin-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "1e7903b69008a31640167ba85eba6a8ce49084eaab172bab7adc39adea3cf974",
-      "size_bytes": 5238141,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-darwin-amd64.tar.zst"
-    },
-    "darwin-arm64": {
-      "archive_type": "tar.zst",
-      "sha256": "18271b208cf3f1fea68fb7f3b1fa52245f545ba25863630df272c98f9cd1de01",
-      "size_bytes": 4737343,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-darwin-arm64.tar.zst"
-    },
-    "linux-amd64-webkit40": {
-      "archive_type": "tar.zst",
-      "sha256": "d152eef8d5b53448ffe01e3f3bbc7c244c72d77858f6740749b655f1b329f17e",
-      "size_bytes": 5106288,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-linux-amd64-webkit40.tar.zst"
-    },
-    "linux-amd64-webkit41": {
-      "archive_type": "tar.zst",
-      "sha256": "66b8c8199de5e5910588a2a7a5e6877858338690b14d71862dae70598a1142e4",
-      "size_bytes": 5112423,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-linux-amd64-webkit41.tar.zst"
-    },
-    "windows-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "4335021057ef18468c47558ac738b2262e6c2bce4f2336a75b45b74acb343c29",
-      "size_bytes": 5591994,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-windows-amd64.tar.zst"
-    }
-  },
   "manifest": {
-    "addons": [
-      {
-        "approx_size_mb": 120,
-        "description": {
-          "en": "Installs pdf2docx (PyMuPDF + python-docx) for layout-preserving PDF to DOCX conversion with tables, images, and formatting.",
-          "vi": "Cài đặt pdf2docx (PyMuPDF + python-docx) để chuyển PDF sang DOCX giữ nguyên bảng biểu, hình ảnh và định dạng."
-        },
-        "id": "pdf-layout",
-        "title": {
-          "en": "PDF Layout Pack for Word (pdf2docx)",
-          "vi": "Gói Bố cục PDF sang Word (pdf2docx)"
-        },
-        "uv_extra": "layout"
-      }
-    ],
+    "schema_version": 1,
+    "id": "cobham-convert",
+    "name": "CobhamConvert",
+    "summary": {
+      "vi": "Chuyển đổi hàng loạt ngoại tuyến cho hình ảnh, vector SVG, video, âm thanh và tài liệu",
+      "en": "Offline batch converter for images, vector SVG, video, audio, and documents"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.2.0",
+    "wm_class": "cobhamconvert",
+    "icon": "build/appicon.png",
     "entrypoints": {
       "darwin-amd64": "CobhamConvert.app/Contents/MacOS/cobhamconvert",
       "darwin-arm64": "CobhamConvert.app/Contents/MacOS/cobhamconvert",
@@ -54,15 +21,6 @@
       "linux-arm64": "cobhamconvert",
       "windows-amd64": "cobhamconvert.exe"
     },
-    "icon": "build/appicon.png",
-    "id": "cobham-convert",
-    "name": "CobhamConvert",
-    "python": {
-      "project_dir": "python/pdf_worker",
-      "required": false,
-      "version": "3.12"
-    },
-    "schema_version": 1,
     "sidecars": [
       "ffmpeg",
       "ffprobe",
@@ -72,16 +30,62 @@
       "resvg",
       "vtracer"
     ],
-    "summary": {
-      "en": "Offline batch converter for images, vector SVG, video, audio, and documents",
-      "vi": "Chuyển đổi hàng loạt ngoại tuyến cho hình ảnh, vector SVG, video, âm thanh và tài liệu"
+    "python": {
+      "required": false,
+      "version": "3.12",
+      "project_dir": "python/pdf_worker"
     },
-    "version": "0.2.0",
-    "wm_class": "cobhamconvert"
+    "addons": [
+      {
+        "id": "pdf-layout",
+        "title": {
+          "vi": "Gói Bố cục PDF sang Word (pdf2docx)",
+          "en": "PDF Layout Pack for Word (pdf2docx)"
+        },
+        "description": {
+          "vi": "Cài đặt pdf2docx (PyMuPDF + python-docx) để chuyển PDF sang DOCX giữ nguyên bảng biểu, hình ảnh và định dạng.",
+          "en": "Installs pdf2docx (PyMuPDF + python-docx) for layout-preserving PDF to DOCX conversion with tables, images, and formatting."
+        },
+        "approx_size_mb": 120,
+        "uv_extra": "layout"
+      }
+    ]
   },
   "published_at": "2026-12-05T06:04:26Z",
   "release_notes": {
-    "en": "",
-    "vi": ""
+    "vi": "### Tính năng mới\n- **Hệ thống giao diện Pixel 16-bit đồng bộ:** Nâng cấp toàn bộ giao diện CobhamConvert lên hệ thống thiết kế Pixel dùng chung của Cobham với bộ phông chữ tiếng Việt **Be Vietnam Pro** nhúng sẵn ngoại tuyến, giữ nguyên bố cục làm việc một màn hình quen thuộc và khởi chạy mặc định ở chủ đề **Cyber Dark** (hiệu năng **Balanced**).\n- **Chọn bảng màu Pixel (Sáng/Tối) & Tự động theo hệ thống:** Bổ sung mục **Giao diện & Hiệu năng hiển thị** trong trang Cài đặt, hỗ trợ chế độ **Theo hệ thống** (tự chuyển đổi tức thì khi Sáng/Tối của hệ điều hành thay đổi) cùng 4 bảng màu Pixel (**Cyber Dark**, **Cyber Light**, **GBA Cream**, **Retro Studio**) được lưu bền vững giữa các phiên mở ứng dụng.\n- **Tùy chỉnh mức hiệu năng render:** Cho phép chuyển đổi ngay giữa 3 mức **Đầy đủ (Full)**, **Cân bằng (Balanced)** và **Nhẹ (Lite)** để điều chỉnh đổ bóng pixel, lưới nền và hiệu ứng chuyển cảnh phù hợp với cấu hình GPU/WebView.\n\n### Cải thiện\n- Nâng cấp toàn bộ danh sách chọn, bộ chọn định dạng, thanh công cụ, biểu ngữ thông báo, hộp thoại xác nhận, thanh tiến trình và thẻ tác vụ với điều hướng bàn phím mượt mà, tương phản rõ nét và không bị cắt khung danh sách khi mở rộng.\n- Hoàn thiện nút tăng/giảm số luồng xử lý song song (`1–8`) kèm kiểm tra giá trị nguyên và đồng bộ tự động khi khôi phục cấu hình lỗi.\n- Đồng bộ phiên bản `0.2.0` thống nhất trên manifest ứng dụng, cấu hình đóng gói desktop/Windows và môi trường Python PDF worker.\n\n### Sửa lỗi\n- Khắc phục hiện tượng danh sách chọn bị che khuất bên trong thẻ hàng đợi khi bật chế độ giới hạn vùng vẽ (`Lite`), đồng thời giữ màu chữ gợi ý đúng chuẩn ở các nút chọn định dạng chưa gán đích.",
+    "en": "### Added\n- **Pixel 16-bit Design System Refresh:** Migrated CobhamConvert's interface to the shared Cobham Pixel design system with offline bundled **Be Vietnam Pro** typography while keeping the single-workspace layout intact and defaulting on first launch to **Cyber Dark** (**Balanced** rendering tier).\n- **Pixel Palette Picker & Live System Theme Sync:** Added an **Appearance & Rendering Performance** section in Settings with **Follow System** (dynamically tracks OS dark/light switches in real time) and all 4 Pixel palettes (**Cyber Dark**, **Cyber Light**, **GBA Cream**, **Retro Studio**), persisted across sessions.\n- **Rendering Performance Tiers:** Added **Full**, **Balanced**, and **Lite** performance levels in Settings to let users control pixel bevel shadows, grid textures, and stepped transitions for their hardware.\n\n### Improved\n- Upgraded dropdowns, format pickers, category toolbars, notification banners, modal prompts, progress bars, and queue item cards with accessible keyboard navigation, crisp high-contrast status badges, and clipping-free floating menus.\n- Refined the parallel-worker stepper (`1–8`) with clean integer clamping, blur synchronization, and safe rollback when config saves fail.\n- Synchronized application version `0.2.0` across app manifests, desktop/Windows installer metadata, and the Python PDF worker environment.\n\n### Fixed\n- Prevented dropdown and format-picker popovers from being clipped inside queue item containers under strict paint containment (`Lite` mode) and fixed muted placeholder contrast when no target format is selected."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-darwin-amd64.tar.zst",
+      "sha256": "1e7903b69008a31640167ba85eba6a8ce49084eaab172bab7adc39adea3cf974",
+      "size_bytes": 5238141,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-darwin-arm64.tar.zst",
+      "sha256": "18271b208cf3f1fea68fb7f3b1fa52245f545ba25863630df272c98f9cd1de01",
+      "size_bytes": 4737343,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-linux-amd64-webkit40.tar.zst",
+      "sha256": "d152eef8d5b53448ffe01e3f3bbc7c244c72d77858f6740749b655f1b329f17e",
+      "size_bytes": 5106288,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-linux-amd64-webkit41.tar.zst",
+      "sha256": "66b8c8199de5e5910588a2a7a5e6877858338690b14d71862dae70598a1142e4",
+      "size_bytes": 5112423,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-convert-v0.2.0/cobham-convert-0.2.0-windows-amd64.tar.zst",
+      "sha256": "4335021057ef18468c47558ac738b2262e6c2bce4f2336a75b45b74acb343c29",
+      "size_bytes": 5591994,
+      "archive_type": "tar.zst"
+    }
   }
 }
