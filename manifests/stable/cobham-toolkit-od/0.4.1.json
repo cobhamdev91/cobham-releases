@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "5c6f6a98439e586bbadf67d526701ba4653ffeb39c255fb2ce89fe8bdb3da30d",
+      "size_bytes": 4761319,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.1/cobham-toolkit-od-0.4.1-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "ea63f940f50549bde7151f97d908dc3b58fd6e47b8d43eb24baf5e45eadc5a41",
+      "size_bytes": 4486910,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.1/cobham-toolkit-od-0.4.1-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "b9e5902bc36546629a9e05e5011287c97ae5de28275f85226ce39fdada207941",
+      "size_bytes": 5408558,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.1/cobham-toolkit-od-0.4.1-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "db8aa6ad728b6cabb7d97f96f48cbec41bbd63200d9342e0232f7eff9ebe493d",
+      "size_bytes": 4750709,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.1/cobham-toolkit-od-0.4.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "entrypoints": {
+      "darwin-amd64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
+      "darwin-arm64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
+      "linux-amd64": "cobham-toolkit-od",
+      "windows-amd64": "cobham-toolkit-od.exe"
+    },
+    "icon": "assets/appicon.png",
+    "id": "cobham-toolkit-od",
+    "name": "Cobham Toolkit OD",
+    "schema_version": 1,
+    "summary": {
+      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates",
+      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)"
+    },
+    "version": "0.4.1",
+    "wm_class": "cobham-toolkit-od"
+  },
+  "published_at": "2026-12-05T04:16:05Z",
+  "release_notes": {
+    "en": "",
+    "vi": ""
+  }
+}
