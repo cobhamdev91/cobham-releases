@@ -1,51 +1,55 @@
 {
-  "artifacts": {
-    "darwin-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "022395913d3008940d8f3d588f182978b34a53e70b5ca46ef731e3fb7dafbf69",
-      "size_bytes": 4755503,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.3.0/cobham-toolkit-od-0.3.0-darwin-amd64.tar.zst"
-    },
-    "darwin-arm64": {
-      "archive_type": "tar.zst",
-      "sha256": "efc5f441c3f1de42d83cdc60f9d9bfbd6c23b70a3812438e0f7dd053ad7b4dbd",
-      "size_bytes": 4479396,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.3.0/cobham-toolkit-od-0.3.0-darwin-arm64.tar.zst"
-    },
-    "linux-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "80aa426cf7f6a6385930abd2b0108ebf883cb7f44a1c1f6dfed087dffda0acab",
-      "size_bytes": 5395500,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.3.0/cobham-toolkit-od-0.3.0-linux-amd64.tar.zst"
-    },
-    "windows-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "db8d02a17c27411ae5d69e13d2313357d0b1222d1efa882153450f030b8672a8",
-      "size_bytes": 4742130,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.3.0/cobham-toolkit-od-0.3.0-windows-amd64.tar.zst"
-    }
-  },
   "manifest": {
+    "schema_version": 1,
+    "id": "cobham-toolkit-od",
+    "name": "Cobham Toolkit OD",
+    "summary": {
+      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)",
+      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.3.0",
+    "wm_class": "cobham-toolkit-od",
+    "icon": "assets/appicon.png",
     "entrypoints": {
       "darwin-amd64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
       "darwin-arm64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
       "linux-amd64": "cobham-toolkit-od",
       "windows-amd64": "cobham-toolkit-od.exe"
-    },
-    "icon": "assets/appicon.png",
-    "id": "cobham-toolkit-od",
-    "name": "Cobham Toolkit OD",
-    "schema_version": 1,
-    "summary": {
-      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates",
-      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)"
-    },
-    "version": "0.3.0",
-    "wm_class": "cobham-toolkit-od"
+    }
   },
   "published_at": "2026-12-04T17:00:01Z",
   "release_notes": {
-    "en": "",
-    "vi": ""
+    "vi": "### Tính năng mới\n- **Bảo vệ nộp bài QA (Submit Guard) nâng cao:** Bổ sung 3 chế độ (`Chặn khi có lỗi nghiêm trọng`, `Chỉ cảnh báo`, `Tắt`) và chặn ngay từ thao tác bấm nút Submit trên trang Appen để tránh kẹt màn hình loading khi người dùng hủy nộp để sửa lỗi.\n- **Bỏ qua box `Missing` do QA tạo:** Tự động loại trừ các mục `Missing` được QA gắn nhãn khỏi bộ kiểm tra lỗi QA, phân tích chuyển động và bộ đếm lỗi nghiêm trọng khi nộp bài.\n- **Chỉnh sửa thuộc tính Global & đồng bộ hướng về phía trước:** Hỗ trợ chỉnh sửa thuộc tính tab Global trực tiếp trên bảng Thuộc tính bên phải và thêm phạm vi đồng bộ hướng Track **chỉ từ frame hiện tại trở về sau** (giữ nguyên các frame trước).\n- **Đồng bộ kích thước nhận biết điểm mây (`Alt+V`) & giữ neo đa frame:** Bảo toàn mặt neo chính xác ngay cả khi thay đổi đồng thời chiều cao và chiều dài/rộng, lưu bộ nhớ neo theo từng track vượt quá 3 giây, tự động đảo neo khi điểm mây ở mặt đối diện bị che khuất trên các frame khác và tự căn chỉnh lại khi chuyển sang frame vừa tải xong.\n\n### Cải thiện\n- Mở rộng ngưỡng bắt điểm mặt trước/sau cực biên khi căn chỉnh thủ công, tách rõ phần cài đặt **Đồng bộ kích thước (`Alt+V`)** với **Auto-Fit theo quỹ đạo (`Alt+F`)** kèm giới hạn góc lệch yaw khi fit theo vận tốc, và hỗ trợ nhập danh sách regex bỏ qua QA dạng thẻ chip.\n\n### Sửa lỗi\n- Tự động chuyển các đầu kéo và rơ-moóc (trailer) vừa tạo khi căn chỉnh thành keyframe thủ công hiển thị rõ ràng thay vì bị mờ.\n- Loại bỏ các mục trùng lặp trong bộ quét danh sách cọc tiêu để thao tác xóa hoạt động chính xác cho mọi ID.",
+    "en": "### Added\n- **Upgraded QA Submit Guard:** Added configurable guard modes (`Block`, `Warn`, `Off`) triggered directly on Appen Final Submit click so cancelling to fix issues never leaves the page stuck behind a loading spinner.\n- **Ignore QA-Created `Missing` Items:** Excluded QA-generated `Missing` pseudo-class boxes from QA rule checks, motion analysis, and submit-guard critical issue counts.\n- **Global Attributes Editor & Forward-Only Heading Sync:** Enabled editing Global tab attributes directly in the Right Info Panel and added a **Forward-only** scope option for Heading Sync to leave earlier frames untouched.\n- **Cloud-Aware Smart Size Sync & Persistent Anchor Resize (`Alt+V`):** Preserved single-sided anchor faces during combined height and horizontal size sync, retained per-track anchor memory beyond 3 seconds, handled visibility reversals on occluded keyframes, and added lazy refit when navigating to newly loaded frames.\n\n### Improved\n- Widened extreme front/back face-snap tolerance, separated **Size Sync (`Alt+V`)** settings from **Track Auto-Fit + Velocity (`Alt+F`)** with configurable trajectory yaw clamping, and upgraded the QA ignored-class filter to a regex chip editor.\n\n### Fixed\n- Promoted generated trailer heads and trailers to visible human keyframes immediately after alignment.\n- Deduplicated cone track scan entries so deletion works reliably for every listed track ID."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.3.0/cobham-toolkit-od-0.3.0-darwin-amd64.tar.zst",
+      "sha256": "022395913d3008940d8f3d588f182978b34a53e70b5ca46ef731e3fb7dafbf69",
+      "size_bytes": 4755503,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.3.0/cobham-toolkit-od-0.3.0-darwin-arm64.tar.zst",
+      "sha256": "efc5f441c3f1de42d83cdc60f9d9bfbd6c23b70a3812438e0f7dd053ad7b4dbd",
+      "size_bytes": 4479396,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.3.0/cobham-toolkit-od-0.3.0-linux-amd64.tar.zst",
+      "sha256": "80aa426cf7f6a6385930abd2b0108ebf883cb7f44a1c1f6dfed087dffda0acab",
+      "size_bytes": 5395500,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.3.0/cobham-toolkit-od-0.3.0-windows-amd64.tar.zst",
+      "sha256": "db8d02a17c27411ae5d69e13d2313357d0b1222d1efa882153450f030b8672a8",
+      "size_bytes": 4742130,
+      "archive_type": "tar.zst"
+    }
   }
 }

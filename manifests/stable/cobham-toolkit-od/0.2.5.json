@@ -23,8 +23,8 @@
   },
   "published_at": "2026-12-03T05:04:46Z",
   "release_notes": {
-    "vi": "Automated release of cobham-toolkit-od v0.2.5 (stable channel).",
-    "en": "Automated release of cobham-toolkit-od v0.2.5 (stable channel)."
+    "vi": "### Cải thiện\n- **Tích hợp mã nguồn trợ lý EVAD trực tiếp trong ứng dụng:** Hợp nhất toàn bộ bộ công cụ trợ lý EVAD vào ứng dụng để phản hồi nhanh hơn và cập nhật đồng bộ qua Cobham Hub.\n\n### Sửa lỗi\n- Cải thiện nút `[All]` trên bảng Thuộc tính bên phải để đồng bộ trạng thái xuyên suốt các frame tiếp theo ngay cả khi danh sách mặc định của EVAD bị ẩn.\n- Khắc phục lỗi màu sắc hiển thị mức che phủ (vàng/đỏ) trên thanh timeline các frame bị xỉn thành nâu tối, giúp vạch đánh dấu hiển thị sắc nét và nổi bật.",
+    "en": "### Improved\n- **Native EVAD Assistant Ownership:** Integrated the EVAD assistant natively into the application for faster fixes and unified updates through Cobham Hub.\n\n### Fixed\n- Fixed the Right Info Panel `[All]` toggle so attribute changes propagate to following frames even when EVAD's default control checkboxes are hidden.\n- Fixed frame timeline occlusion indicator colors (yellow and red) rendering as muddy brown on dark timeline cards so markers stay vivid and solid."
   },
   "artifacts": {
     "darwin-amd64": {

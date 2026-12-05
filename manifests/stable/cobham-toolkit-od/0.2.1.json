@@ -23,8 +23,8 @@
   },
   "published_at": "2026-11-29T17:25:38Z",
   "release_notes": {
-    "vi": "Automated release of cobham-toolkit-od v0.2.1 (stable channel).",
-    "en": "Automated release of cobham-toolkit-od v0.2.1 (stable channel)."
+    "vi": "### Sửa lỗi\n- Khắc phục lỗi không tự động nạp bộ công cụ AI COME trên các khung iframe LiDAR được tái sử dụng hoặc các tab EVAD gắn kết chậm, giúp công cụ hoạt động ổn định mà không cần tải lại trang.",
+    "en": "### Fixed\n- Fixed assistant injection on reused LiDAR sub-frames and late-attached EVAD browser tabs so toolkit features load reliably without manual page reloads."
   },
   "artifacts": {
     "darwin-amd64": {

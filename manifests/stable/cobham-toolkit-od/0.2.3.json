@@ -23,8 +23,8 @@
   },
   "published_at": "2026-12-03T00:57:41Z",
   "release_notes": {
-    "vi": "Automated release of cobham-toolkit-od v0.2.3 (stable channel).",
-    "en": "Automated release of cobham-toolkit-od v0.2.3 (stable channel)."
+    "vi": "### Cải thiện\n- **Nâng cấp giao diện đồng bộ Cobham UI Kit:** Chuẩn hóa giao diện trình khởi chạy Launcher và EVAD Pixel Art HUD theo hệ thống thiết kế thống nhất với chế độ hiệu năng tối ưu cho không gian làm việc LiDAR.\n\n### Sửa lỗi\n- Khắc phục tình trạng sụt giảm FPS trên khung hình 3D WebGL khi bật Pixel Art HUD bằng cách tối ưu quy tắc hiển thị và theo dõi DOM nhẹ hơn.",
+    "en": "### Improved\n- **Unified Cobham UI Kit Experience:** Upgraded both the Launcher web interface and the EVAD Pixel Art HUD to the shared Cobham design system with performance-tuned rendering presets.\n\n### Fixed\n- Eliminated EVAD 3D viewport FPS drops under the Pixel Art HUD by removing heavy visual overlay effects and optimizing DOM observation."
   },
   "artifacts": {
     "darwin-amd64": {

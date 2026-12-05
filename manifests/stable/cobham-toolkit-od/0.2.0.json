@@ -23,8 +23,8 @@
   },
   "published_at": "2026-11-29T17:02:23Z",
   "release_notes": {
-    "vi": "Automated release of cobham-toolkit-od v0.2.0 (stable channel).",
-    "en": "Automated release of cobham-toolkit-od v0.2.0 (stable channel)."
+    "vi": "### Tính năng mới\n- **Chọn trình duyệt trước & nạp hồ sơ có sẵn từ máy:** Hỗ trợ nhận diện thêm trình duyệt **Cốc Cốc** cùng Chrome, Edge, Chromium; tự động quét các hồ sơ trình duyệt sẵn có trên máy để chọn và sao chép một lần sang môi trường cô lập khi khởi chạy lần đầu.\n- **Sao chép không chặn khi trình duyệt đang mở & đồng bộ lại thủ công:** Tự động bỏ qua kèm cảnh báo đối với các tệp đang bị khóa khi trình duyệt gốc đang chạy, cho phép mở EVAD ngay lập tức và hỗ trợ nút đồng bộ lại từ trình duyệt gốc hoặc tạo hồ sơ trống mới (`+ New Profile`) khi cần.\n\n### Cải thiện\n- **Tối ưu phạm vi thuần EVAD:** Loại bỏ các cấu hình cầu nối LiDAR Studio cũ không còn sử dụng và cập nhật đường dẫn mặc định của EVAD sang cổng `/appen/ui#/welcome`.\n\n### Sửa lỗi\n- Giữ nguyên giá trị đường dẫn EVAD chưa lưu khi người dùng thay đổi lựa chọn trình duyệt và cải thiện độ ổn định khi khớp hồ sơ khởi chạy.",
+    "en": "### Added\n- **Browser-First Native Profile Loader:** Added first-class **Cốc Cốc** browser discovery alongside Chrome, Edge, and Chromium, automatically scanning existing OS browser profiles for one-time isolated cloning on first launch.\n- **Non-Blocking Warn-and-Skip & Manual Re-Sync:** Skips locked browser files with a clear non-blocking warning when the source browser is already open, and provides manual Re-sync and blank profile creation (`+ New Profile`) controls.\n\n### Improved\n- **Pure EVAD Scope:** Removed unused legacy LiDAR Studio bridge settings and updated the default EVAD entry URL to `/appen/ui#/welcome`.\n\n### Fixed\n- Preserved unsaved EVAD URL edits when switching browsers and improved profile matching and fallback reliability."
   },
   "artifacts": {
     "darwin-amd64": {

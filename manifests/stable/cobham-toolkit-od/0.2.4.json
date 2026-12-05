@@ -23,8 +23,8 @@
   },
   "published_at": "2026-12-03T03:14:41Z",
   "release_notes": {
-    "vi": "Automated release of cobham-toolkit-od v0.2.4 (stable channel).",
-    "en": "Automated release of cobham-toolkit-od v0.2.4 (stable channel)."
+    "vi": "### Sửa lỗi\n- Khắc phục màu sắc các nút trạng thái che phủ (vàng 30–70% và đỏ >70%) trong bảng Thuộc tính nhanh và Cài đặt khi dùng giao diện Pixel Art HUD, giúp phân biệt mức độ rõ nét hơn trên nền tối.",
+    "en": "### Fixed\n- Restored crisp, high-contrast yellow (30–70%) and red (>70%) occlusion chip colors in Quick Attributes and Settings under the Pixel Art HUD theme."
   },
   "artifacts": {
     "darwin-amd64": {

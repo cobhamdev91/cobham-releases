@@ -1,51 +1,55 @@
 {
-  "artifacts": {
-    "darwin-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "01c1b496337817564acd4da982c14328fd882ac1b3cd39dc9135e92b80f6db1c",
-      "size_bytes": 4758963,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.0/cobham-toolkit-od-0.4.0-darwin-amd64.tar.zst"
-    },
-    "darwin-arm64": {
-      "archive_type": "tar.zst",
-      "sha256": "85482bab4d665e1a53f1a60335d47786bc8c17910be5758d04d8dcce54812988",
-      "size_bytes": 4486674,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.0/cobham-toolkit-od-0.4.0-darwin-arm64.tar.zst"
-    },
-    "linux-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "2e688b38305c32f51e787cf1402d6d2f03dfd162b4d3d6b656b1c6916262005f",
-      "size_bytes": 5409394,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.0/cobham-toolkit-od-0.4.0-linux-amd64.tar.zst"
-    },
-    "windows-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "73c02d242c98e50ce09d4a847f18954f3e9b0f53872603245edb2a36d63acdb9",
-      "size_bytes": 4751282,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.0/cobham-toolkit-od-0.4.0-windows-amd64.tar.zst"
-    }
-  },
   "manifest": {
+    "schema_version": 1,
+    "id": "cobham-toolkit-od",
+    "name": "Cobham Toolkit OD",
+    "summary": {
+      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)",
+      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.4.0",
+    "wm_class": "cobham-toolkit-od",
+    "icon": "assets/appicon.png",
     "entrypoints": {
       "darwin-amd64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
       "darwin-arm64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
       "linux-amd64": "cobham-toolkit-od",
       "windows-amd64": "cobham-toolkit-od.exe"
-    },
-    "icon": "assets/appicon.png",
-    "id": "cobham-toolkit-od",
-    "name": "Cobham Toolkit OD",
-    "schema_version": 1,
-    "summary": {
-      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates",
-      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)"
-    },
-    "version": "0.4.0",
-    "wm_class": "cobham-toolkit-od"
+    }
   },
   "published_at": "2026-12-05T01:21:30Z",
   "release_notes": {
-    "en": "",
-    "vi": ""
+    "vi": "### Tính năng mới\n- **Bố cục Canvas 6 cột (`studio-6col`) & Camera Focus nổi linh hoạt:** Bổ sung preset chia lưới 6 cột tối ưu cho màn hình rộng cùng cửa sổ Camera Focus nổi tự động neo ở góc trên bên trái khung 3D, tự chuyển đổi mượt mà sang chế độ nổi khi vào các chế độ xem đơn lẻ (`3D / Front / Side / Top`), thu gọn thành nhãn nhỏ khi không di chuột và hỗ trợ cuộn chuột phóng to/thu nhỏ (`1x–8x`), kéo di chuyển vùng nhìn và nhấp đúp để đặt lại zoom.\n- **Bộ chuyển Class 1 chiều / 2 chiều (`A → B` & `A ⇄ B`):** Cho phép chuyển đổi từng luồng giữa 1 chiều và 2 chiều để nhiều class nguồn khác nhau có thể dùng chung một phím tắt chuyển về cùng một class đích mà không báo xung đột; làm gọn danh sách chọn class và đưa thanh tác vụ lên cùng một hàng tiêu đề.\n- **Đổi tên tab \"Cọc tiêu\" thành \"Thuộc tính\" & Bộ quét Track theo Class linh hoạt:** Nâng cấp bộ quét track thành trình chọn tìm kiếm theo bất kỳ Class nào từ danh sách chuẩn hoặc trong scene hiện tại (mặc định chưa chọn sẵn).\n\n### Cải thiện\n- **Đồng bộ số phiên bản chuẩn hóa:** Nhãn phiên bản trong hộp thoại cài đặt (`Alt+S`), gợi ý tiêu đề và nhật ký khởi tạo luôn hiển thị khớp với phiên bản ứng dụng đang cài đặt.\n\n### Sửa lỗi\n- Khắc phục tab Global trên bảng Thuộc tính bên phải để luôn hiển thị các nút chọn nhanh bối cảnh đường (mặc định bật `Apply All`), và loại bỏ mục chọn phạm vi đồng bộ hướng bị lặp thừa trong tab Cài đặt.",
+    "en": "### Added\n- **6-Column Studio Canvas Preset (`studio-6col`) & Anchored Floating Camera Focus:** Added a 6-column workspace preset alongside persistent top-left anchored floating Camera Focus over the 3D pane, seamless floating fallback in single-view focus modes (`focus-main`, `focus-front`, `focus-side`, `focus-top`), compact hover-revealed controls, and direct mouse-wheel zoom (`1x–8x`), drag-to-pan, and double-click reset.\n- **1-Way / 2-Way Quick Class Switcher (`A → B` & `A ⇄ B`):** Added a per-flow direction toggle allowing multiple source classes to share one hotkey toward a single target class without conflict errors, paired with cleaner class dropdowns and an inline header action bar.\n- **Attributes Tab & Flexible Class Track Scanner:** Renamed the Cone tab to **Attributes** and upgraded the track scanner into a searchable Class picker supporting any registry or live scene class (unselected by default).\n\n### Improved\n- **Single-Source Version Display:** Synchronized the in-EVAD settings modal badge, tooltip, and startup log with the active application version.\n\n### Fixed\n- Fixed the Right Info Panel Global tab to display quick Road Scene radio buttons with `Apply All` enabled by default, and removed the redundant Heading Sync scope dropdown from the Settings tab."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.0/cobham-toolkit-od-0.4.0-darwin-amd64.tar.zst",
+      "sha256": "01c1b496337817564acd4da982c14328fd882ac1b3cd39dc9135e92b80f6db1c",
+      "size_bytes": 4758963,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.0/cobham-toolkit-od-0.4.0-darwin-arm64.tar.zst",
+      "sha256": "85482bab4d665e1a53f1a60335d47786bc8c17910be5758d04d8dcce54812988",
+      "size_bytes": 4486674,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.0/cobham-toolkit-od-0.4.0-linux-amd64.tar.zst",
+      "sha256": "2e688b38305c32f51e787cf1402d6d2f03dfd162b4d3d6b656b1c6916262005f",
+      "size_bytes": 5409394,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.0/cobham-toolkit-od-0.4.0-windows-amd64.tar.zst",
+      "sha256": "73c02d242c98e50ce09d4a847f18954f3e9b0f53872603245edb2a36d63acdb9",
+      "size_bytes": 4751282,
+      "archive_type": "tar.zst"
+    }
   }
 }

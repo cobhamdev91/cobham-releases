@@ -23,8 +23,8 @@
   },
   "published_at": "2026-12-01T18:16:31Z",
   "release_notes": {
-    "vi": "Automated release of cobham-toolkit-od v0.2.2 (stable channel).",
-    "en": "Automated release of cobham-toolkit-od v0.2.2 (stable channel)."
+    "vi": "### Tính năng mới\n- **Giao diện EVAD Pixel Art HUD (16-Bit Cyber Arcade Grid):** Áp dụng giao diện Pixel Art tương phản cao mặc định cho toàn bộ hộp thoại cài đặt (`Alt+S`), bảng kiểm tra QA, bảng thuộc tính và các HUD nổi trên khung hình 3D.\n- **Chuyển đổi giao diện trực tiếp không cần tải lại trang:** Bổ sung nút bật/tắt `[PX: ON]` / `[PX: OFF]` ngay trên thanh tiêu đề hộp thoại cài đặt trong EVAD và mục chọn giao diện HUD trong Launcher, đồng bộ tức thì giữa các khung hình và lưu tự động.",
+    "en": "### Added\n- **EVAD Pixel Art HUD (16-Bit Cyber Arcade Grid):** Styled all in-EVAD assistant modals (`Alt+S`), QA inspection dialogs, attribute panels, and floating 3D-canvas HUD overlays with a crisp high-contrast pixel aesthetic by default.\n- **Live Instant Theme Switch:** Added a `[PX: ON]` / `[PX: OFF]` toggle directly in the EVAD settings modal header alongside an HUD Theme selector in the Launcher UI, syncing live across frames without reloading the browser."
   },
   "artifacts": {
     "darwin-amd64": {

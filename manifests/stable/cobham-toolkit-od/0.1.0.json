@@ -23,8 +23,8 @@
   },
   "published_at": "2026-11-29T14:12:10Z",
   "release_notes": {
-    "vi": "Automated release of cobham-toolkit-od v0.1.0 (stable channel).",
-    "en": "Automated release of cobham-toolkit-od v0.1.0 (stable channel)."
+    "vi": "### Tính năng mới\n- **Trình khởi chạy EVAD không cần Extension:** Ra mắt ứng dụng độc lập tự động tích hợp bộ công cụ AI COME LiDAR & QA ngay khi mở trang EVAD trên các trình duyệt nhân Chromium (Google Chrome, Microsoft Edge, Chromium hoặc đường dẫn tùy chỉnh) trên Windows, Linux và macOS.\n- **Trình khởi chạy đa hồ sơ & khay hệ thống (System Tray):** Cho phép quản lý nhiều hồ sơ trình duyệt cô lập, chuyển đổi chế độ lưu trữ dữ liệu Toolkit dùng chung hoặc tách riêng theo từng hồ sơ, xem và sao lưu danh sách hồ sơ Toolkit (JSON), đồng thời thu gọn xuống khay hệ thống để mở nhanh hồ sơ hoặc thoát gọn toàn bộ phiên đang chạy.\n- **Đồng bộ lưu trữ bền vững:** Tự động khôi phục và lưu trữ an toàn cài đặt cũng như hồ sơ người dùng theo từng phiên làm việc.",
+    "en": "### Added\n- **Zero-Extension EVAD Launcher:** Initial release of the standalone launcher that automatically injects the AI COME LiDAR & QA toolkit across EVAD tabs and sub-frames on Chromium-based browsers (Google Chrome, Microsoft Edge, Chromium, or a custom executable) for Windows, Linux, and macOS.\n- **Multi-Profile Launcher & System Tray:** Manage multiple isolated browser profiles, toggle between shared or profile-isolated toolkit storage, inspect and export JSON backups of toolkit profiles, and minimize to the system tray for quick profile launching and clean session teardown.\n- **Durable Storage Persistence:** Automatically hydrates and persists user settings and toolkit profiles across sessions."
   },
   "artifacts": {
     "darwin-amd64": {

@@ -23,8 +23,8 @@
   },
   "published_at": "2026-12-03T09:02:01Z",
   "release_notes": {
-    "vi": "Automated release of cobham-toolkit-od v0.2.6 (stable channel).",
-    "en": "Automated release of cobham-toolkit-od v0.2.6 (stable channel)."
+    "vi": "### Sửa lỗi\n- Khôi phục hoàn toàn tính năng **Apply All (`[All]`)** trên bảng Thuộc tính bên phải tương thích 100% với hành vi gốc của EVAD: cả thao tác **chọn giá trị rồi bấm `[All]`** lẫn **bật `[All]` trước rồi chọn giá trị** đều áp dụng ngay sang các frame sau, đồng bộ Grid View và tuân thủ đúng quy tắc khóa pre-annotation của EVAD.",
+    "en": "### Fixed\n- Restored full EVAD parity for the Right Info Panel **`[All]`** Apply-All toggle: both **Select Option → `[All]`** and **`[All]` → Select Option** workflows now propagate attributes across following frames immediately, refresh Grid View, and respect EVAD pre-annotation lock rules."
   },
   "artifacts": {
     "darwin-amd64": {
