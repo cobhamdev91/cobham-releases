@@ -1,62 +1,19 @@
 {
-  "artifacts": {
-    "darwin-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "ee110dca1a3e825187235a85f6237c839375a5ab6e3128b410c03e63319989fa",
-      "size_bytes": 31084107,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-darwin-amd64.tar.zst"
-    },
-    "darwin-arm64": {
-      "archive_type": "tar.zst",
-      "sha256": "a2ce3d007ffb3991960641d1d70c6c74de50084a4379e54f444b4642d9eb26ed",
-      "size_bytes": 28967577,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-darwin-arm64.tar.zst"
-    },
-    "linux-amd64-webkit40": {
-      "archive_type": "tar.zst",
-      "sha256": "e5ac866dd2e019de19a56090dc251e94a5113dfe5968a6a5e0d13dc4785e2215",
-      "size_bytes": 20361885,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-linux-amd64-webkit40.tar.zst"
-    },
-    "linux-amd64-webkit41": {
-      "archive_type": "tar.zst",
-      "sha256": "713fa42acf06a3095def881c5af6dfa4379a807cabe054245b43e65adc133185",
-      "size_bytes": 20194677,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-linux-amd64-webkit41.tar.zst"
-    },
-    "windows-amd64": {
-      "archive_type": "tar.zst",
-      "sha256": "20a31cbad9e90891bf5a47df7ed076fe538d5057036108c33bf7e286a061b803",
-      "size_bytes": 20680257,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-windows-amd64.tar.zst"
-    }
-  },
   "manifest": {
-    "addons": [
-      {
-        "approx_size_mb": 2200,
-        "description": {
-          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
-          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
-        },
-        "id": "ai-rag",
-        "title": {
-          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
-          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
-        },
-        "uv_extra": "ml"
-      }
-    ],
-    "cli_shims": [
-      {
-        "name": "wfh",
-        "target": "wfh"
-      }
-    ],
-    "companion_binaries": [
-      "./cmd/wfh-daemon",
-      "./cmd/wfh"
-    ],
+    "schema_version": 1,
+    "id": "workflowhub",
+    "name": "WorkflowHub v3",
+    "summary": {
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)",
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "version": "0.5.0",
+    "wm_class": "workflowhub-v3",
+    "icon": "apps/desktop/assets/appicon.png",
     "entrypoints": {
       "darwin-amd64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
       "darwin-arm64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
@@ -64,28 +21,75 @@
       "linux-arm64": "workflowhub-v3",
       "windows-amd64": "workflowhub-v3.exe"
     },
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
     "env": {
       "WFH_HOME": "${COBHAM_DATA_DIR}"
     },
-    "icon": "apps/desktop/assets/appicon.png",
-    "id": "workflowhub",
-    "name": "WorkflowHub v3",
     "python": {
-      "project_dir": "python/ai_worker",
       "required": false,
-      "version": "3.12"
+      "version": "3.12",
+      "project_dir": "python/ai_worker"
     },
-    "schema_version": 1,
-    "summary": {
-      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
-      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
-    },
-    "version": "0.5.0",
-    "wm_class": "workflowhub-v3"
+    "addons": [
+      {
+        "id": "ai-rag",
+        "title": {
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)",
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)"
+        },
+        "description": {
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức.",
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction."
+        },
+        "approx_size_mb": 2200,
+        "uv_extra": "ml"
+      }
+    ]
   },
   "published_at": "2026-12-03T13:40:21Z",
   "release_notes": {
-    "en": "",
-    "vi": ""
+    "vi": "### Tính năng mới\n- **Đồng bộ `README.md` & tài liệu trong `.worktrees/`:** Tự động lập chỉ mục `README.md` (ở thư mục gốc, `apps/*`, `packages/*`) và đồng bộ tài liệu từ các nhánh `.worktrees/*` có tách biệt nguồn theo worktree, đồng thời giữ đồ thị tri thức và danh mục `AGENTS.md` chính không bị nhiễu bởi nhánh phụ.\n- **Đồ thị gói phần mềm, tệp đóng gói & ký hiệu API (`code_package`, `code_artifact`, `code_symbol`):** Tự động trích xuất package manifest (`package.json`, `go.mod`, `pyproject.toml`, `Cargo.toml`), tệp phát hành (`.tgz`, `SHA256SUMS`, bản phân phối) và các ký hiệu/props được export từ Go, TypeScript, Vue và CSS lên Knowledge Graph kèm bộ lọc đồng bộ trên giao diện Desktop.\n- **Đọc chéo kho mã nguồn & cập nhật metadata dự án qua MCP:** Bổ sung các công cụ MCP `docs_get` (đọc từng đoạn theo dòng), `project_metadata_update`, `repo_files_list` và `repo_file_read` (chỉ đọc, có kiểm soát đường dẫn an toàn), cùng khả năng tự điền `tech_stack` ban đầu khi tạo/quét dự án.\n- **Tự động đồng bộ khối `workflowhub:mcp-context` trong `AGENTS.md`:** Khi đồng bộ dự án, tự động chèn hoặc cập nhật khối hướng dẫn gọi `context_brief` với `project_id=\"<slug>\"`, `memory_search`, `kg_query` và `project_relations_list` kèm cơ chế fallback đọc tệp cục bộ khi không có kết nối MCP.\n\n### Cải thiện\n- Nâng cấp bộ tách từ FTS5 hỗ trợ đầy đủ tiếng Việt (`đ`/`Đ` và dấu Unicode), bổ sung fallback truy vấn `OR` khi tìm kiếm nhiều từ khóa và thống nhất tìm kiếm trên `workspace_fts` (tài liệu, ghi nhớ và thực thể đồ thị) cho `hybrid_search`.\n- Tinh gọn dữ liệu trả về của `docs_list` trên MCP, hỗ trợ lọc theo worktree, tự động lập chỉ mục tìm kiếm ngầm và kết hợp ghi nhớ dự án + toàn cục trong `context_brief`.\n\n### Sửa lỗi\n- Khắc phục lỗi mất liên kết neo của thực thể khái niệm H2 trên Knowledge Graph và chuẩn hóa kiểm tra tham chiếu dự án trong `AGENTS.md` để ngăn ký tự khoảng trắng hoặc phân tách đường dẫn không hợp lệ.",
+    "en": "### Added\n- **`README.md` & `.worktrees/` Context Sync:** Automatically indexes repository `README.md` files (root, `apps/*`, `packages/*`) and deduplicated `.worktrees/*` context docs with per-worktree filtering, while keeping the project Knowledge Graph and root `AGENTS.md` categories scoped to main `contexts/`.\n- **Packaging, Artifact & Exported Symbol Graph (`code_package`, `code_artifact`, `code_symbol`):** Extracts package manifests (`package.json`, `go.mod`, `pyproject.toml`, `Cargo.toml`), build artifacts (`.tgz`, `SHA256SUMS`, release archives), and exported symbols/props from Go, TypeScript, Vue, and CSS into the Knowledge Graph with matching desktop scope filter chips.\n- **Cross-Repo Read-Only Inspection & Metadata Auto-Hydration:** Added `docs_get` (line/byte-sliced reads), `project_metadata_update`, `repo_files_list`, and `repo_file_read` (safe read-only cross-repo inspection) MCP tools, plus one-time automatic `tech_stack` hydration on project scan.\n- **Automatic `workflowhub:mcp-context` Block in `AGENTS.md`:** Automatically inserts or refreshes a managed MCP context bootstrap block in each synced project's `AGENTS.md` referencing `context_brief` (`project_id=\"<slug>\"`), `memory_search`, `kg_query`, and `project_relations_list` with local-file fallback instructions.\n\n### Improved\n- Upgraded FTS5 tokenization for full Unicode and Vietnamese (`đ`/`Đ`) boundary handling with multi-term `OR` fallback, unified `workspace_fts` retrieval (docs, memories, and KG entities) in `hybrid_search`, and background debounced search auto-indexing.\n- Slimmed MCP `docs_list` payloads with `worktree` filtering and merged project + global memories inside `context_brief`.\n\n### Fixed\n- Fixed H2 concept entity anchor matching in the Knowledge Graph builder and hardened `AGENTS.md` project reference validation against whitespace, format runes, and path separators."
+  },
+  "artifacts": {
+    "darwin-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-darwin-amd64.tar.zst",
+      "sha256": "ee110dca1a3e825187235a85f6237c839375a5ab6e3128b410c03e63319989fa",
+      "size_bytes": 31084107,
+      "archive_type": "tar.zst"
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-darwin-arm64.tar.zst",
+      "sha256": "a2ce3d007ffb3991960641d1d70c6c74de50084a4379e54f444b4642d9eb26ed",
+      "size_bytes": 28967577,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-linux-amd64-webkit40.tar.zst",
+      "sha256": "e5ac866dd2e019de19a56090dc251e94a5113dfe5968a6a5e0d13dc4785e2215",
+      "size_bytes": 20361885,
+      "archive_type": "tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-linux-amd64-webkit41.tar.zst",
+      "sha256": "713fa42acf06a3095def881c5af6dfa4379a807cabe054245b43e65adc133185",
+      "size_bytes": 20194677,
+      "archive_type": "tar.zst"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.5.0/workflowhub-0.5.0-windows-amd64.tar.zst",
+      "sha256": "20a31cbad9e90891bf5a47df7ed076fe538d5057036108c33bf7e286a061b803",
+      "size_bytes": 20680257,
+      "archive_type": "tar.zst"
+    }
   }
 }
