@@ -45,7 +45,7 @@
   },
   "published_at": "2026-12-05T17:20:20Z",
   "release_notes": {
-    "en": "",
-    "vi": ""
+    "en": "### Fixed\n- Removed legacy HTTP bridge (`localhost:3998/api/bridge`, `localhost:3999`), LiDAR Studio polling, Chrome Extension relay, and `GM_xmlhttpRequest` shims from the EVAD assistant bundle, eliminating CSP violations and `ERR_CONNECTION_REFUSED` errors in DevTools Console.\n- Preserved intra-EVAD `top <-> lidar.html` `postMessage` state synchronization with regression tests verifying zero outbound HTTP or `BroadcastChannel` calls.\n\n### Improved\n- Replaced ambient `unsafeWindow` globals with safe `globalThis` lookups, cleaned up unused TypeScript imports/locals/parameters across `toolkit/assistant/`, and formatted all Go source files with `gofmt`.",
+    "vi": "### Sửa lỗi\n- Gỡ bỏ hoàn toàn mã nguồn cầu nối HTTP cũ (`localhost:3998/api/bridge`, `localhost:3999`), trình đồng bộ LiDAR Studio, relay Chrome Extension và shim `GM_xmlhttpRequest` khỏi bộ công cụ trợ lý EVAD, chấm dứt các lỗi CSP và `ERR_CONNECTION_REFUSED` trong DevTools Console.\n- Giữ nguyên cơ chế đồng bộ nội bộ giữa trang EVAD ngoài (`window.top`) và khung `lidar.html` qua `postMessage` cùng bộ kiểm thử hồi quy xác minh không phát sinh yêu cầu mạng ngoài.\n\n### Cải thiện\n- Loại bỏ các tham chiếu `unsafeWindow` dạng biến toàn cục, dọn sạch các import/biến/tham số dư thừa trên `toolkit/assistant/` và chuẩn hóa định dạng `gofmt` cho mã nguồn Go."
   }
 }
