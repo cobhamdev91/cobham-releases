@@ -3,43 +3,43 @@
     "darwin-amd64": {
       "archive_type": "raw",
       "binary_name": "CobhamHub-macOS-universal.dmg",
-      "sha256": "e29612f2db36b70732a84270b88d7f1714efa4e24028a57d290bc012c3f3d4cf",
-      "size_bytes": 15994310,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-macOS-universal.dmg"
+      "sha256": "b3930a3bd3fdce5b86cce879951fc44d0df2b3406766b13b2a59fc4abb57b3ad",
+      "size_bytes": 16112598,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.4.0/CobhamHub-macOS-universal.dmg"
     },
     "darwin-arm64": {
       "archive_type": "raw",
       "binary_name": "CobhamHub-macOS-universal.dmg",
-      "sha256": "e29612f2db36b70732a84270b88d7f1714efa4e24028a57d290bc012c3f3d4cf",
-      "size_bytes": 15994310,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-macOS-universal.dmg"
+      "sha256": "b3930a3bd3fdce5b86cce879951fc44d0df2b3406766b13b2a59fc4abb57b3ad",
+      "size_bytes": 16112598,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.4.0/CobhamHub-macOS-universal.dmg"
     },
     "linux-amd64-webkit40": {
       "archive_type": "tar.zst",
       "binary_name": "cobham-hub",
-      "sha256": "4c227e2b836bde3506c16b3eb8cacf4a7b7818b947c1a47bba2088e638ff8070",
-      "size_bytes": 7758234,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-Linux-x64-webkit40.tar.zst"
+      "sha256": "b71514206db5ebadad17b3cbedea616fc312fe81d274a7f38fad84eee4b88098",
+      "size_bytes": 7804681,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.4.0/CobhamHub-Linux-x64-webkit40.tar.zst"
     },
     "linux-amd64-webkit41": {
       "archive_type": "tar.zst",
       "binary_name": "cobham-hub",
-      "sha256": "acd2f91e2b8db0fe77e4b848134b28f856bfa5589ed25c01c021208a469456b1",
-      "size_bytes": 7752637,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-Linux-x64-webkit41.tar.zst"
+      "sha256": "b981b6ff50445e187032cdab898522acc6e5e1385bef5288e100dfa005214b2f",
+      "size_bytes": 7806406,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.4.0/CobhamHub-Linux-x64-webkit41.tar.zst"
     },
     "windows-amd64": {
       "archive_type": "raw",
       "binary_name": "CobhamHub-Windows-x64-Setup.exe",
-      "sha256": "02adbc4311c9314e3b3f2f854f4ce183c21223b980d3a2de54b690b86139297f",
-      "size_bytes": 9969634,
-      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.3.0/CobhamHub-Windows-x64-Setup.exe"
+      "sha256": "f32916d92f460bb2476d73f0fb697265a89ce95df8057ea5c2cf5bafc74ed977",
+      "size_bytes": 10019505,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/hub-v0.4.0/CobhamHub-Windows-x64-Setup.exe"
     }
   },
-  "published_at": "2026-12-03T10:13:21Z",
+  "published_at": "2026-12-05T08:52:04Z",
   "release_notes": {
-    "en": "",
-    "vi": ""
+    "en": "### Added\n- **Richer Store Detail Page & Lightbox Gallery:** Displays real application icons (from local installs or public catalog assets), supported OS badges, categories, tags, external links (homepage, docs, issues, changelog), installed/updated timestamps, and a screenshot gallery with a keyboard-navigable lightbox modal.\n- **Aggregated \"What's New\" & Collapsible Changelog Timeline:** Summarizes multi-version release notes before upgrading, organizes version history into collapsible accordions with semantic badges (`Feature`, `Fix`, `Improved`), expands runtime details with sidecar version/license/SHA-256 specs, and adds quick-copy buttons for terminal CLI shims.\n- **Category Filters & Batch Update All:** Adds application category filter chips and a consolidated \"Update All\" flow with aggregated release previews queued within host concurrency limits.\n- **Detailed Per-App Footprint & Cache Pruning:** Breaks down disk consumption per application across active binaries, retained rollback versions, Python virtualenvs, and user data, alongside one-click pruning for inactive rollback copies and individual shared HuggingFace model caches.\n- **Portable Ecosystem Profile Export / Import:** Exports installed apps and add-ons to JSON and previews cross-platform migration with automatic incompatible add-on filtering, host GPU add-on recommendations, intact preservation of already-installed apps, and an unchecked-by-default opt-in gate for applying Hub settings/custom catalogs.\n\n### Improved\n- **Instant Local Catalog Cache (`ETag` / `304 Not Modified`):** Hydrates cached Store metadata immediately at startup and validates freshness conditionally to save bandwidth and keep Store browsing available offline.\n- **Automated Bilingual Release Notes & Public Store Media Publishing:** Resolves clean bilingual user-facing changelogs and automatically publishes verified app icons and screenshot assets during release pipelines.\n\n### Fixed\n- Preserved previously cached Store catalog data instead of clearing the list when a background catalog refresh fails offline.",
+    "vi": "### Tính năng mới\n- **Trang Store & xem ảnh nâng cấp:** Hiển thị biểu tượng thật của từng ứng dụng (khi đã cài hoặc trên catalog), danh sách hệ điều hành hỗ trợ, nhóm ứng dụng, thẻ chủ đề, liên kết nhanh (trang chủ, tài liệu, báo lỗi, nhật ký thay đổi), và thư viện ảnh màn hình kèm hộp thoại phóng to hỗ trợ phím mũi tên và Esc.\n- **Lịch sử thay đổi có cấu trúc & \"Có gì mới\":** Tóm tắt tự động mọi điểm mới qua nhiều phiên bản khi nâng cấp ứng dụng, hiển thị lịch sử phiên bản dạng mở gọn với nhãn phân loại (`Tính năng`, `Sửa lỗi`, `Cải thiện`), thông số chi tiết các sidecar đi kèm và nút sao chép nhanh lệnh CLI.\n- **Cập nhật hàng loạt & lọc theo nhóm:** Thêm bộ lọc nhóm ứng dụng cùng nút \"Cập nhật tất cả\" để xem trước thay đổi và cập nhật nhiều ứng dụng tương thích song song.\n- **Phân tích dung lượng chi tiết & dọn dẹp an toàn:** Thống kê dung lượng từng ứng dụng (bản đang chạy, các bản dự phòng cũ, môi trường Python, dữ liệu cá nhân) cho phép xóa bớt bản dự phòng cũ hoặc xóa từng mô hình AI HuggingFace dùng chung.\n- **Xuất / Nhập hồ sơ hệ sinh thái:** Sao lưu ứng dụng và add-on ra tệp JSON di động để khôi phục sang máy mới với bước xem trước thích ứng theo hệ điều hành, tự loại add-on không tương thích, gợi ý GPU khi khả dụng, và tùy chọn bảo mật tách riêng phần áp dụng cài đặt Hub.\n\n### Cải thiện\n- **Khởi động tức thì với cache ETag:** Lưu bộ đệm danh mục cục bộ kèm kiểm tra HTTP `ETag` (`304 Not Modified`), giúp mở Store ngay cả khi ngoại tuyến và tiết kiệm băng thông làm mới.\n- **Tự động hóa ghi chú phát hành & ảnh Store khi phát hành:** Hỗ trợ tổng hợp ghi chú song ngữ từ nhật ký phát hành và tự động đồng bộ ảnh màn hình, biểu tượng ứng dụng lên kênh phát hành công khai.\n\n### Sửa lỗi\n- Cải thiện khả năng giữ nguyên danh mục ứng dụng đã tải gần nhất thay vì xóa trắng danh sách khi mất kết nối mạng trong lúc làm mới."
   },
-  "version": "0.3.0"
+  "version": "0.4.0"
 }
