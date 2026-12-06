@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "20daa7a8396f9fe894b590fd6bb6588beaf4e1d401b3af307d87b40f206206a4",
+      "size_bytes": 31239953,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.2/workflowhub-0.7.2-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "a5f1348deb8537039bc20b52a609a9e7bc17cccdfeddb1ecc0358daeb4811e7c",
+      "size_bytes": 29060539,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.2/workflowhub-0.7.2-darwin-arm64.tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "archive_type": "tar.zst",
+      "sha256": "c3775239351d081cef1d307a67ff6667867ba95370d0f4f1b5b8223c1c49b28a",
+      "size_bytes": 20439599,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.2/workflowhub-0.7.2-linux-amd64-webkit40.tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "77ab97734c316395e2b83bd54ae47a2374f1084fb44075463957de83988241c7",
+      "size_bytes": 20345828,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.2/workflowhub-0.7.2-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "4bb4d37d4c8dc6a860b18a5006acdb81e59e44845a4fcf1e80b5f2142f1fc35b",
+      "size_bytes": 20767052,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.2/workflowhub-0.7.2-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "darwin-amd64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "darwin-arm64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "linux-amd64": "workflowhub-v3",
+      "linux-arm64": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "WorkflowHub v3",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "0.7.2",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-06T07:26:37Z",
+  "release_notes": {
+    "en": "### Improved\n- **Direct Category Tab Bar for Docs (`DocsView`):**\n  - Replaced the hidden category filter dropdown with a direct horizontal tab bar (`DocsCategoryTabs.vue`) displaying `All` alongside every discovered `contexts/` category (`plan`, `specs`, `release`, `task`, `general`, `readme`, plus any custom category folders automatically) with live document counts.\n  - Added canonical ordering via `DOC_CATEGORY_ORDER` / `sortDocCategories` and distinct badge styling for `release` and `readme`.\n  - Updated English/Vietnamese translations (`docs.allCategories`, `docs.categoryTabsAria`) and removed dead filter locale keys.\n- **Expanded Codebase Lint & Static Verification (`scripts/lint.sh`, CI):**\n  - Extended `./scripts/lint.sh` to run `go vet ./...` and frontend `vue-tsc --noEmit` in addition to `gofmt` and `tab_width = 2` / single-EOF-newline validation.\n  - Added an explicit `gofmt` verification step to `windows-verify.yml`.\n- Bumped Hub release version to `0.7.2` (`cobham-app.json`, `HubAppVersion`, frontend `package.json`) and RPC `AppVersion` to `0.10.2`.",
+    "vi": "### Cải thiện\n- **Thanh Tab danh mục trực tiếp cho màn hình Tài liệu (`DocsView`):**\n  - Thay thế dropdown lọc danh mục ẩn bằng thanh tab trực tiếp (`DocsCategoryTabs.vue`) hiển thị ngay `Tất cả` cùng toàn bộ danh mục thực tế từ `contexts/` (`plan`, `specs`, `release`, `task`, `general`, `readme`, và tự động nhận thêm mọi thư mục danh mục tùy biến mới) kèm số lượng tài liệu theo từng mục.\n  - Chuẩn hóa thứ tự hiển thị danh mục qua `DOC_CATEGORY_ORDER` / `sortDocCategories` và bổ sung màu badge riêng cho `release` và `readme`.\n  - Đồng bộ bộ từ điển song ngữ Anh–Việt (`docs.allCategories`, `docs.categoryTabsAria`) và dọn sạch các khóa i18n không còn dùng.\n- **Nâng cấp bộ kiểm tra Lint toàn codebase (`scripts/lint.sh`, CI):**\n  - Mở rộng `./scripts/lint.sh` để ngoài `gofmt` và chuẩn `tab_width = 2` / single EOF newline sẽ chạy thêm `go vet ./...` và kiểm tra kiểu TypeScript/Vue (`vue-tsc --noEmit`).\n  - Bổ sung bước kiểm tra `gofmt` vào workflow CI `windows-verify.yml`.\n- Đồng bộ phiên bản ứng dụng `0.7.2` (`cobham-app.json`, `HubAppVersion`, `package.json`) và `AppVersion` RPC `0.10.2`."
+  }
+}
