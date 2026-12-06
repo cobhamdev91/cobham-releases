@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "56ce8b1db965b0e664e9b80954dd73f1586780ba86905da3f72deb4ec4cc3226",
+      "size_bytes": 31236560,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.8.0/workflowhub-0.8.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "ef60f3e9b944db60a513d2e2b6585282bf91ef42e27378b5263751e6aa20408b",
+      "size_bytes": 29082661,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.8.0/workflowhub-0.8.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "archive_type": "tar.zst",
+      "sha256": "a94b1acba306f8533e60be00c50a7bb90839c2b8a5a65467ebd3dfcf15981f46",
+      "size_bytes": 20459734,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.8.0/workflowhub-0.8.0-linux-amd64-webkit40.tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "9e35f8bb132cdef7efdd7095c49ade7211671681e74f8adb312f6e18479f7713",
+      "size_bytes": 20297569,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.8.0/workflowhub-0.8.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "d974a943c7c20aefd3c1cff084720dab6ebc4f15b4ffd314b50bc87dafc184d3",
+      "size_bytes": 20793942,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.8.0/workflowhub-0.8.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "darwin-amd64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "darwin-arm64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "linux-amd64": "workflowhub-v3",
+      "linux-arm64": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "WorkflowHub v3",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "0.8.0",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-06T11:27:14Z",
+  "release_notes": {
+    "en": "### New Features & UX Improvements\n- **Compact Single-Row `PageHeader` (Option A):**\n  - Consolidated breadcrumbs, page heading (`<h1>` + count badge), filters, and actions into a single compact horizontal bar (~44px) while preserving WAI-ARIA breadcrumb semantics across all views.\n- **TopBar Daemon Process Control Dropdown (`DaemonProcessMenu`):**\n  - Removed the redundant standalone `/runtime` page (redirecting `/runtime` to Overview) and moved all runtime processes (`wfh-daemon`, `WorkflowHub Desktop`, `Python AI Worker`, `Ollama`, `PTY`, `active_jobs`) into the TopBar **Daemon** popover with `[status dot] [name] [PID] [icon actions]`, polling only while open.\n- **Dual-Scope Tabbed Settings & Merged AI Add-on:**\n  - Reorganized Global Settings into 6 horizontal tabs (`Appearance`, `Lists & Search`, `Data & Logs`, `AI & RAG Runtime`, `AI Providers`, `MCP & Shortcuts`), merging the standalone AI Add-on worker card and KG AI toggles (`autoEnrich` / `autoRebuild`) into `AI & RAG Runtime` (`/ai-addon` redirects to `/settings?tab=ai`).\n  - Enabled Project-scoped Settings so opening Settings from a project preserves project context and shows only per-project tabs: `Lists & Search` (Global inheritance + per-project overrides) and `Data & Logs` (read-only Global retention summary + project-scoped log count and cleanup actions).\n- **Three Seeded Composite DAG Templates & Markdown Report Export (`022_composite_dag_templates.sql`):**\n  - Added two deterministic read-only builtin actions (`builtin:generate_project_report`, `builtin:verify_project_readiness`) and seeded three Composite DAG templates: **Project Full Sync**, **Project Status / Release Report**, and **Pre-Release Verification**.\n  - Added an **Export Report (.md)** icon button on `ExecutionDetailPanel` to download Markdown reports directly from execution results.\n- **Knowledge Graph Inspection Redesign (`KnowledgeView`):**\n  - Unified `KG_LIST_DEFAULT_LIMIT` to `200` (fixing the `All` vs scoped count discrepancy), converted scope selection to `FilterDropdown`, and removed the manual AI text extraction panel and redundant bottom inspector.\n  - Added a clickable color-coded node-type Legend (`kg-canvas-legend`) and unified node inspection in the Right Panel with independently scrollable bounded sections plus inline relation search and relation-type filtering.\n- **Task & Issue UI Simplification:**\n  - Hid unused `priority` filters, badges, and form selects from Task and Issue views while preserving database and MCP compatibility (defaulting to `medium`).\n- Bumped Hub release version to `0.8.0` (`cobham-app.json`, `HubAppVersion`, frontend `package.json`) and RPC `AppVersion` to `0.11.0`.",
+    "vi": "### Tính năng mới & Cải thiện UX\n- **Header 1 dòng gọn gàng (`PageHeader` Option A):**\n  - Hợp nhất breadcrumb và tiêu đề trang (`<h1>` + bộ đếm) cùng cụm bộ lọc/thao tác về 1 thanh ngang gọn (~44px), tăng tối đa diện tích nội dung trên mọi màn hình mà vẫn giữ chuẩn tiếp cận WAI-ARIA.\n- **Điều khiển tiến trình nền ngay trên Daemon Dropdown (`DaemonProcessMenu`):**\n  - Bỏ trang `Tiến trình & PID` rời (`/runtime` chuyển hướng về Tổng quan) và đưa toàn bộ tiến trình (`wfh-daemon`, `WorkflowHub Desktop`, `Python AI Worker`, `Ollama`, `PTY`, `active_jobs`) lên menu thả xuống **Daemon** ở TopBar theo định dạng `[chấm trạng thái] [tên] [PID] [nút icon]`, chỉ poll khi mở menu.\n- **Cài đặt 2 Scope (Toàn cục & Dự án) dạng Tab + gộp Trình chạy AI:**\n  - Chia trang Cài đặt Toàn cục thành 6 tab rõ ràng (`Giao diện`, `Danh sách & Tìm kiếm`, `Dữ liệu & Nhật ký`, `AI & Trình chạy RAG`, `Nhà cung cấp AI`, `MCP & Phím tắt`), gộp trang `Trình chạy AI` lẻ và mục `AI & Tri thức` (`autoEnrich` / `autoRebuild`) vào chung tab `AI & Trình chạy RAG` (`/ai-addon` chuyển hướng về `/settings?tab=ai`).\n  - Hỗ trợ mở Cài đặt ngay trong phạm vi Dự án mà không bị đẩy ra Toàn cục, chỉ hiển thị 2 tab áp dụng riêng cho dự án: `Danh sách & Tìm kiếm` (kế thừa Toàn cục + ghi đè riêng từng dự án) và `Dữ liệu & Nhật ký` (tóm tắt chính sách Toàn cục + thống kê và dọn/xóa log riêng cho dự án đó).\n- **3 mẫu Quy trình DAG tổng hợp & Xuất báo cáo Markdown (`022_composite_dag_templates.sql`):**\n  - Bổ sung 2 hành động tích hợp sẵn (`builtin:generate_project_report`, `builtin:verify_project_readiness`) và 3 mẫu Composite DAG sẵn dùng: **Project Full Sync**, **Project Status / Release Report**, và **Pre-Release Verification**.\n  - Thêm nút biểu tượng **Xuất báo cáo (.md)** ngay trên `ExecutionDetailPanel` để tải nhanh báo cáo Markdown từ kết quả thực thi.\n- **Tái thiết kế Đồ thị tri thức (`KnowledgeView`):**\n  - Khắc phục lỗi lệch giới hạn số nút (`KG_LIST_DEFAULT_LIMIT` đồng bộ `200` với bộ lọc phạm vi), chuyển bộ lọc phạm vi sang `FilterDropdown`, loại bỏ form trích xuất AI thủ công và bảng chi tiết đáy dư thừa.\n  - Bổ sung thanh chú giải màu theo loại nút tương tác được (`kg-canvas-legend`) và gom toàn bộ chi tiết nút vào Right Panel với các vùng cố định chiều cao cuộn độc lập cùng ô lọc/tìm kiếm quan hệ liên kết.\n- **Đơn giản hóa giao diện Tác vụ & Sự cố:**\n  - Ẩn hoàn toàn trường `priority` khỏi bộ lọc, thẻ danh sách, bảng chi tiết và biểu mẫu (giữ nguyên cột DB mặc định `medium` để tương thích ngược).\n- Đồng bộ phiên bản ứng dụng `0.8.0` (`cobham-app.json`, `HubAppVersion`, `package.json`) và `AppVersion` RPC `0.11.0`."
+  }
+}
