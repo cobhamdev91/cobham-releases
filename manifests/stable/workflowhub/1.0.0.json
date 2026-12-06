@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "f6bbc4f1f36194f5be4579f8e88f585bc61093d29c448742b19f3c5d995d794e",
+      "size_bytes": 21151893,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.0/workflowhub-1.0.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "579de1e8a8c6f80397c12db47eb5946c7c7555c7a064f482344f68d59179cabe",
+      "size_bytes": 21550557,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.0/workflowhub-1.0.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.0",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-06T14:31:53Z",
+  "release_notes": {
+    "en": "### Official Rebrand & v1.0.0 Milestone\n- **Rebranded to Cobham Workflowhub (`cobham-workflowhub`):**\n  - Officially updated the user-facing application name to **Cobham Workflowhub** across the desktop window title, splash screen (`SplashScreen3D`), Cobham Hub manifest (`cobham-app.json`), Windows/Linux metadata, and shell header while preserving historical release logs and local data paths for seamless in-place upgrades.\n  - Aligned the GitHub repository to `cobham-workflowhub` and bumped synchronized versions to `1.0.0` (`cobham-app.json`, `HubAppVersion`, `AppVersion`, frontend `package.json`, Windows `info.json`).\n\n### Desktop Shell Layout & Pinned Header Polish\n- **Scope Switcher Moved to Level-2 Sidebar Header:**\n  - Removed the redundant uppercase pillar heading at the top of `level2-sidebar` and replaced it with the full-width Scope Switcher dropdown, aligning its bottom divider cleanly with `PageHeader`.\n- **Pinned `PageHeader` Decoupled from Main Content Scroll:**\n  - Added a dedicated fixed `page-header-slot` mount directly above `<main>` in `AppShell.vue` and teleported `PageHeader` into it via `PAGE_HEADER_MOUNT_KEY`, keeping page titles, Breadcrumb Badge Stack Dropdowns, and filter toolbars permanently pinned outside `<main>`'s scrollbars across every view.\n- **Cleaner Application Top Bar (`AppShell`):**\n  - Replaced the left scope switcher with a crisp `[Logo] Cobham Workflowhub [v1.0.0]` brand lockup displaying the synchronized GitHub release version (`BootstrapInfo.app_version` / `HubAppVersion`).\n  - Removed the redundant Top-Bar Settings icon button (Settings remains accessible from the System pillar and via `Ctrl+,`).\n  - Changed the active **Right Panel** toggle button to a clean borderless solid primary fill instead of a bordered outline.",
+    "vi": "### Đổi tên chính thức & Cột mốc v1.0.0\n- **Đổi tên ứng dụng sang Cobham Workflowhub (`cobham-workflowhub`):**\n  - Chính thức thống nhất tên hiển thị ứng dụng thành **Cobham Workflowhub** trên thanh tiêu đề cửa sổ, màn hình khởi động (`SplashScreen3D`), manifest Cobham Hub (`cobham-app.json`), metadata Windows/Linux và bộ nhận diện đầu ứng dụng (giữ nguyên toàn bộ lịch sử phiên bản cũ và đường dẫn dữ liệu cục bộ để nâng cấp mượt mà).\n  - Đồng bộ repository GitHub sang `cobham-workflowhub` và phiên bản ứng dụng `1.0.0` (`cobham-app.json`, `HubAppVersion`, `AppVersion`, `package.json`, `info.json`).\n\n### Cải thiện bố cục Shell & Header cố định\n- **Đưa Bộ chuyển phạm vi (Scope Switcher) vào đầu Sidebar 2:**\n  - Loại bỏ thanh tiêu đề trụ cột dư thừa ở đỉnh Sidebar 2 (`level2-sidebar`) và thay trực tiếp bằng dropdown chọn phạm vi (Toàn cục / Dự án) toàn chiều rộng, canh thẳng đường viền ngang với `PageHeader`.\n- **Tách `PageHeader` khỏi vùng cuộn nội dung chính:**\n  - Bổ sung khe gắn cố định `page-header-slot` ngay phía trên `<main>` trong `AppShell.vue` và dịch chuyển `PageHeader` qua `Teleport` (`PAGE_HEADER_MOUNT_KEY`), giúp tiêu đề trang, Breadcrumb Badge Stack Dropdown và cụm bộ lọc luôn bám cố định ở đầu màn hình khi cuộn dọc hoặc ngang ở mọi trang mà không bị cắt dropdown.\n- **Tối giản & làm sắc nét thanh tiêu đề ứng dụng (`AppShell` TopBar):**\n  - Hiển thị cụm nhận diện `[Logo] Cobham Workflowhub [v1.0.0]` ở góc trái, đồng bộ trực tiếp theo phiên bản phát hành GitHub (`BootstrapInfo.app_version` / `HubAppVersion`).\n  - Loại bỏ nút Cài đặt thừa trên TopBar (vẫn giữ lối vào ở trụ Hệ thống và phím tắt `Ctrl+,`).\n  - Nâng cấp trạng thái kích hoạt của nút mở/đóng **Right Panel** sang dạng tô đặc (`solid` primary không viền), loại bỏ cảm giác bị viền giống focus."
+  }
+}
