@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "aab89c420d532b0a43bb1ff82b09ff3dffcd751ced4dbedf539007c4aebf8f80",
+      "size_bytes": 21159010,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.1/workflowhub-1.0.1-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "3ecb2f6434f0418217295ba964ec63c63048470421fe980c0199f00b3ed16f2a",
+      "size_bytes": 21554688,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.1/workflowhub-1.0.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.1",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-06T14:58:03Z",
+  "release_notes": {
+    "en": "### Activity Log Table Cleanup & Customizable Date/Time Formatting\n- **Scope-Aware Columns & Row-Click Inspection (`ActivityTable`):**\n  - Automatically hides the redundant **Project** column in `project` scope while keeping it in `global` scope.\n  - Removed the **Details** (`Inspect`) action column; clicking any table row (or pressing `Enter`/`Space`) directly opens the docked **Right Panel** with active-row highlighting while preserving text selection.\n- **Shared Customizable Date/Time Utility (`datetime.ts`):**\n  - Formatted timestamps in the **Time** column and detail panel from raw RFC3339Nano strings into localized local-time strings (`DD/MM/YYYY HH:mm:ss` for Vietnamese, `YYYY-MM-DD HH:mm:ss` for English) with customizable `pattern`, `timeZone`, and 12/24-hour options (full raw ISO preserved on hover).\n- **Cleaner Activity Header Filter Bar (`ActivityFilterBar`):**\n  - Removed the redundant **Auto-refresh** and **Show system logs** header toggle buttons (actor filtering remains available via the Actor dropdown).",
+    "vi": "### Tinh gọn Bảng Nhật ký hoạt động & Định dạng Thời gian\n- **Ẩn cột thừa và tương tác trực tiếp trên từng dòng (`ActivityTable`):**\n  - Tự động ẩn cột **Dự án** khi đang ở phạm vi dự án (`project`), chỉ giữ lại khi xem ở phạm vi toàn cục (`global`).\n  - Loại bỏ cột **Chi tiết** (`Xem`); bấm trực tiếp vào bất kỳ dòng dữ liệu nào (hoặc nhấn `Enter`/`Space`) sẽ mở **Right Panel** chi tiết và đánh dấu dòng đang xem (không kích hoạt nhầm khi kéo bôi đen văn bản).\n- **Hàm định dạng ngày/giờ tùy biến dùng chung (`datetime.ts`):**\n  - Chuẩn hóa hiển thị cột **Thời gian** và tiêu đề chi tiết từ chuỗi ISO nano sang định dạng dễ đọc theo múi giờ cục bộ (`DD/MM/YYYY HH:mm:ss` cho tiếng Việt, `YYYY-MM-DD HH:mm:ss` cho tiếng Anh, hỗ trợ tùy biến `pattern`/`timeZone`/`hour12`, di chuột vào vẫn xem được raw ISO).\n- **Tối giản thanh lọc trên Header trang Nhật ký (`ActivityFilterBar`):**\n  - Gỡ bỏ 2 nút thừa **Tự động cập nhật** và **Hiện nhật ký hệ thống** khỏi thanh công cụ (lọc tác nhân Hệ thống/Người dùng/Agent trực tiếp qua dropdown Tác nhân)."
+  }
+}
