@@ -1,0 +1,91 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "a02b263db6b20236f90ecd85301131dedcb2ed6f1a539df475fe5aea2fc20574",
+      "size_bytes": 31274668,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.1/workflowhub-0.7.1-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "434e490befbbfcafd2a8f0ffd49d1f787370f54b2d65f0c71fcb43cb83ca7da7",
+      "size_bytes": 29059782,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.1/workflowhub-0.7.1-darwin-arm64.tar.zst"
+    },
+    "linux-amd64-webkit40": {
+      "archive_type": "tar.zst",
+      "sha256": "b235740c11611244225dcf373d279445084d3a5ea7a9ec9c8e5cb321f79b3797",
+      "size_bytes": 20435076,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.1/workflowhub-0.7.1-linux-amd64-webkit40.tar.zst"
+    },
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "71b7d33230b44f0afb6c17db7ffa4e41df9adf36ab9e032f1b21d2e21380310c",
+      "size_bytes": 20346630,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.1/workflowhub-0.7.1-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "b479c0763b8b1e8e4bd3fdcd85826e51d3c3f2c6d9a8c776029691b533e99401",
+      "size_bytes": 20767069,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v0.7.1/workflowhub-0.7.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "darwin-amd64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "darwin-arm64": "workflowhub-v3.app/Contents/MacOS/workflowhub-v3",
+      "linux-amd64": "workflowhub-v3",
+      "linux-arm64": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "WorkflowHub v3",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "0.7.1",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-06T06:31:28Z",
+  "release_notes": {
+    "en": "### Improved\n- **`WFH_AGENT_TOKEN` Injection & MCP Tool Profiles (`cmd/wfh`):**\n  - `wfh mcp` automatically injects a default bearer token from `WFH_AGENT_TOKEN` into tools declaring a `token` parameter while respecting explicit per-call `token` arguments.\n  - Added `--profile` flag and `WFH_MCP_PROFILE` env var supporting `full` (default), `coding` (17 core coding-agent tools), and `minimal` (8 read-only discovery tools).\n- **Flexible Project Lookup & Actionable `not_found` Diagnostics (`docpath`, `knowledge`, `projects`):**\n  - Unified project identifier resolution via `docpath.ResolveProjectRefIndex` in priority order `id` > `slug` > `name` > normalized `local_root_path` > repo directory basename.\n  - `context_brief` now returns `ErrNotFound` with authorized slug hints (without leaking unauthorized projects to scoped tokens) instead of returning an empty payload silently.\n- **Compact `AGENTS.md` Rule Exports (`skills`):**\n  - Collapsed `model_decision` rules and oversized `always_on` rules (> `AgentsMDInlineRuleMaxBytes` = 1500 bytes) into concise `.workflowhub/skills/<slug>/...` pointers inside `AGENTS.md`, while preserving full rule bodies in native targets (`.claude`, `.gemini`, `.agents`, `.cursor`).\n- Bumped Hub release version to `0.7.1` (`cobham-app.json`, `HubAppVersion`, frontend `package.json`) and RPC `AppVersion` to `0.10.1`.\n\n### Fixed\n- **Prevented MCP Workflow Approval Bypass (`workflows`):** Unauthenticated `workflow_run` calls arriving via `SourceMCP` are classified as `ActorAgent` (`mcp_anonymous`) so `write`/`exec_shell`/unapproved workflows always queue pending approval even when Admin PIN is disabled.\n- **Scoped Token Authorization in `workflow_approval_status` & `projects_list`:** `GetApproval` authorizes reads directly against `app.ProjectID` (eliminating missing-`project_id` failures and cross-project reads), and `ListProjectsForToken` filters visible projects by `AllowedProjects` instead of rejecting scoped tokens with `ErrForbidden`.\n- **Canonical Project Resolution in Agent Memory Operations (`knowledge`):** `SaveMemory`, `ListMemories`, `ListMemoriesPage`, `CompactMemories`, and `SearchTier1` now resolve project slugs, names, and repo basenames to canonical project IDs before persisting or querying.",
+    "vi": "### Cải thiện\n- **Hỗ trợ `WFH_AGENT_TOKEN` & phân tầng MCP Tool Profiles (`cmd/wfh`):**\n  - `wfh mcp` tự động chèn token mặc định từ biến môi trường `WFH_AGENT_TOKEN` cho các tool có tham số `token` (ưu tiên token truyền tường minh trong payload nếu có).\n  - Bổ sung cờ `--profile` và biến môi trường `WFH_MCP_PROFILE` với 3 cấu hình: `full` (mặc định), `coding` (17 tool cốt lõi cho coding agent), và `minimal` (8 tool khám phá gọn nhẹ).\n- **Chuẩn hoá tìm kiếm `project_id` linh hoạt & gợi ý lỗi rõ ràng (`docpath`, `knowledge`, `projects`):**\n  - Hợp nhất logic nhận diện dự án qua `docpath.ResolveProjectRefIndex` theo thứ tự `id` → `slug` → `name` → `local_root_path` → basename thư mục repo (ví dụ `workflowhub-v3`).\n  - `context_brief` trả lỗi `not_found` kèm danh sách slug hợp lệ (chỉ trong phạm vi quyền đọc khi dùng scoped token) thay vì trả cấu trúc rỗng im lặng.\n- **Thu gọn xuất Rule vào `AGENTS.md` (`skills`):**\n  - Rule `model_decision` và rule `always_on` vượt quá `AgentsMDInlineRuleMaxBytes` (1500 byte) được xuất dạng pointer gọn tới `.workflowhub/skills/<slug>/...` trong `AGENTS.md`, đồng thời giữ nguyên toàn văn cho các target gốc (`.claude`, `.gemini`, `.agents`, `.cursor`).\n- Đồng bộ phiên bản ứng dụng `0.7.1` (`cobham-app.json`, `HubAppVersion`, `package.json`) và `AppVersion` RPC `0.10.1`.\n\n### Sửa lỗi\n- **Chặn bypass phê duyệt workflow qua MCP (`workflows`):** Lời gọi `workflow_run` đến từ `SourceMCP` không kèm token được phân loại là `ActorAgent` (`mcp_anonymous`), luôn đưa workflow `write`/`exec_shell`/chưa duyệt vào hàng đợi `pending` kể cả khi chưa bật Admin PIN.\n- **Vá kiểm tra quyền cho `workflow_approval_status` & `projects_list`:** `GetApproval` kiểm tra quyền đọc theo đúng `app.ProjectID` (không cần gửi kèm `project_id` và chặn đọc chéo dự án); `ListProjectsForToken` lọc danh sách dự án theo `AllowedProjects` thay vì trả `ErrForbidden`.\n- **Chuẩn hoá slug dự án khi lưu/truy vấn Agent Memory (`knowledge`):** `SaveMemory`, `ListMemories`, `ListMemoriesPage`, `CompactMemories`, và `SearchTier1` tự phân giải slug/tên/basename repo sang canonical `project_id` trước khi lưu hoặc truy vấn."
+  }
+}
