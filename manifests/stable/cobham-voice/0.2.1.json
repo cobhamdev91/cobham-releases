@@ -1,0 +1,65 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "ade2fb801667c3a9bec90ccd1f5533a9e33d49a3d7b65a07ccc871a1b4b9b4c7",
+      "size_bytes": 6161354,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.1/cobham-voice-0.2.1-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "a981b6006b4c8dd66b1704489801b9b726afe03983d7a8a51980a7dda01adad0",
+      "size_bytes": 6585484,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.2.1/cobham-voice-0.2.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "entrypoints": {
+      "darwin-amd64": "cobham-voice-app.app/Contents/MacOS/cobham-voice-app",
+      "darwin-arm64": "cobham-voice-app.app/Contents/MacOS/cobham-voice-app",
+      "linux-amd64": "cobham-voice-app",
+      "linux-arm64": "cobham-voice-app",
+      "windows-amd64": "cobham-voice-app.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-voice",
+    "name": "Cobham Voice App",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Offline Vietnamese text-to-speech & voice cloning studio (VieNeu-TTS)",
+      "vi": "Ứng dụng chuyển văn bản thành giọng nói tiếng Việt offline (VieNeu-TTS)"
+    },
+    "version": "0.2.1",
+    "wm_class": "cobham-voice"
+  },
+  "published_at": "2026-12-07T02:51:32Z",
+  "release_notes": {
+    "en": "### Fixed\n- **Fixed Startup Hang While Loading AI Models (Especially GPU Mode)**: Switched model configuration, tokenizer, `safetensors` weights, `MOSS-Audio-Tokenizer-Nano`, `speaker_encoder.onnx`, `denoiser.onnx`, and repo voice loading to a shared cache-first path (`local_files_only=True` before touching the network), reducing cached startup from multi-minute hangs to a few seconds offline.\n- **Automatic IPv4 Fallback on Cache Misses**: When a nested model artifact is genuinely absent from local cache, online fallback now automatically runs transport probing (`ensure_hf_transport(probe=True)`) before making network requests, preventing long stalls on IPv6-blackholed hosts.\n- **Disabled Blocking HuggingFace Hub Telemetry**: Defaulted `HF_HUB_DISABLE_TELEMETRY=1` during HuggingFace cache setup to avoid `/api/agent-harnesses` metadata requests on launch.\n\n### Improved\n- **Diagnostic Worker Logging**: Configured `pyworker` and `Vieneu` log handlers so model-load timings and failures appear directly in `worker.log` (and the in-app **View Logs** viewer).\n- **Automated Bilingual Release Notes in CI**: Wired `contexts/release/` extraction into the Cobham Hub release workflow.",
+    "vi": "### Sửa lỗi\n- **Khắc phục treo khi khởi động nạp mô hình AI (đặc biệt chế độ GPU)**: Ưu tiên nạp tệp cấu hình, tokenizer, trọng số `safetensors`, `MOSS-Audio-Tokenizer-Nano`, `speaker_encoder.onnx`, `denoiser.onnx` và danh sách giọng từ cache cục bộ (`local_files_only=True`) trước khi chạm mạng, giúp mở ứng dụng offline chỉ trong vài giây thay vì chờ kết nối lại tới HuggingFace Hub.\n- **Tự động chuyển sang IPv4 khi thiếu tệp cục bộ**: Khi một tệp thực sự chưa có trong cache và cần tải bổ sung lúc nạp mô hình, `pyworker` tự động kích hoạt probe và fallback sang IPv4 trước khi gửi request online, tránh kẹt hàng phút trên các mạng có IPv6 bị timeout.\n- **Tắt kiểm tra telemetry chặn mạng của HuggingFace**: Bật mặc định `HF_HUB_DISABLE_TELEMETRY=1` khi khởi tạo môi trường HuggingFace để tránh truy vấn `/api/agent-harnesses` làm chậm quá trình mở ứng dụng.\n\n### Cải thiện\n- **Nhật ký Worker đầy đủ hơn**: Gắn handler định dạng thống nhất cho logger `pyworker` và `Vieneu`, ghi nhận thời gian nạp mô hình và chi tiết lỗi vào `worker.log` (hiển thị trong mục **Xem nhật ký**).\n- **Đồng bộ release notes tự động khi phát hành**: Tích hợp bước trích xuất ghi chú phát hành song ngữ từ `contexts/release/` vào workflow phát hành Cobham Hub."
+  }
+}
