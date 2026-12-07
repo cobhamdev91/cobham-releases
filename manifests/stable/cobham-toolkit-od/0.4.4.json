@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "918040988ad354865056d0ab19590a683d56b6a52573bb7de93bd745741ab9f0",
+      "size_bytes": 4756198,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.4/cobham-toolkit-od-0.4.4-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "c0c9b3639e120f57fd0f5dfe2d855123790bd0bc618920f5c3bcca5946a0ef54",
+      "size_bytes": 4481009,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.4/cobham-toolkit-od-0.4.4-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "6247cf643cb4ecd06ec281ca67e3deccbbd17f972e2dfe24181b0705f3517dee",
+      "size_bytes": 5413365,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.4/cobham-toolkit-od-0.4.4-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "7a489bc110649c1f0595150e0e3ddf3e273b7c50ede3787ddd315a53dbead33f",
+      "size_bytes": 4742353,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.4/cobham-toolkit-od-0.4.4-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "schema_version": 1,
+    "id": "cobham-toolkit-od",
+    "name": "Cobham Toolkit OD",
+    "summary": {
+      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)",
+      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates"
+    },
+    "version": "0.4.4",
+    "wm_class": "cobham-toolkit-od",
+    "icon": "assets/appicon.png",
+    "entrypoints": {
+      "windows-amd64": "cobham-toolkit-od.exe",
+      "linux-amd64": "cobham-toolkit-od",
+      "darwin-amd64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
+      "darwin-arm64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od"
+    }
+  },
+  "published_at": "2026-12-07T14:41:03Z",
+  "release_notes": {
+    "en": "### Fixed\n- Fixed web lag and input stutter when enabling FPS > 60 on slower CPUs/GPUs or 60Hz displays by eliminating `MessageChannel` busy-spinning in `createHighPrecisionPacer` and adding adaptive `setTimeout` yield breathers whenever frame work overruns budget.\n- Added compositor/VSync backpressure throttling (`shouldThrottleReplayForBackpressure`) so redundant 3D replays shed back to at most 1 draw per native VSync while VSync stalls are detected, preventing GPU command-buffer buildup.\n- Paused unlocked `requestAnimationFrame` flushing while `document.hidden` is true and resumed queued callbacks automatically on `visibilitychange`.\n\n### Improved\n- Reduced per-frame `replay3D` overhead by throttling renderer rescans (`hookRenderers`), caching deduplicated replay sequences per frame, and removing layout-forcing `clientWidth`/`clientHeight` reads from the hot replay loop.",
+    "vi": "### Sửa lỗi\n- Khắc phục tình trạng bật FPS > 60 gây giật/lag web trên thiết bị CPU/GPU yếu hơn hoặc màn hình 60Hz bằng cách loại bỏ vòng lặp busy-spin `MessageChannel` (giảm từ hàng trăm nghìn lượt `postMessage`/giây xuống còn vài chục lượt/giây) và tự động chèn khoảng nghỉ (`setTimeout`) khi khung hình vượt ngân sách xử lý.\n- Bổ sung cơ chế tự giảm tải replay 3D khi VSync native bị drop (`shouldThrottleReplayForBackpressure`) giúp xả hàng đợi lệnh GPU và giữ thao tác chuột/UI phản hồi mượt mà.\n- Tạm dừng vòng lặp `requestAnimationFrame` mở khóa khi tab ẩn (`document.hidden`) và tự động khôi phục khi quay lại tab (`visibilitychange`).\n\n### Cải thiện\n- Giảm tải vòng lặp `replay3D`: không quét lại `hookRenderers()` (và `querySelectorAll('iframe')`) ở mọi khung hình, cache danh sách lệnh vẽ đã loại trùng theo khung hình, và bỏ đọc `clientWidth`/`clientHeight` gây reflow cưỡng bức trong hot loop."
+  }
+}
