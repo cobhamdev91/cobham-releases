@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "c5c92474c6f4b3164e0c5b1f9bb2fc5a53963f7b935d255932abf1ece56f06a7",
+      "size_bytes": 4755480,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.5/cobham-toolkit-od-0.4.5-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "5d8d58846bb8dfd9dd1e23bf0f55557294dabdf0ea11d0f6993a566625390684",
+      "size_bytes": 4482254,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.5/cobham-toolkit-od-0.4.5-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "2bf5a55e78f8bb39bdaa1bd14cf8289cff0422b6eac1bcdbd44a7ef95c6c4ca9",
+      "size_bytes": 5413254,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.5/cobham-toolkit-od-0.4.5-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "4e73ea53d6e68facba83d689aad9bff632002282cc28a998e21e2310e02c3e28",
+      "size_bytes": 4742521,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.5/cobham-toolkit-od-0.4.5-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "schema_version": 1,
+    "id": "cobham-toolkit-od",
+    "name": "Cobham Toolkit OD",
+    "summary": {
+      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)",
+      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates"
+    },
+    "version": "0.4.5",
+    "wm_class": "cobham-toolkit-od",
+    "icon": "assets/appicon.png",
+    "entrypoints": {
+      "windows-amd64": "cobham-toolkit-od.exe",
+      "linux-amd64": "cobham-toolkit-od",
+      "darwin-amd64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
+      "darwin-arm64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od"
+    }
+  },
+  "published_at": "2026-12-07T17:58:11Z",
+  "release_notes": {
+    "en": "### Fixed\n- Fixed road/scene global & frame attributes edited in the Panel Editor losing their selected values after saving and reopening by always serializing `globalAttribute` and `frameAttributes[f]` as JSON strings matching EVAD's native `handleGlobalLabelSave` / `handleFrameLabelSave` contract, including on fresh tasks with empty `frameAttributes`.\n- Fixed switching back to EVAD's native panel (`view` mode) failing to display the native road-attribute modal trigger (previously caused by non-string objects breaking EVAD's silent `JSON.parse` in `.panel-list`), and triggered `setRefreshCounter()` on mode teardown.\n- Fixed Global and Object attribute editor sections rendering simultaneously despite EVAD's tabs by enforcing `[hidden] { display: none !important }` over `display: flex !important`, toggling both `hidden` and `display: none !important`, and mounting the editor directly beneath `.tabbar-expand`.\n\n### Improved\n- Updated `getEvadConfigProp` to prefer the first EasyForm source containing non-empty `fields` across `view`, `mainviewRef.current`, `props`, `options`, and `lidarInstances` instead of stopping early on empty `{}` placeholders.\n- Added instant click refresh on `.tabbar-expand` tabs for immediate Global/Object tab switching.",
+    "vi": "### Sửa lỗi\n- Khắc phục lỗi chọn thuộc tính đường (thuộc tính toàn cục / theo khung hình) trong Panel Editor bị mất sau khi lưu và mở lại trang, bằng cách luôn tuần tự hóa `globalAttribute` và từng phần tử `frameAttributes[f]` thành chuỗi JSON đúng chuẩn EVAD (`handleGlobalLabelSave` / `handleFrameLabelSave`), kể cả trên bài mới có `frameAttributes` rỗng.\n- Khắc phục lỗi khi chuyển về panel gốc của EVAD (`view` mode) không hiển thị nút mở modal thuộc tính đường (do trước đó object không phải JSON string làm `JSON.parse` trong panel gốc EVAD ném lỗi im lặng), đồng thời tự làm mới lại panel EVAD (`setRefreshCounter`) ngay khi chuyển chế độ.\n- Khắc phục lỗi panel chỉnh sửa Global và Object bị hiển thị chồng cùng lúc dù đã chia tab bằng cách bổ sung quy tắc CSS `[hidden] { display: none !important }` thắng `display: flex !important`, gắn đồng thời `hidden` + `display: none !important`, và chèn panel chỉnh sửa đúng vị trí ngay dưới thanh `.tabbar-expand`.\n\n### Cải thiện\n- Nâng cấp `getEvadConfigProp` ưu tiên nguồn cấu hình EasyForm có `fields` không rỗng (`view`, `mainviewRef.current`, `props`, `options`, `lidarInstances`) thay vì dừng sớm ở object rỗng `{}`.\n- Cập nhật ngay khi click chuyển tab trên `.tabbar-expand` giúp chuyển giữa tab Global và Object mượt tức thì."
+  }
+}
