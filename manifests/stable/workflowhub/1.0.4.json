@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "fd0a1784e15bf1981d4dc6c8e7f215a071b9e078d96bf83f9aaacdce31121327",
+      "size_bytes": 20992901,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.4/workflowhub-1.0.4-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "db5de76f8c1f1494954eafffa7f4cc808485be4aa6afe4fc576b20f8eb146459",
+      "size_bytes": 21573679,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.4/workflowhub-1.0.4-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.4",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-08T03:51:55Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Fixed Import README & AI Summarize README in Overview Project Creation:**\n  - Resolved an issue where clicking **Import README.md** or **Summarize README (AI)** did not trigger when creating a new project from the **Overview** screen.\n  - Restored loading feedback, overwrite confirmation prompts when a summary already exists, and direct navigation to **Settings → Model Providers** when no AI provider is enabled.\n- **Auto-Scroll to Form Error Banner:**\n  - Automatically scrolls the project form to the top when an error occurs during README import or AI summarization so alerts are immediately visible.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Khắc phục nút Nhập README & Tóm tắt README (AI) khi tạo dự án từ Tổng quan:**\n  - Sửa lỗi hai nút **Nhập README.md** và **Tóm tắt README (AI)** không phản hồi khi mở biểu mẫu **Tạo dự án** ngay từ màn hình **Tổng quan**.\n  - Hiển thị đầy đủ trạng thái đang xử lý, hộp thoại xác nhận ghi đè khi phần tóm tắt đã có nội dung, và nút điều hướng trực tiếp sang **Cài đặt → Nhà cung cấp AI** khi chưa có mô hình AI nào được bật.\n- **Tự động cuộn lên thông báo lỗi trên biểu mẫu dự án:**\n  - Khi thao tác nhập hoặc tóm tắt README phát sinh lỗi (chẳng hạn không tìm thấy `README.md` hoặc chưa cấu hình Nhà cung cấp AI), biểu mẫu sẽ tự cuộn lên đầu để hiển thị rõ thông báo ngay lập tức."
+  }
+}
