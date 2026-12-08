@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "0c64e6f139d6a78f7c70313e554786603d0addb7c146b49b0889838044172a06",
+      "size_bytes": 21026304,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.7/workflowhub-1.0.7-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "d9fe778e8c88776eb1138672039b77aa197c6212d7412e7e09b5e506be8b1872",
+      "size_bytes": 21598709,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.7/workflowhub-1.0.7-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.7",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-08T12:30:18Z",
+  "release_notes": {
+    "en": "### Added\n- **GitHub-Style 52-Week Activity Matrix on Overview:**\n  - Added a crisp daily contribution heatmap spanning the last 52 weeks, combining local Git commits with durable WorkflowHub activity (tasks, issues, docs, and workflow runs).\n  - Includes instant source filtering (**`All | Git | WorkflowHub`**), total activities, active days, current and best streaks, a 5-level color legend, and per-day breakdown on hover or focus.\n  - Automatically scopes to the active project when viewing a **Project Overview**.\n- **All-Projects Mini Activity Matrices:**\n  - Added a multi-project matrix card in **Global Overview** rendering trailing 20-week mini heatmaps for every registered project sorted by recent momentum, with one-click navigation into each project workspace.",
+    "vi": "### Tính năng mới\n- **Ma trận Hoạt động kiểu GitHub (52 tuần) trên màn hình Tổng quan:**\n  - Hiển thị nhịp độ làm việc 1 năm theo từng ngày với phong cách ô vuông sắc nét, tự động tổng hợp đồng thời commit Git cục bộ và hoạt động trong WorkflowHub (tác vụ, sự cố, tài liệu và lượt chạy quy trình).\n  - Hỗ trợ bộ lọc nhanh **`Tất cả | Git | WorkflowHub`**, thống kê tổng hoạt động, số ngày hoạt động, chuỗi ngày liên tiếp hiện tại & kỷ lục, cùng thanh chi tiết khi di chuột vào từng ô ngày.\n  - Tự động thu hẹp theo đúng dữ liệu của dự án khi xem trong **Tổng quan dự án**.\n- **Ma trận hoạt động thu gọn cho tất cả dự án:**\n  - Trên **Tổng quan Toàn cục**, bổ sung khối hiển thị ma trận 20 tuần gần nhất cho từng dự án đã đăng ký (sắp xếp theo mức độ hoạt động gần đây) để dễ dàng theo dõi dự án nào đang hoạt động mạnh và bấm vào để mở nhanh không gian làm việc."
+  }
+}
