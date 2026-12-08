@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "a0a5b6ce54d83191faa32101b679cc610fdee7a0d1c8b86d9f6c1ab25ae179f7",
+      "size_bytes": 21008198,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.6/workflowhub-1.0.6-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "af75b6f299d40778cd4722e358e01728af7c904449333e010080d3f68c7df060",
+      "size_bytes": 21574819,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.6/workflowhub-1.0.6-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.6",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-08T05:23:47Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Project Checklist Picker for Agent Token Issuance:**\n  - Replaced manual project ID entry in the **Issue Agent Token** dialog with an interactive project checklist displaying project names and slugs.\n  - Added an inline warning whenever the selected role requires **Assigned Projects** permissions and no project is selected, preventing accidental access denials.\n  - Displayed human-readable project names and slugs in the Agent Tokens table instead of raw project IDs.\n- **Full Executable Path in Ready-to-Paste MCP Config:**\n  - Automatically resolves the full `cobham-run` launcher path on the host OS in the **Copy MCP Config** snippet so MCP clients work immediately even when `cobham-run` is not in the GUI default `PATH`.",
+    "vi": "### Cải thiện & Sửa lỗi\n- **Chọn dự án bằng danh sách đánh dấu khi cấp Token Agent:**\n  - Thay thế ô nhập tay ID dự án trong hộp thoại **Cấp Token Agent** bằng danh sách tick chọn dự án trực quan (hiển thị tên dự án kèm mã slug).\n  - Tự động hiển thị cảnh báo ngay trong biểu mẫu nếu vai trò đang chọn có ràng buộc **Dự án chỉ định** nhưng chưa chọn dự án nào, tránh tình trạng token mới cấp bị từ chối quyền truy cập.\n  - Cột **Dự án được phép** trong bảng Token Agent nay hiển thị tên và slug dễ đọc thay vì mã ID thô.\n- **Đường dẫn đầy đủ trong cấu hình MCP sao chép sẵn:**\n  - Đoạn JSON **Sao chép cấu hình MCP** tự động nhận diện đường dẫn đầy đủ của `cobham-run` trên máy (Linux/Windows) để dán trực tiếp vào Antigravity, Claude Code, Codex hoặc VS Code mà không bị lỗi thiếu `PATH`."
+  }
+}
