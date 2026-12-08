@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "64a30c9f3f2643ea2aad3ea74260f1a12f18484832b7f0ba44cb8a6e09ac66d9",
+      "size_bytes": 3949293,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.7/cobham-toolkit-od-0.4.7-windows-amd64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "95b06bd3071cc34d9b5f2025dbe5d40ee60e1d6aa3384b385357d0b238e8a38c",
+      "size_bytes": 4498036,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.7/cobham-toolkit-od-0.4.7-linux-amd64.tar.zst"
+    },
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "430fb44d65fcf4fed6f94e0440d1b4f1a15728eec17ec28987ca5f02d3e91e8d",
+      "size_bytes": 3929228,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.7/cobham-toolkit-od-0.4.7-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "a20d67c566876e6a7c2397075e280f290e93e49bc527b049c801b1017fca6983",
+      "size_bytes": 3680089,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.7/cobham-toolkit-od-0.4.7-darwin-arm64.tar.zst"
+    }
+  },
+  "manifest": {
+    "schema_version": 1,
+    "id": "cobham-toolkit-od",
+    "name": "Cobham Toolkit OD",
+    "summary": {
+      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)",
+      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates"
+    },
+    "version": "0.4.7",
+    "wm_class": "cobham-toolkit-od",
+    "icon": "assets/appicon.png",
+    "entrypoints": {
+      "windows-amd64": "cobham-toolkit-od.exe",
+      "linux-amd64": "cobham-toolkit-od",
+      "darwin-amd64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
+      "darwin-arm64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od"
+    }
+  },
+  "published_at": "2026-12-08T05:31:07Z",
+  "release_notes": {
+    "en": "### EVAD Data Integrity\n- Introduced a single-source-of-truth `evadAttributeWriter` separating EVAD box labels (JSON string + `updateCubeLabel`) from instance attributes (`instanceAttributes` + `updateInstanceLabel`) across Quick Attribute hotkeys, Batch Attributes Modal, Trailer Alignment, and Track Restore.\n- Resolved binary option values (e.g. `trailed`) directly from EVAD EasyForm schemas, disabled attribute overwrite on vehicle-door links (`linkDoor`), and passed clamped `headDimX` to `updateCubeMatrix`.\n- Hardened `coneCleaner` to require confirmed `selectedShape === trackId` before `removeCubeFromFrames` and clean all auxiliary EVAD stores on fallback deletion.\n- Removed synthetic `PUT save_annotation` calls built from `State.frames`, cleared Undo/Redo stacks and `annotationSaveContext` on job switches, migrated `instanceAttributes`/`relations` on class-switcher fallback, and skipped cloning binary responses (`.pcd`, `.bin`, images) in the network interceptor.\n\n### UI, Shortcuts, Performance & Security\n- Blocked single keys, `Shift+<char>`, and 3D/Undo shortcuts while typing in editable inputs, with a new Hotkeys setting (`allowModifierPanelKeysInInputs`, default on) allowing `Alt`/`Ctrl`/`F1–F12` panel toggles inside text inputs.\n- Fixed unconfigured mouse clicks being swallowed within 350ms, preserved modifiers on `wheel` shortcuts, and validated `postMessage` origins for internal EVAD bridge/shortcut messages.\n- Escaped untrusted EVAD/imported JSON strings across Snapshot Audit, Batch Modal, Fusion Modal, Quick Attributes, and rendered direct-edit radio labels via `textContent` (fixing `<30%` truncation).\n- Centralized z-index stacking tiers (`zIndex.ts`) so modals and Submit Save Guard never render beneath Camera Focus / FPS Badge; fixed EVAD Hotkeys `[hidden]` filtering and Grid View collapsed header badge; eliminated Settings `keydown` / Key Recorder listener leaks and optimized toast/interval observers.\n\n### Go Launcher & Hardening\n- Added loopback `Host`/`Origin` anti-DNS-rebinding middleware and `X-Frame-Options` / `CSP` headers on `configui`.\n- Blocked opaque `\"null\"` sandboxed iframe origin promotion and revoked stale EVAD context privileges on non-EVAD navigations in the CDP controller, refreshing document scripts on `BindingStorageWrite`.\n- Raised `--launch-profile` IPC timeout to 45s and daemon shutdown timeout above total grace/kill duration, hardened `IsSafeProfileDirName` & live profile cloning (ancestor overlap + vanishing temp files), added corrupt `launcher-config.json` quarantine/recovery, and enforced cross-file version parity in `build_assistant.mjs --verify`.",
+    "vi": "### Bảo vệ dữ liệu EVAD\n- Chuẩn hóa ghi thuộc tính qua lớp SSOT (`evadAttributeWriter`), tách bạch hoàn toàn kho Box (`cube.labels` dạng JSON string + `updateCubeLabel`) và kho Instance (`instanceAttributes` + `updateInstanceLabel`) dựa trên `labelConfig` / `instanceLabelConfig` của EVAD cho phím tắt gán nhanh thuộc tính, Batch Attributes Modal, Trailer Alignment và Restore Track.\n- Đọc đúng option `value` từ schema EVAD cho thuộc tính `trailed` và các thuộc tính nhị phân khi đồng bộ đầu kéo – rơ-moóc; tắt copy thuộc tính khi nối Xe–Cửa (`linkDoor`); truyền kích thước `headDimX` sau clamp vào `updateCubeMatrix`.\n- Bảo vệ `coneCleaner` chỉ gọi `removeCubeFromFrames` sau khi xác nhận `selectedShape === trackId` và dọn sạch đầy đủ `cubes`, `usingCubes`, `instanceAttributes`, `relations`.\n- Bỏ hoàn toàn nhánh tự gửi `PUT save_annotation` từ `State.frames` trong `tracksAttributes`, xóa sạch Undo/Redo stack và `annotationSaveContext` khi chuyển Job, migrate đầy đủ `instanceAttributes`/`relations` khi đổi class ở nhánh fallback, và bỏ qua clone response binary (`.pcd`, `.bin`, ảnh) trong Network Interceptor.\n\n### UI, Phím tắt, Hiệu năng & Bảo mật\n- Chặn phím đơn (`B`, `L`, `7`...), `Shift+phím`, và các lệnh 3D/Undo khi đang nhập liệu trong `<input>`/`<textarea>`; thêm công tắc cấu hình trong tab Phím tắt cho phép các phím mở/đóng panel có `Alt`/`Ctrl`/`F1–F12` vẫn hoạt động trong ô nhập liệu (mặc định bật).\n- Sửa lỗi nuốt click chuột thứ 2 trong 350ms khi chưa gán phím tắt chuột, giữ nguyên modifier trên `wheel`, xác thực `event.origin` cho `postMessage` giữa các frame EVAD.\n- Escape HTML toàn diện (`htmlEscape`) cho Snapshot Audit, Batch Modal, Fusion Modal, Quick Attributes và dùng `textContent` cho radio thuộc tính (sửa lỗi cắt chữ `<30%`).\n- Chuẩn hóa phân tầng Z-Index (`zIndex.ts`) đảm bảo hộp thoại chặn Submit Save Guard và các modal luôn nổi trên Camera Focus / FPS Badge; sửa lọc/tìm kiếm EVAD Hotkeys `[hidden]` và badge cột Grid View; khử rò rỉ listener `keydown`/Key Recorder khi đóng Settings và tối ưu `evadToastObserver` cùng các vòng lặp 220ms.\n\n### Trình khởi chạy Go & Bảo mật\n- Chống DNS Rebinding & Clickjacking trên `configui` (bắt buộc `Host`/`Origin` loopback, thêm `X-Frame-Options: DENY` và `CSP: frame-ancestors 'none'`).\n- Chặn leo thang origin `\"null\"` trên sandboxed iframe và thu hồi quyền EVAD khi frame chuyển sang URL ngoài trong CDP Controller; đồng bộ `Page.addScriptToEvaluateOnNewDocument` sau `BindingStorageWrite`.\n- Nâng timeout IPC `--launch-profile` lên 45s, nâng shutdown timeout daemon tránh bỏ sót tiến trình Chrome mồ côi, gia cố `IsSafeProfileDirName` & chống copy chồng lấn/file biến mất khi clone profile đang chạy, tự động quarantine `launcher-config.json` hỏng và bổ sung kiểm tra đồng bộ phiên bản trong `--verify`."
+  }
+}
