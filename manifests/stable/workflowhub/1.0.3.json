@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "94f4999a719c99f521aff3d9e160e792a5e3ef70a1a12e84001ce9ba7fe17fd7",
+      "size_bytes": 20997333,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.3/workflowhub-1.0.3-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "11a8105b4bf9ddc19e681a86b61206b64700de809cc1969d1ac0830b09133696",
+      "size_bytes": 21573769,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.3/workflowhub-1.0.3-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.3",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-08T02:28:16Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Comprehensive UI Overflow Containment Across Panels & Cards:**\n  - Fixed long directory paths (such as **Source Directories** in Skill details and configured scan folders) overflowing past card borders and the right detail panel edge.\n  - Enabled safe line wrapping for long unbroken strings (file paths, URLs, model identifiers, slugs, Git branches, history diffs, cross-entity links, and prompt previews) across Skills, Activity, Agents, Model Providers, Enterprise, Workflows, Executions, Docs, Projects, AI Add-on, and Chat views.\n  - Added horizontal scrolling for wide Markdown tables and safe wrapping for inline code inside Markdown previews.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Khắc phục triệt để lỗi giao diện bị tràn viền trên toàn ứng dụng:**\n  - Sửa lỗi các nhãn đường dẫn thư mục dài (như mục **Nguồn thư mục** ở trang chi tiết Kỹ năng và danh sách thư mục quét trong cấu hình Kỹ năng) bị tràn xuyên qua khung thẻ và mép bảng chi tiết bên phải.\n  - Tự động xuống dòng an toàn cho chuỗi dài không có khoảng trắng (đường dẫn, URL, tên model, mã định danh, nhánh Git, nội dung thay đổi lịch sử, liên kết chéo và khối prompt) trên các màn hình Kỹ năng, Nhật ký hoạt động, Agent, Nhà cung cấp mô hình, Doanh nghiệp, Quy trình, Lịch sử chạy, Tài liệu, Dự án, Trình chạy AI và Trò chuyện.\n  - Hỗ trợ cuộn ngang gọn gàng cho bảng Markdown rộng và tự động ngắt dòng mã nội tuyến bên trong khung xem trước tài liệu."
+  }
+}
