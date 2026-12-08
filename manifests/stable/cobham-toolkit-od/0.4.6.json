@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "f012dbe2a42ddd062e4208854c209f2fe0821babcae12dadaf5c923eb03294f1",
+      "size_bytes": 4756111,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.6/cobham-toolkit-od-0.4.6-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "81874831123c5af3f8a01acaaba3a4f3be9690b968f48e374054ffe668f8f6f0",
+      "size_bytes": 4481317,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.6/cobham-toolkit-od-0.4.6-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "92a743e9b09aed6581e14d5dc17538a288f7cc9c9d8f4c22a4fdc2a13ea3236f",
+      "size_bytes": 5415270,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.6/cobham-toolkit-od-0.4.6-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "d2d70db025dfb9ca7d2cf600827efd75eeec93f1aad74a95850fcfd64ef6ff65",
+      "size_bytes": 4743564,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-toolkit-od-v0.4.6/cobham-toolkit-od-0.4.6-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "schema_version": 1,
+    "id": "cobham-toolkit-od",
+    "name": "Cobham Toolkit OD",
+    "summary": {
+      "vi": "Trình khởi chạy EVAD tích hợp sẵn AI COME LiDAR & QA cho Object Detection (tự cập nhật, không cần Extension)",
+      "en": "Zero-extension Object Detection EVAD launcher with built-in AI COME LiDAR & QA toolkit and automatic updates"
+    },
+    "version": "0.4.6",
+    "wm_class": "cobham-toolkit-od",
+    "icon": "assets/appicon.png",
+    "entrypoints": {
+      "windows-amd64": "cobham-toolkit-od.exe",
+      "linux-amd64": "cobham-toolkit-od",
+      "darwin-amd64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od",
+      "darwin-arm64": "cobham-toolkit-od.app/Contents/MacOS/cobham-toolkit-od"
+    }
+  },
+  "published_at": "2026-12-08T04:19:19Z",
+  "release_notes": {
+    "en": "### Fixed\n- Added automatic in-place repair (`sanitizeEvadGlobalAndFrameAttributes`) that converts corrupted non-string objects in `lidarInstances.frameAttributes` and `lidarInstances.globalAttribute` (from legacy `<= v0.4.4` submissions) back to valid JSON strings on load in both native and edit panel modes, immediately restoring EVAD's native `3D` road-attribute section during rework.\n- Removed the `attribute: {}` plain-object fallback in `extractLiveAnnotationData` (`annotationReader.ts`) and sanitized every `frame.attribute` in `persistAttributeChangesToEvad` (`tracksAttributes.ts`) so `PUT save_annotation` never sends plain objects to EVAD's backend.\n- Hardened `undoManager.ts` so restoring `frameAttributes` / `globalAttribute` always keeps EVAD JSON-string formatting.",
+    "vi": "### Sửa lỗi\n- Tự động chữa lành (`sanitizeEvadGlobalAndFrameAttributes`) các phần tử dạng plain object bị lưu hỏng từ bản `<= v0.4.4` trong `lidarInstances.frameAttributes` và `lidarInstances.globalAttribute` về đúng chuỗi JSON ngay khi mở bài (cả ở chế độ panel gốc lẫn Panel Editor), giúp phục hồi ngay khối thuộc tính đường `3D` khi mở lại hoặc rework các bài bị QA/QC trả về.\n- Loại bỏ việc gán fallback `attribute: {}` (plain object) trong `extractLiveAnnotationData` (`annotationReader.ts`) và chuẩn hóa mọi `frame.attribute` trước khi `persistAttributeChangesToEvad` (`tracksAttributes.ts`) gửi `PUT save_annotation`, đảm bảo không bao giờ đẩy object lên API EVAD.\n- Đảm bảo `undoManager.ts` luôn khôi phục `frameAttributes` và `globalAttribute` dưới dạng chuỗi JSON chuẩn EVAD."
+  }
+}
