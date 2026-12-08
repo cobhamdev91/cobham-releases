@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "efd75b77f9c0b16802b4be85ea9ec2efa815d6353e08ba31780d724a83564941",
+      "size_bytes": 21003454,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.5/workflowhub-1.0.5-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "95a5aa0a7f20ffa2e86a6085922aab60705e9294f0c4aebd89fe34701a9d1957",
+      "size_bytes": 21577214,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.5/workflowhub-1.0.5-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.5",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-08T04:36:37Z",
+  "release_notes": {
+    "en": "### Added\n- **Fail-Closed Agent Token Enforcement for MCP Access:**\n  - All MCP tools (both read and write), except system health checks, now require a valid active Agent Token so role permissions and allowed project scopes are enforced consistently.\n  - Agent permissions operate independently from the Desktop app's User / Admin session lock state.\n- **Per-Token Pause & Resume Controls:**\n  - Added a **Status** column (`Active` / `Paused`) and instant **Pause / Resume** actions in the Agent Tokens table to temporarily suspend or restore MCP access without revoking credentials.\n- **Ready-to-Paste MCP Config Snippet:**\n  - The one-time token issuance banner now includes a ready-to-paste MCP client JSON snippet and **Copy MCP Config** button using the `WFH_AGENT_TOKEN` environment variable so the LLM never sees the secret token.\n\n### Fixed & Improved\n- **Clear Agent Identity in Unified Activity Log:**\n  - MCP actions now record the **Agent** actor type along with the token's display label instead of falling back to an administrator identity.\n- **Scoped Activity Log Access via MCP:**\n  - Project-scoped agent tokens reading activity logs via MCP are strictly restricted to their assigned projects.",
+    "vi": "### Tính năng mới\n- **Bắt buộc xác thực Agent Token cho toàn bộ kết nối MCP:**\n  - Mọi công cụ MCP (cả đọc và ghi), ngoại trừ kiểm tra sức khỏe hệ thống, nay yêu cầu Agent Token hợp lệ và đang hoạt động, đảm bảo phạm vi dự án và quyền hạn luôn được áp dụng nhất quán.\n  - Quyền đọc/ghi của Agent hoạt động độc lập với chế độ Người dùng / Admin trên ứng dụng Desktop.\n- **Tạm dừng / Tiếp tục từng Agent Token không cần thu hồi:**\n  - Bổ sung cột **Trạng thái** (`Hoạt động` / `Tạm dừng`) và nút **Tạm dừng / Tiếp tục** trong màn hình quản lý Token Agent để ngắt hoặc khôi phục quyền truy cập MCP ngay lập tức.\n- **Đoạn cấu hình MCP sẵn dán kèm biến môi trường bảo mật:**\n  - Khi cấp mới Token Agent, ứng dụng hiển thị sẵn đoạn cấu hình JSON MCP kèm nút **Sao chép cấu hình MCP**, sử dụng biến môi trường `WFH_AGENT_TOKEN` để tiến trình MCP tự chèn token mà mô hình AI không thể nhìn thấy.\n\n### Sửa lỗi & Cải thiện\n- **Hiển thị rõ tên Agent trong Nhật ký hoạt động:**\n  - Mọi thao tác từ MCP được gắn đúng tác nhân **Agent** kèm tên nhãn của token thay vì rơi về mặc định quản trị viên.\n- **Áp dụng phân quyền theo phạm vi dự án khi đọc Nhật ký hoạt động qua MCP:**\n  - Agent bị giới hạn theo dự án chỉ xem được nhật ký thuộc các dự án được cấp phép."
+  }
+}
