@@ -1,0 +1,65 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "adaa2ac7eaca9a8ac0f521e8878b1d386c161fb973555bac638268152b9eaacb",
+      "size_bytes": 6170849,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.3.0/cobham-voice-0.3.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "8118cb657fc86b71fe7264ccf0c22999a27d9369b8cdf5613392140914120905",
+      "size_bytes": 6588201,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.3.0/cobham-voice-0.3.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "entrypoints": {
+      "darwin-amd64": "cobham-voice-app.app/Contents/MacOS/cobham-voice-app",
+      "darwin-arm64": "cobham-voice-app.app/Contents/MacOS/cobham-voice-app",
+      "linux-amd64": "cobham-voice-app",
+      "linux-arm64": "cobham-voice-app",
+      "windows-amd64": "cobham-voice-app.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-voice",
+    "name": "Cobham Voice App",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Offline Vietnamese text-to-speech & voice cloning studio (VieNeu-TTS)",
+      "vi": "Ứng dụng chuyển văn bản thành giọng nói tiếng Việt offline (VieNeu-TTS)"
+    },
+    "version": "0.3.0",
+    "wm_class": "cobham-voice"
+  },
+  "published_at": "2026-12-08T07:38:51Z",
+  "release_notes": {
+    "en": "### New Features\n- **Dual-Mode Conversation Script Editor (`Soạn văn bản` ⇄ `Xem theo thẻ`)**: Promoted the `[Speaker]: dialogue` plain-text script editor directly onto the main Conversation workspace as the default inline view alongside a two-way synced timeline Card view, replacing the modal Quick Paste dialog and adding quick-insert chips, `Ctrl/Cmd + Enter` alternating speaker shortcuts, inline pause/emotion tags, live syntax hints, and Copy/Clear actions.\n- **Live Speaker Cast Detection & Placeholder Pruning**: Tolerant line-by-line extraction automatically registers bracketed cast members (`[Speaker]:`, `@ts [A + B]:`, `+Xs [Name]:`) as you type or paste and prunes untouched, unvoiced default `Người 1` / `Người 2` placeholders once custom cast members appear.\n- **Uniform Multiline Script Support**: Added multiline continuation parsing and `\\n`-preserving serialization across `turn`, `unison`, and `[nói chồng]` overlap blocks, including bulleted and inline emotion continuation lines.\n\n### Improved\n- **Non-Blocking Missing-Voice Badges**: Unassigned cast speakers surface a clear warning badge in the Cast panel while still allowing one-click conversation synthesis using the active model's default voice.\n- **Backward-Compatible Draft Hydration**: Legacy populated `drafts.json` conversation drafts restore directly into card view without breaking saved timelines, while new or clean sessions default to text mode.\n- **Resilient Clipboard Copy**: Added `execCommand` fallback and localized error surfacing when async Clipboard access is restricted inside WebKitGTK views.",
+    "vi": "### Tính năng mới\n- **Trình soạn kịch bản Hội thoại hai chế độ (`Soạn văn bản` ⇄ `Xem theo thẻ`)**: Đưa vùng soạn kịch bản `[Nhân vật]: lời thoại` trực tiếp ra màn hình chính làm chế độ mặc định thay cho hộp thoại Dán kịch bản nhanh, hỗ trợ sao chép, dán, tìm kiếm, chèn nhanh mẫu câu (`+ [Tên]:`, `+ Đồng thanh`, `+ Nói chồng`, `+ Mốc @00:15.00`), nút sao chép/xóa, phím tắt `Ctrl/Cmd + Enter` chuyển lượt luân phiên và đồng bộ hai chiều nguyên vẹn với thẻ trực quan.\n- **Tự động nhận diện nhân vật & dọn placeholder mặc định**: Khi gõ hoặc dán kịch bản có tên nhân vật trong ngoặc vuông (`[MC]:`, `@ts [A + B]:`, `+0.5s [Khách]:`), danh sách **Dàn nhân vật & Giọng đọc** tự động thêm nhân vật mới và dọn các mục mẫu `Người 1`/`Người 2` chưa gán giọng hoặc chưa đổi tên.\n- **Hỗ trợ thoại nhiều dòng đồng nhất**: Lời thoại xuống nhiều dòng liên tiếp (kể cả gạch đầu dòng như `- 50%...` hoặc thẻ cảm xúc `[cười]`) được giữ nguyên định dạng `\\n` trong cả thoại đơn, đồng thanh và `[nói chồng]`.\n\n### Cải thiện\n- **Cảnh báo thiếu giọng không chặn chạy**: Nhân vật chưa gán giọng được đánh dấu rõ bằng nhãn **Chưa chọn giọng (dùng mặc định)** trong dàn nhân vật mà vẫn cho phép tạo hội thoại ngay bằng giọng mặc định của mô hình.\n- **Bảo toàn bản nháp cũ (`drafts.json`)**: Tự động mở lại các bản nháp dạng thẻ trước đây ở tab `Xem theo thẻ` trong khi các phiên soạn mới mở trực tiếp ở `Soạn văn bản`.\n- **Sao chép kịch bản an toàn trên WebView**: Bổ sung cơ chế fallback khi Clipboard API bị hạn chế và hiển thị thông báo rõ ràng nếu thao tác sao chép thất bại."
+  }
+}
