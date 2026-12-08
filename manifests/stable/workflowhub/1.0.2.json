@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "65d81e445cd3146dfb2c3185a61ee3f24c9a9906db7c79cc7695263e8cb23c9c",
+      "size_bytes": 20994677,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.2/workflowhub-1.0.2-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "697b704e1238ea9b7af48d1191321afc8859be4fe2618b172dba19e1a2bd0c64",
+      "size_bytes": 21571373,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.2/workflowhub-1.0.2-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.2",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-08T02:13:06Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Fixed In-Page Search Error in Skills Library:**\n  - Resolved an unexpected error triggered when searching with **Search in current page** enabled across both Global and Project scopes.\n  - Ensured facet counts (status, kind, export targets, source directories) accurately reflect the active search query.\n- **Automatic Recovery of Stale Error Banners on List Pages:**\n  - Cleared previous list error banners automatically once a subsequent search or page load succeeds across Skills, Projects, Docs, Tasks, Issues, Workflows, Executions, Agents, and Memories pages.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Khắc phục lỗi tìm kiếm trong trang Thư viện Kỹ năng:**\n  - Sửa lỗi phát sinh thông báo *\"Đã xảy ra lỗi không mong muốn ở phân hệ Kỹ năng\"* khi nhập từ khóa kết hợp tùy chọn **Tìm trong trang hiện tại** ở cả phạm vi Toàn cục và Dự án.\n  - Đảm bảo bộ đếm bộ lọc (trạng thái, loại, mục tiêu xuất, thư mục nguồn) cập nhật chính xác theo từ khóa tìm kiếm.\n- **Tự động xóa thông báo lỗi cũ trên các trang danh sách:**\n  - Khi tải trang hoặc tìm kiếm lại thành công trên các trang Kỹ năng, Dự án, Tài liệu, Tác vụ, Sự cố, Quy trình, Lịch sử chạy, Agent và Bộ nhớ, thông báo lỗi tạm thời trước đó sẽ tự động được ẩn đi thay vì giữ nguyên trên màn hình."
+  }
+}
