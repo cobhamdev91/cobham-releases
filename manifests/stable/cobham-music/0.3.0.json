@@ -1,0 +1,104 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "369c397147a1eeaff7b67a9f4c188af347b42b49d58d7ffc1c0f271a0365be19",
+      "size_bytes": 4617771,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-0.3.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "72f3ec3efcc64212975ff88a5bd85efcf242145d70014565a44b9a8f5d72d10b",
+      "size_bytes": 4438072,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-0.3.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "9a094efbd21f5b3fac47d1693705f3a919e36a83084cd89fd5d838c5db8c0f8d",
+      "size_bytes": 5958477,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-0.3.0-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "2d8429081aa0f01e7a5a0014e26674d519b562eeb192c8f1b1b6ac0b2fc78a46",
+      "size_bytes": 4733194,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-0.3.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a lightweight native YouTube Music desktop client built from scratch in **Rust** (`egui` + `symphonia` + `rodio`) with no embedded browser, keeping startup instant and memory/CPU usage minimal.\n\n### Highlights\n- **Home & Explore feeds**: instant discovery mixes, mood filters, trending shelves, and 1-click browser cookie sign-in (Linux, macOS, Windows) with full paginated playlists and Liked songs.\n- **Synced Lyrics, Translation & Romanization**: LRC lyrics from LRCLIB with YouTube Music fallback, cached multi-language translations & romanization, per-track timing offset (`±0.2s`), and click-to-seek on any line.\n- **Artist Pages, Related & Mini Player**: rich artist profiles (Top songs, discography shelves, biography, Related tracks), immersive Now Playing (`F11`), and a resizable Always-On-Top Mini Player (`Ctrl+M`).\n- **6-band Parametric EQ & Playback Controls**: live RBJ biquad DSP with 8 presets, automatic `loudnessDb` volume normalization, `0.75x–2.0x` playback speed, and sleep timer.\n- **Live Offline Downloads & Session Resume**: real-time download progress (`%`, MB, cancel/retry), zero-network offline library inside Cobham Hub's managed data folder, Fisher-Yates shuffle with prefetch, automatic queue resume, and Linux MPRIS2 media keys.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music viết thuần bằng **Rust** (`egui` + `symphonia` + `rodio`), không nhúng trình duyệt Chromium nên khởi động tức thì và tiêu thụ RAM/CPU rất thấp.\n\n### Tính năng nổi bật\n- **Trang chủ & Khám phá**: tự tải các danh sách gợi ý, tâm trạng, bảng xếp hạng ngay khi mở app; hỗ trợ đăng nhập 1 chạm từ trình duyệt (Linux, macOS, Windows) để đồng bộ playlist dài & bài đã thích.\n- **Lời bài hát chạy đồng bộ, dịch & phiên âm**: lấy lời LRC từ LRCLIB (tự fallback sang YouTube Music), dịch lời & phiên âm đa ngôn ngữ lưu cache cục bộ, chỉnh độ trễ từng bài (`±0.2s`) và bấm vào câu để tua trực tiếp.\n- **Trang Nghệ sĩ, Thông tin & Mini Player**: trang chi tiết nghệ sĩ đầy đủ (Top songs, Albums, tiểu sử, bài liên quan), chế độ Now Playing toàn cửa sổ (`F11`) và **Mini Player** nổi luôn trên cùng có thể thay đổi kích thước (`Ctrl+M`).\n- **Bộ chỉnh âm 6 băng tần & Âm thanh**: bộ lọc biquad DSP thời gian thực với 8 preset, chuẩn hóa âm lượng tự động (`loudnessDb`), tốc độ phát (`0.75x–2.0x`) và hẹn giờ tắt nhạc.\n- **Tải nghe ngoại tuyến có tiến trình & Khôi phục phiên**: hiển thị tiến trình tải real-time (%, MB, huỷ/thử lại), lưu bài hát để phát không cần mạng, tự khôi phục hàng đợi khi mở lại app và tích hợp **MPRIS2** trên Linux."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.3.0/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Lightweight native Rust YouTube Music desktop client with synced lyrics, 6-band EQ, MPRIS2 and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust siêu nhẹ, có lời đồng bộ, EQ 6 băng tần và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.3.0",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-12T14:55:13Z",
+  "release_notes": {
+    "en": "### Added\n- **Lyrics Translation & Romanization**: translates synced lyrics into your target language with inline romanization lines below each active/upcoming lyric line, complete with quick toggles and local disk caching.\n- **Artist Page, Info & Related Tab**: full artist profiles (hero banner, monthly audience, subscribers, Play/Shuffle/Radio, Top songs, discography shelves, and biography), clickable artist names, and a **Related** recommendations tab in Now Playing.\n- **Live Download Progress & Controls**: dedicated **Downloading** section with real-time `%` progress bars, `MB / MB` counters, **Cancel**, and **Retry** actions across Desktop and iOS.\n- **Desktop Library & Upgraded Queue**: new 4-tab Library (`Liked`, `Albums`, `Artists`, `History`) with instant filtering, plus an upgraded Queue with artwork thumbnails, live playing indicator, reordering, and multi-select removal.\n- **Enhanced Mini Player**: click-to-toggle cover artwork, Always-On-Top pin, resizable window persisted in config, and live lyric + translation line display.\n\n### Improved\n- **Playback Stream Resilience**: chunked 32 KiB streaming with per-chunk transient/429/5xx retries, automatic InnerTube `VISIONOS` / `IOS_PRODUCER` fallback on `yt-dlp` or HTTP 403 failures, `User-Agent` headers and HLS-to-MP4 fallback on iOS, plus instant **Retry** controls.\n- **Crisp HiDPI / Retina Artwork**: pixel-density-aware `sized_thumbnail` (`=wN-hN`, `=sN`) and `maxresdefault.jpg` upgrades with aspect-preserving square cropping.",
+    "vi": "### Tính năng mới\n- **Dịch lời bài hát & Phiên âm (Translate & Romanization)**: tự động dịch lời bài hát sang ngôn ngữ đích và hiển thị phiên âm Latin ngay bên dưới từng câu hát đồng bộ (hỗ trợ bật/tắt nhanh trong Now Playing và lưu cache cục bộ).\n- **Trang Nghệ sĩ & Panel Thông tin / Liên quan**: mở trang chi tiết nghệ sĩ (banner, số người nghe hàng tháng, lượt theo dõi, Phát/Trộn bài/Radio, Top songs, Albums/Singles/Similar artists, Tiểu sử), bấm trực tiếp tên nghệ sĩ để điều hướng và xem tab **Liên quan (Related)** trong Now Playing.\n- **Theo dõi tiến trình tải nhạc**: hiển thị danh sách bài **Đang tải** với thanh tiến trình `%`, dung lượng `MB / MB`, nút **Huỷ** và **Thử lại** trực tiếp trên Desktop và iOS.\n- **Thư viện Desktop & Hàng đợi nâng cấp**: bổ sung trang Thư viện gồm 4 tab (`Liked`, `Albums`, `Artists`, `History`) kèm ô lọc tại chỗ; Hàng đợi mới có ảnh bìa, sóng nhạc bài đang phát, sắp xếp thứ tự và chọn nhiều bài để xoá.\n- **Mini Player nâng cao**: bấm ảnh bìa để Phát/Tạm dừng, ghim luôn nổi trên cùng, kéo đổi kích thước cửa sổ và hiển thị câu lời + bản dịch đang hát.\n\n### Cải thiện\n- **Kết nối phát nhạc ổn định hơn**: stream tải theo chunk 32 KiB có retry tự động khi gặp lỗi mạng/429/5xx, fallback từ `yt-dlp` hoặc HTTP 403 sang InnerTube `VISIONOS` / `IOS_PRODUCER`, bổ sung `User-Agent` và fallback HLS sang MP4 trên iOS, kèm nút **Thử lại** khi phát lỗi.\n- **Ảnh bìa & Avatar sắc nét trên HiDPI/Retina**: nâng cấp bộ xử lý URL ảnh (`=wN-hN`, `=sN`, `maxresdefault.jpg`) theo hệ số mật độ điểm ảnh và crop vuông giữ nguyên tỷ lệ khung hình."
+  }
+}
