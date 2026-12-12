@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "f8200e4a95931fc6156b60d5a31c62cf94660b8e9166ade739e1800911a9b0a4",
+      "size_bytes": 21062739,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.8/workflowhub-1.0.8-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "4ac1a8e4e20b844d49440171c874c5da08838dbc1f4d6deff37eaa67e81f9dca",
+      "size_bytes": 21630679,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.8/workflowhub-1.0.8-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.8",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-12T13:32:24Z",
+  "release_notes": {
+    "en": "### Added\n- **Multi-Device Git Repository Sync for Global Skills & Rules:**\n  - Bind the global skills **Save Folder** directly to a Git repository (clone from a remote URL or `owner/repo` shorthand, attach an existing clone, or initialize a new repository).\n  - View active branch, latest commit, ahead/behind counts, and uncommitted files inside the **Global Skills Directories** panel.\n  - Added quick **Pull & Scan** and **Commit & Push** header actions in Global Skills view, an opt-in **Auto-pull & scan on startup** toggle, and `wfh skills git` CLI subcommands (`status`, `setup`, `pull`, `push`).\n  - Supports seamless GitHub HTTPS authentication using your configured GitHub token alongside standard SSH keys and system credential helpers.\n\n### Improved\n- **Automatic Stale Skill Pruning & Live Folder Watching:**\n  - Global skill scans and background folder watching now automatically remove stale registry entries whose skill folders were deleted on disk or removed from configured scan directories, while preserving built-in template metadata and parsing optional `version` frontmatter.",
+    "vi": "### Tính năng mới\n- **Đồng bộ Kỹ năng & Quy tắc chung đa thiết bị qua Git Repository:**\n  - Hỗ trợ gắn trực tiếp **Thư mục lưu mới** của Kỹ năng chung vào một kho Git (clone từ GitHub URL hoặc `owner/repo`, kết nối repo đã clone sẵn, hoặc khởi tạo repo mới).\n  - Hiển thị trạng thái nhánh, commit gần nhất, số commit cần pull/push và danh sách tệp chưa commit ngay trong bảng cấu hình **Thư mục kỹ năng chung**.\n  - Thêm nút **Kéo & Quét (Pull)** và **Commit & Đẩy (Push)** nhanh ngay trên thanh tiêu đề màn hình Kỹ năng chung, kèm tùy chọn **Tự động pull & quét khi khởi động** và bộ lệnh CLI `wfh skills git` (`status`, `setup`, `pull`, `push`).\n  - Hỗ trợ xác thực HTTPS GitHub an toàn thông qua GitHub Token đã cấu hình sẵn trong mục Tích hợp (bên cạnh SSH key và Git credential helper hệ thống).\n\n### Cải thiện\n- **Tự động dọn kỹ năng cũ & theo dõi thay đổi nền:**\n  - Khi quét kỹ năng chung (hoặc khi tệp thay đổi trực tiếp trên ổ đĩa qua terminal), ứng dụng tự động gỡ các bản ghi kỹ năng đã bị xóa khỏi thư mục nguồn hoặc đã bỏ khỏi danh sách thư mục quét, giữ nguyên các bản mẫu hệ thống và đọc thêm trường `version` từ tài liệu kỹ năng."
+  }
+}
