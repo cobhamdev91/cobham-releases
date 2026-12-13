@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "8880a57e977796c31078d48ed9b8e0ecd11562976bb71a18124753188ed4e7b3",
+      "size_bytes": 21123102,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.10/workflowhub-1.0.10-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "8c56ba22085703cbfd7a09cc6368afb9ff8cc5869109676125330a404a26cf81",
+      "size_bytes": 21693830,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.10/workflowhub-1.0.10-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.10",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-13T06:04:12Z",
+  "release_notes": {
+    "en": "### Improved\n- **Modular Architecture Hardening & Platform Stability:**\n  - Fully decoupled application logic from local storage across all core background daemon features (projects, tasks, issues, docs, knowledge, skills, workflows, AI chat, search, access control, and integrations), improving long-term reliability and consistency.\n- **Cleaner Desktop UI Orchestration:**\n  - Separated background polling, runtime process controls, model provider actions, header search command handling, and external link actions out of presentational UI components for more predictable, responsive desktop interactions.\n- **Zero-Exception Automated Architecture Guardrails:**\n  - Enforced automated architecture boundary checks with zero remaining legacy exceptions across the background daemon, desktop frontend, and optional AI Add-on worker to guard against future regressions.",
+    "vi": "### Cải thiện\n- **Chuẩn hóa kiến trúc mô-đun & tăng độ ổn định nền tảng:**\n  - Tách biệt hoàn toàn lớp xử lý nghiệp vụ và lớp lưu trữ cục bộ trên toàn bộ các nhóm tính năng của dịch vụ nền (dự án, công việc, sự cố, tài liệu, tri thức, kỹ năng, quy trình tự động, trò chuyện AI, tìm kiếm, phân quyền và tích hợp), giúp hệ thống nhất quán, dễ mở rộng và ổn định hơn khi vận hành lâu dài.\n- **Tinh gọn giao diện ứng dụng Desktop:**\n  - Chuyển toàn bộ logic điều phối dữ liệu, theo dõi tiến trình nền, quản lý nhà cung cấp mô hình AI, tìm kiếm nhanh trên thanh tiêu đề và thao tác mở liên kết ngoài ra khỏi các thành phần hiển thị thuần túy, mang lại trải nghiệm mượt mà và nhất quán hơn.\n- **Tăng cường kiểm soát chất lượng tự động:**\n  - Áp dụng bộ kiểm tra ranh giới kiến trúc tự động ở mức không còn ngoại lệ trên cả dịch vụ nền, giao diện Desktop và thành phần AI Add-on để ngăn hồi quy trong các bản cập nhật tiếp theo."
+  }
+}
