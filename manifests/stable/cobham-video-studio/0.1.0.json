@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "0be310369c9c6d3e097e201ac2eb0ad75ae80f269a5c2c15c4616300b942f744",
+      "size_bytes": 9739838,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.1.0/cobham-video-studio-0.1.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "afc8258f7bdf63f015742233cfb952737bfacd4233b5a7206fb7c5f6ed353d6a",
+      "size_bytes": 10218132,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.1.0/cobham-video-studio-0.1.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.1.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-13T12:18:07Z",
+  "release_notes": {
+    "en": "### Added\n- **Integrated AI Video Production Studio**: Manage Character Bible references, Storyboard Grid, Shot Inspector (multi-take review with keyframe and pose references), and a 4-track Timeline (Video, Voice, Ambience, Subtitles).\n- **Complete Offline Vietnamese Voice Studio (VieNeu-TTS)**: Real-time TTS streaming, multi-speaker Conversation editor, TXT reader & SRT dubbing, Batch generation, Voice Cloning, Pronunciation Dictionary, History library, and CPU/GPU model management.\n- **Automatic Voice Sync & Searchable Picker**: Automatically imports custom cloned voices from Cobham Voice App and provides a searchable dropdown directly in the Video Studio toolbar.\n- **Multilingual Studio UI**: Instant language switching across Vietnamese, Chinese, and English.\n- **AI Agent MCP Server (`cvs-mcp`)**: Enables AI agents to list and synthesize app voices, persist studio projects, inspect timelines, and render HD videos with smooth camera motion (zoom/pan), automatic background audio ducking, and burned-in captions.",
+    "vi": "### Tính năng mới\n- **Phòng thu dựng phim AI tích hợp**: Quản lý Hồ sơ nhân vật (Character Bible), Bảng phân cảnh (Storyboard), Chi tiết Shot (so sánh nhiều take, ảnh tham chiếu & pose reference) và Timeline 4 track (Hình ảnh, Giọng đọc, Âm nền, Phụ đề).\n- **Trọn bộ phòng thu giọng nói tiếng Việt offline (VieNeu-TTS)**: Đọc văn bản realtime, Hội thoại nhiều nhân vật, Đọc TXT & Lồng tiếng SRT, Tạo hàng loạt, Nhân bản giọng nói, Từ điển phát âm, Lịch sử bản đã tạo và quản lý mô hình CPU/GPU.\n- **Đồng bộ giọng nhân bản & bộ chọn giọng có tìm kiếm**: Tự động kéo toàn bộ giọng đã nhân bản từ Cobham Voice App và cho phép tìm kiếm nhanh ngay trên thanh công cụ Video Studio.\n- **Đa ngôn ngữ giao diện**: Hỗ trợ chuyển đổi trực tiếp giữa Tiếng Việt, Tiếng Trung và Tiếng Anh.\n- **Cổng điều khiển MCP cho AI Agent (`cvs-mcp`)**: Cho phép AI Agent trực tiếp lấy giọng đọc trong ứng dụng, tổng hợp lời thoại khớp nhịp, lưu dự án và xuất video HD sắc nét kèm chuyển động camera (zoom/pan), tự động giảm âm nền theo giọng nói và phụ đề."
+  }
+}
