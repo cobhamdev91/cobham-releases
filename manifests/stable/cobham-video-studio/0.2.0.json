@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "a392b71c7943f68cde8e6b53b017c6be4d6cb1767dae5e914658513643e18262",
+      "size_bytes": 9892710,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.2.0/cobham-video-studio-0.2.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "cfa48e6b07fd1c9bf612e1cb299de548d97c7a6399d19104033556b324e0979b",
+      "size_bytes": 10343566,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.2.0/cobham-video-studio-0.2.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.2.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-13T13:09:35Z",
+  "release_notes": {
+    "en": "### Added\n- **Redesigned, Beginner-Friendly Video Studio**: Create, open, save, and delete projects directly from the top toolbar (including projects created by AI agents), with HD format presets (9:16 Vertical, 16:9 Landscape, 1:1 Square) at 30 or 60 fps.\n- **Direct Scene Editor & One-Click Voice Sync**: Attach local images or video clips via native file pickers with automatic duration detection, synthesize voiceovers per scene or across all scenes in one click, and auto-sync scene timing to speech.\n- **Algorithmic Real-Motion & Living Effects**: Smooth cosine-eased camera motions (zoom, pan, diagonal glide, breathe), procedural living atmosphere overlays (floating embers, gentle water reflections, warm candle flicker, 35mm film grain), smooth scene transitions, word-highlighted kinetic captions, and optional opening title cards.\n- **Built-In Algorithmic Ambient Soundscape Generator**: Generate 48 kHz stereo ambient beds in four presets (River Night, Warm Lo-Fi, Calm Rain, Cinematic Pulse) with automatic ducking beneath narration.\n- **In-App Preview & Rendered Video Playback**: Toggle between live scene previews and immediate HD MP4 playback after export, complete with one-click reveal in file manager and human-readable pre-render diagnostics.\n\n### Improved\n- Expanded the `cvs-mcp` server with algorithmic ambient generation plus full support for eased camera motion, living overlays, transitions, kinetic subtitles, and opening titles.\n- Completed multilingual UI localization across Vietnamese, English, and Chinese.",
+    "vi": "### Tính năng mới\n- **Giao diện Video Studio hoàn toàn mới, dễ dùng ngay từ lần mở đầu**: Tạo, mở, lưu và xóa dự án ngay trên thanh công cụ (mở trực tiếp cả dự án do AI Agent tạo), chọn tỷ lệ khung hình HD (9:16 Dọc, 16:9 Ngang, 1:1 Vuông) và 30/60 fps.\n- **Biên tập từng cảnh trực quan & đồng bộ giọng đọc 1 chạm**: Gắn ảnh hoặc video clip từ máy tính, tự động nhận diện thời lượng video, tạo giọng đọc trực tiếp cho từng cảnh hoặc toàn bộ video với tự động căn thời lượng khớp lời thoại.\n- **Chuyển động thuật toán & hiệu ứng sống cục bộ**: Hỗ trợ chuyển động máy quay mượt mà (zoom vào/ra, quét ngang, lướt chéo, nhịp thở), hiệu ứng ánh sáng sống động (đom đóm bay, phản chiếu sóng nước, ánh nến ấm, nhiễu phim 35mm), chuyển cảnh mượt giữa các cảnh, phụ đề động đổi màu từng từ và tiêu đề mở đầu.\n- **Bộ tạo âm thanh nền thuật toán tích hợp**: Tạo nhanh âm nền chất lượng cao 48 kHz theo 4 phong cách (Đêm sông nước, Lo-fi ấm, Mưa nhẹ, Điện ảnh) kèm tự động hạ âm nền khi có giọng nói.\n- **Xem trước & phát video xuất ngay trong ứng dụng**: Chuyển nhanh giữa xem trước cảnh đang chọn và phát video HD MP4 vừa xuất, kèm nút mở nhanh thư mục chứa file và chẩn đoán timeline dễ hiểu.\n\n### Cải thiện\n- Mở rộng cổng MCP (`cvs-mcp`) bổ sung công cụ tạo âm thanh nền thuật toán cùng đầy đủ tùy chọn chuyển động, hiệu ứng sống, chuyển cảnh và phụ đề động cho AI Agent.\n- Nâng cấp toàn diện bản dịch giao diện cho Tiếng Việt, Tiếng Anh và Tiếng Trung."
+  }
+}
