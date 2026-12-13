@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "2dcb653016a25bc91398166316e5704b5d9cd4fdcf33eacef7a403805ccfd0b0",
+      "size_bytes": 10244398,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.3.0/cobham-video-studio-0.3.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "c4bffd2270fb9a372672f8f14ec117450263feee9551128bb092fd4fdcab1413",
+      "size_bytes": 10686916,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.3.0/cobham-video-studio-0.3.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.3.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-13T13:46:04Z",
+  "release_notes": {
+    "en": "### Added\n- **Native Code-to-Video Motion Graphics Engine (`.motion.json`)**: Render declarative vector and typography motion scenes locally at high speed with zero browser dependencies, supporting rounded shapes, live stroke-drawing SVG paths with arrowheads, Unicode typing text, terminal code blocks with line highlighting, animated bar charts, progress bars, and six easing curves.\n- **Web / Three.js 3D Scene Support (`.html`)**: Attach standalone HTML, Canvas, or Three.js 3D scenes directly to timeline shots, preview them live at 60 fps inside the studio preview stage, and export deterministic frame-by-frame HD MP4 clips using the system Chrome, Edge, or Chromium browser.\n- **Expanded MCP Server (`cvs-mcp` — 12 Tools)**: Added dedicated tools for rendering declarative motion scenes and deterministic HTML/Three.js web scenes so AI agents can author animated explainers, diagrams, and 3D clips alongside local Vietnamese voiceovers.\n\n### Improved\n- Updated the Video Studio media picker and metadata prober to detect and load `.motion.json` and `.html` scenes automatically.\n- Added browser runtime readiness indicators, one-click HTML-to-MP4 scene rendering on scene cards, and complete localization updates across Vietnamese, English, and Chinese.",
+    "vi": "### Tính năng mới\n- **Động cơ dựng video từ code (Motion Graphics & SVG cục bộ tốc độ cao)**: Hỗ trợ khai báo cảnh chuyển động bằng tệp `.motion.json` với 8 thành phần đồ họa (hình khối, đường vẽ SVG tự chạy nét kèm mũi tên, chữ tiếng Việt gõ từng ký tự, khối mã nguồn có dòng nổi bật, biểu đồ cột tăng trưởng, thanh tiến trình) và 6 kiểu chuyển động mượt, render song song đa luồng không cần cài thêm trình duyệt.\n- **Hỗ trợ cảnh Web / Three.js 3D (`.html`)**: Gắn trực tiếp tệp cảnh HTML/Canvas/Three.js vào từng phân cảnh, xem trước tương tác 60 fps ngay trong màn hình xem trước của ứng dụng và xuất từng khung hình chuẩn xác ra video HD MP4 bằng trình duyệt Chrome/Edge/Chromium sẵn có trên máy.\n- **Mở rộng cổng MCP (`cvs-mcp`) lên 12 công cụ**: Bổ sung công cụ xuất cảnh Motion Graphics từ JSON và công cụ xuất cảnh Web/3D từ HTML để AI Agent có thể trực tiếp dựng video kỹ thuật, sơ đồ động và hoạt cảnh 3D rồi ghép giọng nói tiếng Việt.\n\n### Cải thiện\n- Bộ chọn tệp trong Video Studio hỗ trợ trực tiếp cả ảnh, video, tệp cảnh `.motion.json` và tệp cảnh `.html`, tự động đọc độ phân giải và thời lượng cảnh.\n- Bổ sung chỉ báo trạng thái trình duyệt cho cảnh Web/3D, nút xuất nhanh cảnh HTML sang MP4 ngay trên thẻ cảnh và hoàn thiện bản dịch cho Tiếng Việt, Tiếng Anh và Tiếng Trung."
+  }
+}
