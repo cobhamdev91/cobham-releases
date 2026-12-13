@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "0e298d4830755301321c24c886d8ceef9a1f681fab2b0321105ca89a7c491bba",
+      "size_bytes": 21121992,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.11/workflowhub-1.0.11-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "e7b03b7690a312db12ee455b349057ef62f015e09d9513d2088157ad3e411aa1",
+      "size_bytes": 21696446,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.11/workflowhub-1.0.11-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.11",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-13T13:57:09Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Cross-Project Link Deduplication & Conflict Prevention:**\n  - Prevented creating duplicate dependency links between the same pair of projects, keeping cross-project lists and multi-repo AI Agent context clean and accurate.\n  - Blocked conflicting reverse-direction links for symmetric relationships (**Related To**, **Shares Schema**) and inverse hierarchy cycles (**Parent Of**), while continuing to allow distinct dependency types between the same two projects.\n  - Automatically deduplicated legacy duplicate links on local workspace upgrade and added immediate inline warnings in the Desktop link form to prevent duplicate submissions.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Ngăn trùng lặp và xung đột liên kết chéo giữa các dự án:**\n  - Chặn tạo lặp lại cùng một liên kết phụ thuộc giữa hai dự án, giúp danh sách liên kết và ngữ cảnh đa dự án cung cấp cho AI Agent luôn gọn gàng và chính xác.\n  - Ngăn tạo liên kết ngược chiều gây trùng nghĩa hoặc mâu thuẫn đối với các quan hệ hai chiều (**Liên quan tới**, **Dùng chung cấu trúc dữ liệu**) và quan hệ phân cấp (**Là dự án cha của**), trong khi vẫn cho phép khai báo nhiều loại phụ thuộc khác nhau giữa cùng một cặp dự án.\n  - Tự động dọn sạch các liên kết trùng lặp đã tồn tại trước đó khi cập nhật cơ sở dữ liệu cục bộ, đồng thời hiển thị cảnh báo ngay trên biểu mẫu tạo liên kết trong ứng dụng Desktop để tránh thao tác nhầm."
+  }
+}
