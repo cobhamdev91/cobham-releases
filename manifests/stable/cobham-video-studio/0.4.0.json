@@ -1,0 +1,76 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "c6e7cf9c33465cb4cbe586f91c877f5ff94a7c87aefb854a3f8eebec6548c993",
+      "size_bytes": 10476019,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.4.0/cobham-video-studio-0.4.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "d74c9318624b3a5fd107174dfcba7fb3a3c079bc188083070e3f608fc2f9cf6e",
+      "size_bytes": 10897715,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.4.0/cobham-video-studio-0.4.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "ffprobe",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.4.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-13T15:22:34Z",
+  "release_notes": {
+    "en": "### Added\n- **Built-in Multi-Source Trend Scout & Reference Video Deconstructor**: Discover trending topics across YouTube, regional Google Trends feeds (VN, US, GB, JP, KR, and more), and custom RSS feeds with local caching. Paste any public YouTube, Shorts, TikTok, or Reels URL to extract engagement ratios, pacing density, suggested beat counts, and the opening 5-second spoken hook transcript without downloading full video files.\n- **Creative Brief, 21 Viral Hook Formulas, Beat Roles & Instant Script Critic**: Anchor every project with a structured Creative Brief, pick from 21 proven short-form hook formulas across 8 creative archetypes, assign narrative beat roles (`Hook`, `Problem`, `Twist`, `Story`, `Proof`, `Payoff`, `CTA`) per scene, and run one-click deterministic script audits that flag old-school ad clichés, robotic transitions, pacing issues, and separate ad-policy compliance warnings.\n- **Expanded MCP Server (`cvs-mcp` — 18 Tools)**: Added tools for Vietnamese pronunciation dictionary management, multi-source trend search, reference video inspection, hook formula lookup, and automated script evaluation so AI agents can handle ideation, natural dialogue, and HD production end to end.\n- **Modular Creative Agent Skills**: Added dedicated trend-scouting (`cvs-trend-scout`) and modern scriptwriting (`cvs-creative-writer`) skills with a built-in critic gate, cleanly decoupling visual style presets from legacy infomercial script formulas.\n\n### Improved\n- Broadened Chromium-family browser auto-detection for interactive Web/3D HTML scenes to include Cốc Cốc, Vivaldi, Opera, and Linux Flatpak installations.\n- Declared `yt-dlp` as a Cobham Hub-managed sidecar and added full localization across Vietnamese, English, and Chinese for all creative direction and trend scouting workflows.",
+    "vi": "### Tính năng mới\n- **Săn Trend đa nguồn & Mổ xẻ video tham khảo tích hợp sẵn**: Tìm kiếm xu hướng trực tiếp từ YouTube, Google Trends theo khu vực (Việt Nam, Mỹ, Anh, Nhật, Hàn...) và nguồn RSS tùy chỉnh kèm bộ nhớ đệm cục bộ. Dán bất kỳ đường dẫn YouTube, Shorts, TikTok hoặc Reels nào để phân tích nhanh lượt tương tác, nhịp cắt cảnh, số lượng beat gợi ý và trích xuất lời thoại 5 giây mở đầu (hook) mà không cần tải tệp video nặng.\n- **Hồ sơ Ý tưởng (Creative Brief), 21 công thức Hook & Bộ chấm điểm kịch bản tự động**: Lựa chọn trực tiếp từ 21 công thức mở đầu video ngắn theo 8 nhóm phong cách (gây tò mò, phản trực giác, nỗi đau đời thường, POV hài, so sánh bất ngờ...), gắn vai trò nhịp kể chuyện cho từng phân cảnh (Hook, Twist, Story, Proof, Payoff, CTA) và bấm chấm điểm ngay để phát hiện sáo ngữ quảng cáo cũ, văn phong AI khuôn mẫu cùng cảnh báo hậu kiểm ngôn từ quảng cáo.\n- **Mở rộng cổng MCP (`cvs-mcp`) lên 18 công cụ**: Bổ sung bộ công cụ quản lý từ điển phát âm tiếng Việt, săn trend đa nguồn, mổ xẻ video tham khảo, tra cứu 21 công thức hook và chấm điểm kịch bản tự động để AI Agent phối hợp trọn vẹn từ khâu lên ý tưởng, viết thoại tự nhiên đến dựng video HD.\n- **Bộ kỹ năng sáng tạo chuyên biệt cho AI Agent**: Bổ sung quy trình săn trend (`cvs-trend-scout`) và viết kịch bản hiện đại (`cvs-creative-writer`) với vòng tự phản biện trước khi đưa vào khâu dựng phim, tách bạch phong cách hình ảnh khỏi khuôn mẫu quảng cáo cũ.\n\n### Cải thiện\n- Mở rộng khả năng tự nhận diện trình duyệt nền Chromium cho cảnh Web/3D HTML, hỗ trợ thêm Cốc Cốc, Vivaldi, Opera và các gói cài đặt Flatpak trên Linux.\n- Tích hợp sẵn tiện ích `yt-dlp` vào danh sách sidecar được Cobham Hub quản lý tự động và hoàn thiện bản dịch cho toàn bộ tính năng sáng tạo bằng Tiếng Việt, Tiếng Anh và Tiếng Trung."
+  }
+}
