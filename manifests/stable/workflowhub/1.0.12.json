@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "347c438dffd60214fb6ca9d72563f55fb16162b79460fbab1f17c4663aa66746",
+      "size_bytes": 21160870,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.12/workflowhub-1.0.12-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "fd05987303d54b3cce9f232a2654a1fc693c084e7af845bfc7822b9dcaf26554",
+      "size_bytes": 21753223,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.12/workflowhub-1.0.12-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.12",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-13T17:43:46Z",
+  "release_notes": {
+    "en": "### Added\n- **Independent Local-First Repository Discovery & Inspection via MCP, CLI, and Workflows:**\n  - Discover open-source repositories across both a durable offline local full-text catalog and official GitHub Search, ranked automatically by project tech-stack alignment, community adoption, activity, and open-source license compatibility.\n  - Inspect candidate repository metadata, root structure, package manifests, license risks, and README excerpts instantaneously without full cloning.\n  - Seed and synchronize the local catalog from GitHub queries, Awesome lists, or curated JSON/Markdown feeds so AI agents remain independent from third-party aggregator availability.\n  - Added synchronous workflow run inspection over MCP and CLI alongside a global built-in catalog sync workflow template.",
+    "vi": "### Tính năng mới\n- **Khám phá & Phân tích Kho mã nguồn Độc lập qua MCP, CLI và Workflow:**\n  - Tự động tìm kiếm kho lưu trữ mã nguồn mở kết hợp **Kho lưu trữ cục bộ ngoại tuyến (hỗ trợ tìm tiếng Việt không dấu/có dấu)** và **GitHub API chính thức**, chấm điểm mức độ phù hợp theo ngôn ngữ lập trình của từng dự án và phân loại giấy phép mã nguồn mở.\n  - Hỗ trợ kiểm tra nhanh cấu trúc thư mục gốc, tệp phụ thuộc và tài liệu hướng dẫn của kho lưu trữ đích ngay lập tức mà không cần tải toàn bộ mã nguồn về máy.\n  - Hỗ trợ nhập danh sách tuyển chọn (từ tìm kiếm GitHub, danh sách Awesome hoặc nguồn hạt giống) vào kho cục bộ để AI dùng lâu dài, không lệ thuộc vào trang web bên ngoài.\n  - Bổ sung công cụ đọc trực tiếp trạng thái, nhật ký từng bước và kết quả đầu ra cho các workflow chạy nền qua MCP và CLI."
+  }
+}
