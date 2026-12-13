@@ -1,0 +1,76 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "0cb1fef94ffd02acc531f76fd474124844c435d514fb548604a1a97065b9190c",
+      "size_bytes": 10528767,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.5.0/cobham-video-studio-0.5.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "2214615b8001cbf5e483d0ba3a45ee1f8760fef0aedfb5d3570d9023600ace78",
+      "size_bytes": 10936246,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.5.0/cobham-video-studio-0.5.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "ffprobe",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.5.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-13T17:32:41Z",
+  "release_notes": {
+    "en": "### Added\n- **Word-Level Audio-Visual Sync & Bite-Sized Captions**: Voice synthesis now analyzes spoken audio boundaries to compute per-word timestamps and automatically splits narration into punchy 3–5 word caption bursts. Kinetic highlight subtitles animate in millisecond sync with speech and pause cleanly across natural breath gaps.\n- **Built-In Procedural Foley & Transition SFX Generator**: Added 8 deterministic 48 kHz stereo studio sound effects (`whoosh_soft`, `whoosh_fast`, `spray_mist`, `ding_elevator`, `pop_ui`, `sub_drop`, `shutter_click`, `tick_clock`) synthesized locally on demand with zero external audio packs required.\n- **Expanded MCP Server (`cvs-mcp` — 19 Tools)**: Added procedural Foley SFX generation (`cvs_generate_sfx`), forwarded per-word timings and 3–5 word caption chunks from voice synthesis, and enabled passing narration cue timestamps into HTML/3D web scenes so visual state changes snap cleanly to voice beats.\n\n### Improved\n- **Faster Cached Web/3D Scene Rendering & Timeout Protection**: Switched headless web scene capture to speed-optimized JPEG by default for significantly faster 1080p renders, added content-hash caching across HTML and local assets for instant re-renders on unchanged scenes, and added per-frame timeout guards to prevent stalled captures.\n- **Short-Form Visual Density & Pacing Guardrails**: Upgraded the built-in script critic to flag overly dense beats and long static cuts so short-form videos stay crisp and visual-first instead of text-heavy, paired with updated creative and director guidelines.\n- **Broader Motion Graphics Compatibility**: Declarative vector motion scenes now accept both `type` and `kind` layer tags seamlessly alongside cleaner internal modularization.",
+    "vi": "### Tính năng mới\n- **Đồng bộ phụ đề và hình ảnh chính xác từng từ (Precision A/V Sync)**: Hệ thống tạo giọng nói tự động phân tích vùng lời nói thực tế để tính mốc thời gian chính xác cho từng từ và tự động chia nhỏ thành các cụm phụ đề ngắn 3–5 từ dễ đọc. Phụ đề hiệu ứng karaoke nổi bật sẽ chạy khớp nhịp đọc theo từng mili-giây và tự giữ nhịp ở các khoảng nghỉ lấy hơi, loại bỏ cảm giác chữ chạy lệch tiếng.\n- **Bộ tạo hiệu ứng âm thanh Foley & chuyển cảnh tích hợp (Procedural SFX)**: Bổ sung 8 hiệu ứng âm thanh chất lượng phòng thu 48 kHz stereo tạo tức thì ngay trên máy mà không cần tải thư viện ngoài (`whoosh_soft`, `whoosh_fast`, `spray_mist`, `ding_elevator`, `pop_ui`, `sub_drop`, `shutter_click`, `tick_clock`) để tạo điểm nhấn nhịp cắt cảnh sống động.\n- **Mở rộng cổng MCP (`cvs-mcp`) lên 19 công cụ**: Bổ sung công cụ tạo hiệu ứng âm thanh Foley (`cvs_generate_sfx`), trả kèm mốc thời gian từng từ và cụm phụ đề ngắn từ bước tổng hợp giọng nói, đồng thời hỗ trợ truyền danh sách mốc thoại trực tiếp vào cảnh Web/3D HTML để hoạt ảnh chuyển động khớp theo lời dẫn.\n\n### Cải thiện\n- **Tăng tốc render cảnh Web/3D HTML & Bộ nhớ đệm tự động**: Chuyển sang chế độ chụp khung hình JPEG tối ưu tốc độ mặc định (nhanh gấp nhiều lần so với PNG trong khi vẫn giữ độ nét 1080p), tự động lưu đệm kết quả theo nội dung tệp và tài nguyên đi kèm để tái sử dụng tức thì khi dựng lại video, đồng thời bổ sung cơ chế bảo vệ chống treo từng khung hình.\n- **Tối ưu mật độ chữ & nhịp cắt cảnh cho video ngắn**: Bộ chấm điểm kịch bản bổ sung cảnh báo khi câu thoại quá dài hoặc thời lượng giữ hình quá lâu để tránh kiểu video dày chữ giống slide, kèm hướng dẫn phân bổ tài sản hình ảnh tinh gọn cho AI Agent.\n- **Nâng cao độ ổn định khi dựng cảnh đồ họa vector**: Hỗ trợ linh hoạt cả thuộc tính `type` và `kind` trong đặc tả lớp hoạt ảnh đồ họa chuyển động và tối ưu cấu trúc nội bộ giúp ứng dụng vận hành ổn định hơn."
+  }
+}
