@@ -1,0 +1,64 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "7ab4fd6ebab082e749755ec087f66d0cb0ba638e11ef951950608c94a6ef1041",
+      "size_bytes": 21113891,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.0.9/workflowhub-1.0.9-linux-amd64-webkit41.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.0.9",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-13T05:17:17Z",
+  "release_notes": {
+    "en": "### Added\n- **Structured MCP Project Onboarding Brief:**\n  - Extended the MCP project context brief so coding agents can start working in a single call with project identity, overview, architecture counts, deduplicated cross-project relations, active tasks and issues, prioritized key documents, follow-up reading suggestions, and per-source data coverage with real source timestamps.\n  - Detects explicitly marked superseded specifications, prioritizes main-checkout documentation (falling back to worktree docs only when main has no matching documents), and supports inspecting archived projects as historical state.\n  - Strictly enforces permission boundaries between project metadata and work/documentation access so project-read-only tokens report missing-permission coverage instead of exposing work items or documents.\n\n### Fixed & Improved\n- **Consistent Project Slug Lookup for Tasks & Issues:**\n  - Listing tasks and issues via MCP and CLI now resolves both canonical project IDs and project slugs consistently before permission checks and queries, preventing empty results when agents follow up using a project slug.\n- **Upgraded Automatic MCP Context Bootstrap in `AGENTS.md`:**\n  - Managed MCP bootstrap instructions generated for projects now guide agents to inspect the structured onboarding brief and data coverage first before deeper lookups.",
+    "vi": "### Tính năng mới\n- **Tóm tắt khởi động dự án có cấu trúc qua MCP (`Project Onboarding Brief`):**\n  - Mở rộng lệnh ngữ cảnh dự án MCP để AI coding agent nhận đủ thông tin khởi đầu trong một lần gọi: danh tính dự án, tổng quan, số lượng module/mã nguồn, quan hệ liên dự án gọn đã khử trùng lặp, danh sách công việc/sự cố đang mở, tài liệu trọng tâm, gợi ý tài liệu đọc tiếp và báo cáo độ phủ dữ liệu kèm mốc thời gian thực của từng nguồn.\n  - Tự động nhận diện tài liệu đã được thay thế khi có đánh dấu rõ ràng, ưu tiên tài liệu từ nhánh chính (chỉ lấy từ worktree khi nhánh chính chưa có tài liệu phù hợp), và hỗ trợ xem trạng thái lịch sử cho các dự án đã lưu trữ.\n  - Tách biệt rõ quyền đọc dự án và quyền đọc công việc/tài liệu: token chỉ có quyền đọc dự án sẽ nhận báo cáo nguồn không khả dụng do thiếu quyền thay vì để lộ dữ liệu công việc.\n\n### Sửa lỗi & Cải thiện\n- **Hỗ trợ tên ngắn (slug) dự án đồng nhất khi tra cứu Công việc & Sự cố:**\n  - Tra cứu danh sách Công việc và Sự cố qua MCP/CLI hiện nhận diện nhất quán cả mã dự án chuẩn lẫn tên ngắn (slug) của dự án, khắc phục tình trạng trả về danh sách trống khi gọi bằng slug sau bước khởi động dự án.\n- **Cập nhật hướng dẫn MCP Bootstrap tự động trong `AGENTS.md`:**\n  - Khối hướng dẫn MCP tự động sinh cho dự án đã được nâng cấp để ưu tiên đọc mục khởi động có cấu trúc cùng báo cáo độ phủ dữ liệu ngay từ đầu phiên làm việc."
+  }
+}
