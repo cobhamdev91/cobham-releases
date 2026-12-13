@@ -1,0 +1,65 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "166ee1fe83d3b304f34c91614d73e9de84f63ba7e04ed0268f6bb70d3d374790",
+      "size_bytes": 6186781,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.4.0/cobham-voice-0.4.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "ac83f92e5ed6d32e21a0a76224dca774484dc4c0b0ea7ef4ba491b9bf207f563",
+      "size_bytes": 6605649,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-voice-v0.4.0/cobham-voice-0.4.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "entrypoints": {
+      "darwin-amd64": "cobham-voice-app.app/Contents/MacOS/cobham-voice-app",
+      "darwin-arm64": "cobham-voice-app.app/Contents/MacOS/cobham-voice-app",
+      "linux-amd64": "cobham-voice-app",
+      "linux-arm64": "cobham-voice-app",
+      "windows-amd64": "cobham-voice-app.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-voice",
+    "name": "Cobham Voice App",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Offline Vietnamese text-to-speech & voice cloning studio (VieNeu-TTS)",
+      "vi": "Ứng dụng chuyển văn bản thành giọng nói tiếng Việt offline (VieNeu-TTS)"
+    },
+    "version": "0.4.0",
+    "wm_class": "cobham-voice"
+  },
+  "published_at": "2026-12-13T11:15:54Z",
+  "release_notes": {
+    "en": "### New Features\n- **Standalone MCP Server (`cva-mcp`)**: Added the `cmd/cva-mcp/` Go binary supporting `--transport stdio` and loopback-only `--transport streamable-http`, exposing offline Vietnamese TTS and voice cloning over the Model Context Protocol without coupling callers to the Wails desktop GUI.\n- **Complete 7-Tool MCP Surface**: Added `cva_list_voices`, `cva_clone_voice`, `cva_synthesize` (with inline emotion tags `[cười]`, `[thở dài]`, `[hắng giọng]` and optional SRT output), `cva_synthesize_conversation`, `cva_dub_srt`, `cva_model_status`, and `cva_load_model`, all enforcing strict workspace/export path confinement (`--allowed-dir`) and structured error codes.\n- **Seamless Headless Worker Handover**: `cva-mcp` automatically attaches to an already-running `pyworker` when `cobham-voice-app` is open, or spawns `pyworker` headless on demand and shuts it down cleanly on exit.\n- **In-App MCP Connection Card**: Added an **MCP — AI Agent Connection** section in Settings to detect the `cva-mcp` binary path, configure `--allowed-dir`, and copy ready-to-use `stdio` JSON or `streamable-http` snippets.\n\n### Improved\n- **Release Packaging Integration**: Updated `Makefile` (`build-mcp`) and `scripts/package_windows.py` to compile and bundle `cva-mcp.exe` alongside `cobham-voice-app.exe`.",
+    "vi": "### Tính năng mới\n- **MCP Server độc lập (`cva-mcp`)**: Bổ sung binary Go `cmd/cva-mcp/` hỗ trợ cả `--transport stdio` và `--transport streamable-http` (chỉ bind loopback `127.0.0.1`/`localhost`), cho phép các AI agent và Cobham Video Studio gọi TTS tiếng Việt offline & nhân bản giọng nói qua Model Context Protocol mà không phụ thuộc GUI Wails.\n- **7 MCP Tools hoàn chỉnh**: Hỗ trợ `cva_list_voices`, `cva_clone_voice`, `cva_synthesize` (kèm tag cảm xúc `[cười]`, `[thở dài]`, `[hắng giọng]` và xuất phụ đề SRT), `cva_synthesize_conversation`, `cva_dub_srt`, `cva_model_status`, và `cva_load_model` với cơ chế kiểm soát đường dẫn an toàn (`--allowed-dir`).\n- **Tự động dùng chung AI Worker (Headless Handover)**: Khi `cobham-voice-app` đang mở, `cva-mcp` tự gắn vào `pyworker` hiện có mà không nạp lại mô hình; khi app chưa mở, `cva-mcp` tự chạy `pyworker` headless và dọn dẹp gọn khi thoát.\n- **Mục MCP trong Cài đặt**: Bổ sung card **MCP — Kết nối AI Agent** trong tab Cài đặt để tự nhận diện đường dẫn `cva-mcp`, chọn thư mục `--allowed-dir`, và sao chép nhanh cấu hình JSON (`stdio`) hoặc lệnh `streamable-http`.\n\n### Cải thiện\n- **Đóng gói `cva-mcp` đa nền tảng**: Cập nhật `Makefile` (`build-mcp`) và `scripts/package_windows.py` để đóng gói `cva-mcp.exe` cùng `cobham-voice-app.exe` trong các bản phát hành Windows."
+  }
+}
