@@ -1,0 +1,86 @@
+{
+  "artifacts": {
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "56c5830898722780b34ceb79a2fe72a92fea1ea4eec7cdf34309b1edc787e365",
+      "size_bytes": 17614430,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.0/cobham-music-0.5.0-linux-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a full-featured native **Rust** YouTube Music desktop client powered by the `ytm-rs` engine inside the Cobham ecosystem, featuring instant startup, zero embedded browser bloat, and built-in **English / Tiếng Việt** localization.\n\n### Highlights\n- **Full Home, Explore, Artist Pages & Library**: rich home shelves, dedicated artist pages, Related tracks, playlist management, history, liked music, and scoped search.\n- **Karaoke Lyrics, Translation & Romanization**: word-by-word synced lyrics, automatic translation & romanization with disk caching, and multiple lyric sources.\n- **Custom Themes & Music Videos**: curated theme presets with live GPU shader backdrops (`WGPU`/`OpenGL`), Always-On-Top Mini Player, System Tray integration, and built-in H.264 music video playback.\n- **Casting & Audio Suite**: EQ, audio effects, loudness normalization, **AirPlay 2** & **Chromecast** streaming, song recognition, global media shortcuts, **Discord Rich Presence**, **Last.fm / ListenBrainz**, and **Listen Together (Jam)**.\n- **Offline Downloads**: save tracks locally with embedded metadata, high-resolution artwork, and live download progress tracking.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music thuần **Rust** hiệu năng cao, hợp nhất lõi engine đầy đủ từ `ytm-rs` vào hệ sinh thái Cobham với giao diện hiện đại, khởi động nhanh và hỗ trợ song ngữ **Tiếng Việt / English**.\n\n### Tính năng nổi bật\n- **Trang chủ, Khám phá, Nghệ sĩ & Thư viện đầy đủ**: đề xuất thông minh, trang chi tiết nghệ sĩ, mục Liên quan (Related), quản lý playlist, lịch sử, bài đã thích và tìm kiếm đa phạm vi.\n- **Lời bài hát Karaoke, Dịch & Phiên âm**: hỗ trợ lời đồng bộ từng chữ (word-sync), dịch lời tự động theo ngôn ngữ chọn, hiển thị phiên âm và lưu cache ngoại tuyến.\n- **Giao diện tùy biến & Video nhạc**: hàng chục theme cài sẵn kèm hiệu ứng nền động GPU shader (`WGPU`/`OpenGL`), Mini Player nổi luôn trên cùng, thu gọn xuống khay hệ thống (System Tray) và phát video H.264 ngay trong app.\n- **Kết nối & Âm thanh chuyên sâu**: EQ, hiệu ứng âm thanh, chuẩn hóa âm lượng, phát qua **AirPlay 2** / **Chromecast**, nhận diện bài hát đang phát, phím tắt toàn hệ thống, **Discord Rich Presence**, **Last.fm / ListenBrainz** và **Listen Together (Jam)**.\n- **Tải nghe ngoại tuyến**: tải kèm metadata, ảnh bìa chất lượng cao và theo dõi tiến trình tải trực tiếp."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.0/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.0/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.0/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.0/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.0/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.0/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.0/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Full-featured native Rust YouTube Music desktop client with karaoke & translated lyrics, custom themes, AirPlay/Cast, and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust hiệu năng cao với karaoke, dịch lời, giao diện tùy biến, AirPlay/Cast và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.5.0",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-13T15:34:58Z",
+  "release_notes": {
+    "en": "### Native iOS PC-Parity Upgrade\n- **6-Band Parametric Equalizer & Pitch Transpose**: native `AVAudioEngine` DSP (`AVAudioUnitEQ` + `AVAudioUnitTimePitch`) with 8 shared presets (`Flat`, `Bass Boost`, `Vocal`, `Electronic`, `Rock`, `Pop`, `Acoustic`, `Late Night`), per-band faders, and `-12..+12` semitone transposition independent of playback speed.\n- **Full Library & Account Management**: create/edit/delete user playlists, add/remove playlist tracks, save albums, subscribe to artists, and browse **Podcasts**, **Uploads**, and **Moods & Genres**.\n- **Music Video Mode & Picture-in-Picture**: toggle between **Audio** and **Video** in Now Playing with native iOS Picture-in-Picture support.\n- **SponsorBlock & Turbo Offline Downloads**: privacy-preserving prefix lookup to auto-skip non-music segments, buffered `URLSession` multi-track downloads (4 concurrent workers), folder grouping by Album/Playlist, download filtering, and **Keep Downloaded** auto-sync.\n- **Focused Localization, Region & Theme Customization**: 4 UI locales (**English, Tiếng Việt, 简体中文, 繁體中文**), searchable **Content Country (`gl`)** selector, **Accent Theme** presets, and customizable Lyrics appearance.",
+    "vi": "### Nâng cấp toàn diện ứng dụng iOS ngang tầm bản PC\n- **Equalizer 6 băng tần & Đổi tông (Pitch / Transpose)**: dùng `AVAudioEngine` + `AVAudioUnitEQ` + `AVAudioUnitTimePitch` cho phép chỉnh 8 chế độ EQ (Flat, Bass Boost, Vocal, EDM, Rock, Pop, Acoustic, Late Night) hoặc tự kéo từng băng tần, đổi tông `-12..+12` bán cung độc lập với tốc độ phát (`0.5×..2×`).\n- **Tài khoản & Thư viện đầy đủ**: tạo/sửa/xóa playlist, thêm hoặc gỡ bài khỏi playlist, lưu/bỏ lưu Album, đăng ký Nghệ sĩ (`Subscribe`), duyệt **Podcasts**, **Uploads** và **Tâm trạng & Thể loại (`Moods & Genres`)**.\n- **Video MV & Picture-in-Picture**: chuyển mượt giữa chế độ **Âm thanh / Video** ngay trong trình phát và hỗ trợ **PiP** gốc trên iOS.\n- **SponsorBlock & Tải nhạc thông minh**: tự động bỏ qua đoạn intro/ngoài nhạc trên MV, nâng cấp tải song song 4 luồng bằng `URLSessionDownloadTask` (nhanh hơn nhiều lần), chia thư mục theo Album/Playlist, tìm kiếm nhạc đã tải và tính năng **Luôn tải mới tự động (`Keep downloaded`)**.\n- **Đồng bộ 4 ngôn ngữ, Quốc gia & Giao diện**: hỗ trợ **Tiếng Việt, English, 简体中文, 繁體中文**, chọn **Quốc gia nội dung** (có tìm kiếm), bảng **màu nhấn (`Accent Theme`)** và tùy chỉnh cỡ chữ/căn lề lời bài hát."
+  }
+}
