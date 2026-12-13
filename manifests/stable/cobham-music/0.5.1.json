@@ -1,0 +1,86 @@
+{
+  "artifacts": {
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "bd9af68fbb5c7790f7f693e40d345e7d14ffdac9257e2e17ceda7c938800aedf",
+      "size_bytes": 17614390,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.1/cobham-music-0.5.1-linux-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a full-featured native **Rust** YouTube Music desktop client powered by the `ytm-rs` engine inside the Cobham ecosystem, featuring instant startup, zero embedded browser bloat, and built-in **English / Tiếng Việt** localization.\n\n### Highlights\n- **Full Home, Explore, Artist Pages & Library**: rich home shelves, dedicated artist pages, Related tracks, playlist management, history, liked music, and scoped search.\n- **Karaoke Lyrics, Translation & Romanization**: word-by-word synced lyrics, automatic translation & romanization with disk caching, and multiple lyric sources.\n- **Custom Themes & Music Videos**: curated theme presets with live GPU shader backdrops (`WGPU`/`OpenGL`), Always-On-Top Mini Player, System Tray integration, and built-in H.264 music video playback.\n- **Casting & Audio Suite**: EQ, audio effects, loudness normalization, **AirPlay 2** & **Chromecast** streaming, song recognition, global media shortcuts, **Discord Rich Presence**, **Last.fm / ListenBrainz**, and **Listen Together (Jam)**.\n- **Offline Downloads**: save tracks locally with embedded metadata, high-resolution artwork, and live download progress tracking.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music thuần **Rust** hiệu năng cao, hợp nhất lõi engine đầy đủ từ `ytm-rs` vào hệ sinh thái Cobham với giao diện hiện đại, khởi động nhanh và hỗ trợ song ngữ **Tiếng Việt / English**.\n\n### Tính năng nổi bật\n- **Trang chủ, Khám phá, Nghệ sĩ & Thư viện đầy đủ**: đề xuất thông minh, trang chi tiết nghệ sĩ, mục Liên quan (Related), quản lý playlist, lịch sử, bài đã thích và tìm kiếm đa phạm vi.\n- **Lời bài hát Karaoke, Dịch & Phiên âm**: hỗ trợ lời đồng bộ từng chữ (word-sync), dịch lời tự động theo ngôn ngữ chọn, hiển thị phiên âm và lưu cache ngoại tuyến.\n- **Giao diện tùy biến & Video nhạc**: hàng chục theme cài sẵn kèm hiệu ứng nền động GPU shader (`WGPU`/`OpenGL`), Mini Player nổi luôn trên cùng, thu gọn xuống khay hệ thống (System Tray) và phát video H.264 ngay trong app.\n- **Kết nối & Âm thanh chuyên sâu**: EQ, hiệu ứng âm thanh, chuẩn hóa âm lượng, phát qua **AirPlay 2** / **Chromecast**, nhận diện bài hát đang phát, phím tắt toàn hệ thống, **Discord Rich Presence**, **Last.fm / ListenBrainz** và **Listen Together (Jam)**.\n- **Tải nghe ngoại tuyến**: tải kèm metadata, ảnh bìa chất lượng cao và theo dõi tiến trình tải trực tiếp."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.1/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.1/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.1/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.1/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.1/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.1/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.5.1/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Full-featured native Rust YouTube Music desktop client with karaoke & translated lyrics, custom themes, AirPlay/Cast, and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust hiệu năng cao với karaoke, dịch lời, giao diện tùy biến, AirPlay/Cast và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.5.1",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-13T16:29:48Z",
+  "release_notes": {
+    "en": "### PC-Style Structured iOS Settings Upgrade\n- **Grouped & Searchable iOS Settings**: reorganized Settings into Desktop's four groups (*Listening*, *Look*, *Accounts*, *App*) with instant keyword search across all categories and options.\n- **Full Playback & Content Controls**: added toggles for **Autoplay radio**, **Restore previous queue on launch**, **Prefer Video MV mode**, and **Hide explicit songs**.\n- **Themes, Mini Player & Connections**: added **Background theme** (`Obsidian`, `Midnight`, `OLED Black`), **Mini Player live lyrics**, **Ambient artwork glow**, and **ListenBrainz** scrobbling integration.\n- **Downloads & Cache Management**: added offline storage & stream cache breakdown, pinned Keep-Downloaded list, and direct cache cleanup actions.",
+    "vi": "### Nâng cấp trang Cài đặt iOS theo chuẩn giao diện PC\n- **Cài đặt phân nhóm & tìm kiếm trực tiếp (`SettingsView`)**: sắp xếp lại toàn bộ Cài đặt trên iPhone thành 4 nhóm rõ ràng giống bản PC (*Nghe nhạc*, *Giao diện*, *Tài khoản*, *Ứng dụng*) kèm thanh tìm kiếm nhanh theo từ khóa.\n- **Tùy chọn phát nhạc & nội dung đầy đủ**: bật/tắt **Tự động phát tiếp (`Autoplay`)**, **Khôi phục hàng đợi khi mở app**, **Tự ưu tiên chế độ Video MV**, và **Ẩn bài hát gắn nhãn Explicit**.\n- **Giao diện, Mini Player & Kết nối**: thêm tùy chọn **Nền giao diện (`Obsidian / Midnight / OLED Black`)**, bật/tắt **Lời đang hát trên Mini Player**, **Màu nền theo ảnh bìa**, và kết nối **ListenBrainz** (xác thực token + scrobble).\n- **Quản lý tải xuống & Bộ nhớ đệm**: xem dung lượng nhạc ngoại tuyến, bộ nhớ đệm EQ/DSP, danh sách playlist đang ghim `Keep downloaded` và nút dọn cache trực tiếp trong Cài đặt."
+  }
+}
