@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "66339b6287b3fada73b6d7bb5f644e16d3f035a1368e5f327d4a043df6b86d44",
+      "size_bytes": 10921406,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.5.1/cobham-video-studio-0.5.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.5.1",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-14T02:52:56Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Removed Separate `ffprobe` Sidecar Requirement**: Cobham Video Studio no longer requires a standalone `ffprobe` download during Cobham Hub installation, making setup lighter and more reliable on fresh machines.\n- **Automatic FFmpeg Media Probing Fallback**: Media inspection now falls back seamlessly to FFmpeg to read video duration and dimensions whenever `ffprobe` is not installed.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Loại bỏ phụ thuộc cài đặt `ffprobe` riêng biệt**: Ứng dụng không còn yêu cầu tải thêm công cụ `ffprobe` khi cài đặt qua Cobham Hub, giúp quá trình cài đặt trên các máy mới gọn nhẹ và ổn định hơn.\n- **Tự động nhận diện thông số video qua FFmpeg**: Khi phân tích thời lượng và độ phân giải của tệp video hoặc hình ảnh, ứng dụng tự động dùng FFmpeg làm phương án dự phòng nếu không có `ffprobe` trên hệ thống."
+  }
+}
