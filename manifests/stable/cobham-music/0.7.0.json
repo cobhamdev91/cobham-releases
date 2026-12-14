@@ -1,0 +1,104 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "89b4a3baea4739b58219669b98680c97aa2c43cbe00ed43076d9dacb187bea44",
+      "size_bytes": 16487340,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-0.7.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "4a94743891189ef5294789fafcac1feb1bfba44d3881a6a71fed53c4cbc88850",
+      "size_bytes": 15468273,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-0.7.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "8f8f507baf12009119be1e335297a2abd0799bed29d58e7ed18be066d4b95e5f",
+      "size_bytes": 20947807,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-0.7.0-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "f0763bf4fed9f7cb88197cbc99ec3604ad666110b2dd855f05d515ad02a4415e",
+      "size_bytes": 17609950,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-0.7.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a full-featured native **Rust** YouTube Music desktop client powered by the `ytm-rs` engine inside the Cobham ecosystem, featuring instant startup, zero embedded browser bloat, and built-in **English / Tiếng Việt** localization.\n\n### Highlights\n- **Full Home, Explore, Artist Pages & Library**: rich home shelves, dedicated artist pages, Related tracks, playlist management, history, liked music, and scoped search.\n- **Karaoke Lyrics, Translation & Romanization**: word-by-word synced lyrics, automatic translation & romanization with disk caching, and multiple lyric sources.\n- **Custom Themes & Music Videos**: curated theme presets with live GPU shader backdrops (`WGPU`/`OpenGL`), Always-On-Top Mini Player, System Tray integration, and built-in H.264 music video playback.\n- **Casting & Audio Suite**: EQ, audio effects, loudness normalization, **AirPlay 2** & **Chromecast** streaming, song recognition, global media shortcuts, **Discord Rich Presence**, **Last.fm / ListenBrainz**, and **Listen Together (Jam)**.\n- **Offline Downloads**: save tracks locally with embedded metadata, high-resolution artwork, and live download progress tracking.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music thuần **Rust** hiệu năng cao, hợp nhất lõi engine đầy đủ từ `ytm-rs` vào hệ sinh thái Cobham với giao diện hiện đại, khởi động nhanh và hỗ trợ song ngữ **Tiếng Việt / English**.\n\n### Tính năng nổi bật\n- **Trang chủ, Khám phá, Nghệ sĩ & Thư viện đầy đủ**: đề xuất thông minh, trang chi tiết nghệ sĩ, mục Liên quan (Related), quản lý playlist, lịch sử, bài đã thích và tìm kiếm đa phạm vi.\n- **Lời bài hát Karaoke, Dịch & Phiên âm**: hỗ trợ lời đồng bộ từng chữ (word-sync), dịch lời tự động theo ngôn ngữ chọn, hiển thị phiên âm và lưu cache ngoại tuyến.\n- **Giao diện tùy biến & Video nhạc**: hàng chục theme cài sẵn kèm hiệu ứng nền động GPU shader (`WGPU`/`OpenGL`), Mini Player nổi luôn trên cùng, thu gọn xuống khay hệ thống (System Tray) và phát video H.264 ngay trong app.\n- **Kết nối & Âm thanh chuyên sâu**: EQ, hiệu ứng âm thanh, chuẩn hóa âm lượng, phát qua **AirPlay 2** / **Chromecast**, nhận diện bài hát đang phát, phím tắt toàn hệ thống, **Discord Rich Presence**, **Last.fm / ListenBrainz** và **Listen Together (Jam)**.\n- **Tải nghe ngoại tuyến**: tải kèm metadata, ảnh bìa chất lượng cao và theo dõi tiến trình tải trực tiếp."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.7.0/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Full-featured native Rust YouTube Music desktop client with karaoke & translated lyrics, custom themes, AirPlay/Cast, and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust hiệu năng cao với karaoke, dịch lời, giao diện tùy biến, AirPlay/Cast và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.7.0",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-14T16:00:35Z",
+  "release_notes": {
+    "en": "### Added\n- **Native Android App (.apk)**: introduces the official Android client featuring a dark Material interface aligned with iOS, reliable background playback with lock-screen & Bluetooth controls, real-time 10-band Equalizer and 10 Acoustic Spaces, synced & translated lyrics, SponsorBlock auto-skip, Audio/Music Video switching, offline downloads, and in-app self-updates.\n- **Spotify Playlist Sync & Alternate App Icons on Mobile**: connect your Spotify account to browse personal playlists and transfer tracks to YouTube Music directly on iOS and Android, alongside 5 selectable app icons and a unified 5-tab navigation layout.\n- **Interactive 3-Card Cover Swipe Carousel**: swipe smoothly across album artwork or the mini player to skip tracks with ambient artwork-tinted backdrops on both iOS and Android.\n\n### Fixed & Improved\n- **Cross-Platform Stream Resilience (Desktop, iOS & Android)**: adds automatic multi-client fallback and cooldown handling to recover from playback blocks and stream cutoffs, seamless mid-track HLS URL refresh, original-language audio prioritization (preventing unwanted auto-dubbed tracks), and built-in Proof-of-Origin (PO-Token) support.\n- **High-Performance Mobile Core Bridge**: introduces a unified zero-copy mobile bridge foundation and strengthens crash-safety guards across iOS and Android.\n- **Mobile UI & Navigation Polish**: resolves nested navigation issues in iOS Downloads, fixes Explore/Moods/Liked Songs decoding, and improves horizontal chip scrolling for both touch and pointer input on Android.",
+    "vi": "### Tính năng mới\n- **Ra mắt ứng dụng Android chính thức (APK)**: trải nghiệm nghe nhạc YouTube Music gốc trên Android với giao diện tối hiện đại đồng bộ cùng iOS, trình phát nền hỗ trợ điều khiển màn hình khóa & Bluetooth, Equalizer 10 băng tần kèm 10 không gian âm thanh, lời bài hát đồng bộ & dịch lời, tự động bỏ qua đoạn không phải nhạc (SponsorBlock), chuyển đổi Audio/Video MV, tải nhạc nghe ngoại tuyến và tự kiểm tra cập nhật ngay trong ứng dụng.\n- **Đồng bộ Playlist Spotify & Biểu tượng ứng dụng tùy chọn trên Di động**: cho phép kết nối tài khoản Spotify, xem thư viện và chuyển playlist sang YouTube Music trực tiếp trên iOS & Android; bổ sung 5 biểu tượng ứng dụng thay thế cùng bố cục 5 tab thống nhất (Trang chủ, Tìm kiếm, Khám phá, Thư viện & Tải xuống, Cài đặt).\n- **Trình phát vuốt bìa đĩa 3 thẻ mượt mà**: vuốt ngang trực tiếp trên ảnh bìa hoặc thanh phát nhạc thu gọn để chuyển bài mượt mà với hiệu ứng nền chuyển màu theo bìa album trên cả iOS và Android.\n\n### Sửa lỗi & Cải thiện\n- **Phát nhạc trực tuyến ổn định hơn trên cả Máy tính, iOS và Android**: tự động chuyển luồng dự phòng đa tuyến khi gặp lỗi chặn phát hoặc giới hạn băng thông, hỗ trợ tự làm mới liên kết phát giữa bài không bị ngắt quãng, ưu tiên chính xác bản âm thanh gốc (tránh tự phát bản lồng tiếng) và sẵn sàng hỗ trợ xác thực Proof-of-Origin (PO-Token).\n- **Nền tảng kết nối di động hiệu năng cao**: tối ưu hóa tầng trao đổi dữ liệu giữa lõi âm thanh và giao diện di động, đồng thời tăng cường cơ chế bảo vệ chống thoát ứng dụng đột ngột trên iOS và Android.\n- **Cải thiện độ ổn định giao diện di động**: khắc phục lỗi điều hướng trong mục Tải xuống trên iOS, lỗi hiển thị Khám phá/Thể loại và tối ưu cuộn ngang bằng cảm ứng lẫn con lăn chuột trên Android."
+  }
+}
