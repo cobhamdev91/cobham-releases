@@ -1,9 +1,15 @@
 {
   "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "9f4e2bb54caf0e3df6caa55163a60a8ea5fdb4dd57bcd8414854c9a30abff680",
+      "size_bytes": 10530513,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.5.1/cobham-video-studio-0.5.1-linux-amd64-webkit41.tar.zst"
+    },
     "windows-amd64": {
       "archive_type": "tar.zst",
-      "sha256": "66339b6287b3fada73b6d7bb5f644e16d3f035a1368e5f327d4a043df6b86d44",
-      "size_bytes": 10921406,
+      "sha256": "84e0ee1c4132a8b4e2d7a155bf37834c2d72ade5e66f422f2485119f7f852fb3",
+      "size_bytes": 10940346,
       "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.5.1/cobham-video-studio-0.5.1-windows-amd64.tar.zst"
     }
   },
@@ -61,7 +67,7 @@
     "version": "0.5.1",
     "wm_class": "cobham-video-studio"
   },
-  "published_at": "2026-12-14T02:52:56Z",
+  "published_at": "2026-12-14T14:55:43Z",
   "release_notes": {
     "en": "### Fixed & Improved\n- **Removed Separate `ffprobe` Sidecar Requirement**: Cobham Video Studio no longer requires a standalone `ffprobe` download during Cobham Hub installation, making setup lighter and more reliable on fresh machines.\n- **Automatic FFmpeg Media Probing Fallback**: Media inspection now falls back seamlessly to FFmpeg to read video duration and dimensions whenever `ffprobe` is not installed.",
     "vi": "### Sửa lỗi & Cải thiện\n- **Loại bỏ phụ thuộc cài đặt `ffprobe` riêng biệt**: Ứng dụng không còn yêu cầu tải thêm công cụ `ffprobe` khi cài đặt qua Cobham Hub, giúp quá trình cài đặt trên các máy mới gọn nhẹ và ổn định hơn.\n- **Tự động nhận diện thông số video qua FFmpeg**: Khi phân tích thời lượng và độ phân giải của tệp video hoặc hình ảnh, ứng dụng tự động dùng FFmpeg làm phương án dự phòng nếu không có `ffprobe` trên hệ thống."
