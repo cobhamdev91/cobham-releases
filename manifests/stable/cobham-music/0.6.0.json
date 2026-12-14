@@ -1,0 +1,104 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "47cf54e78409fb006a9c61e72e2fbe8d58d7f98021409d8ad4934b8c1c2e7c26",
+      "size_bytes": 13336127,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-0.6.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "477dda7c5c0ab34634429a0addd9d90afb3cad5096dcb0075923ce6c5cb77a90",
+      "size_bytes": 12293020,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-0.6.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "f9f067297591f6ac136c535b9415c185a0036e4629d30d7db2d7e959a14bc8b4",
+      "size_bytes": 17439325,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-0.6.0-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "f1015687ff897982df51a9c8169c8652310f9f2a8debce502fa23906c8a53ec1",
+      "size_bytes": 14245379,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-0.6.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a full-featured native **Rust** YouTube Music desktop client powered by the `ytm-rs` engine inside the Cobham ecosystem, featuring instant startup, zero embedded browser bloat, and built-in **English / Tiếng Việt** localization.\n\n### Highlights\n- **Full Home, Explore, Artist Pages & Library**: rich home shelves, dedicated artist pages, Related tracks, playlist management, history, liked music, and scoped search.\n- **Karaoke Lyrics, Translation & Romanization**: word-by-word synced lyrics, automatic translation & romanization with disk caching, and multiple lyric sources.\n- **Custom Themes & Music Videos**: curated theme presets with live GPU shader backdrops (`WGPU`/`OpenGL`), Always-On-Top Mini Player, System Tray integration, and built-in H.264 music video playback.\n- **Casting & Audio Suite**: EQ, audio effects, loudness normalization, **AirPlay 2** & **Chromecast** streaming, song recognition, global media shortcuts, **Discord Rich Presence**, **Last.fm / ListenBrainz**, and **Listen Together (Jam)**.\n- **Offline Downloads**: save tracks locally with embedded metadata, high-resolution artwork, and live download progress tracking.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music thuần **Rust** hiệu năng cao, hợp nhất lõi engine đầy đủ từ `ytm-rs` vào hệ sinh thái Cobham với giao diện hiện đại, khởi động nhanh và hỗ trợ song ngữ **Tiếng Việt / English**.\n\n### Tính năng nổi bật\n- **Trang chủ, Khám phá, Nghệ sĩ & Thư viện đầy đủ**: đề xuất thông minh, trang chi tiết nghệ sĩ, mục Liên quan (Related), quản lý playlist, lịch sử, bài đã thích và tìm kiếm đa phạm vi.\n- **Lời bài hát Karaoke, Dịch & Phiên âm**: hỗ trợ lời đồng bộ từng chữ (word-sync), dịch lời tự động theo ngôn ngữ chọn, hiển thị phiên âm và lưu cache ngoại tuyến.\n- **Giao diện tùy biến & Video nhạc**: hàng chục theme cài sẵn kèm hiệu ứng nền động GPU shader (`WGPU`/`OpenGL`), Mini Player nổi luôn trên cùng, thu gọn xuống khay hệ thống (System Tray) và phát video H.264 ngay trong app.\n- **Kết nối & Âm thanh chuyên sâu**: EQ, hiệu ứng âm thanh, chuẩn hóa âm lượng, phát qua **AirPlay 2** / **Chromecast**, nhận diện bài hát đang phát, phím tắt toàn hệ thống, **Discord Rich Presence**, **Last.fm / ListenBrainz** và **Listen Together (Jam)**.\n- **Tải nghe ngoại tuyến**: tải kèm metadata, ảnh bìa chất lượng cao và theo dõi tiến trình tải trực tiếp."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.6.0/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Full-featured native Rust YouTube Music desktop client with karaoke & translated lyrics, custom themes, AirPlay/Cast, and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust hiệu năng cao với karaoke, dịch lời, giao diện tùy biến, AirPlay/Cast và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.6.0",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-14T03:34:54Z",
+  "release_notes": {
+    "en": "### Native Real-Time Streaming DSP on iOS, 10-Band Equalizer & Acoustic Spaces\n- **Gapless Rust HLS AAC PCM Streaming Decoder (`cobham-core::hls_audio` & `ProAudioController`)**: resolves silent EQ bypass on iOS online playback. Streamed HLS audio now decodes continuously into `AVAudioEngine` from second zero without waiting for full-file downloads, and promotes live mid-track (~200ms) the moment any DSP effect is enabled.\n- **5-Node Native iOS Studio DSP Chain**: `AVAudioPlayerNode -> AVAudioUnitTimePitch -> AVAudioUnitEQ (10 bands + auto anti-clipping preamp) -> AVAudioUnitReverb -> AVAudioUnitDelay -> mainMixerNode` with live engine telemetry (`Pro DSP Active · Live Stream / Offline`).\n- **10 Acoustic Spaces & Stage Echo**: adds one-tap room acoustics (**Studio, Cozy Room, Acoustic Lounge, Studio Plate, Concert Hall, Grand Hall, Cathedral, Live Stadium, Karaoke Stage**) with live **Reverb Depth (0–100%)** and **Stage Echo (0–60%)** sliders.\n- **10-Band Equalizer (31 Hz – 16 kHz) & 18 Curated Presets**: adds a live frequency response curve preview, categorized presets (**Genres**, **Studio & Singing**, **Headphones / AutoEQ** including AirPods Pro & Harman Target), **Prevent Clipping**, and automatic migration from legacy 6-band configs.\n- **Desktop Parity & Four-Locale i18n**: expands Desktop Freeverb spaces to 8 environments (`Studio`, `Room`, `Lounge`, `Plate`, `Hall`, `BigHall`, `Cathedral`, `Arena`), aligns Desktop EQ to all 18 presets, and updates `en-US`, `vi-VN`, `zh-CN`, and `zh-TW` translations.",
+    "vi": "### Streaming DSP tức thì trên iOS, Equalizer 10 băng tần & Không gian âm thanh (Phòng thu, Hội trường, Nhà thờ, Karaoke)\n- **Giải mã Streaming HLS AAC PCM trực tiếp (`cobham-core::hls_audio` & `ProAudioController`)**: sửa triệt để lỗi chỉnh EQ trên nhạc online iOS không có tác dụng. Nhạc stream HLS được giải mã liên tục sang PCM và đưa thẳng vào `AVAudioEngine` từ giây đầu tiên (không cần tải hết cả bài, không bị lỗi `.m3u8`), đồng thời tự promote mượt (~200ms) ngay giữa bài khi vừa bật hiệu ứng.\n- **Chuỗi 5-node Studio DSP trên iOS**: `AVAudioPlayerNode → AVAudioUnitTimePitch → AVAudioUnitEQ (10 băng + chống rè tự động) → AVAudioUnitReverb → AVAudioUnitDelay → mainMixerNode` với trạng thái engine trực tiếp (`Pro DSP · Trực tuyến / Ngoại tuyến`).\n- **10 Không gian âm thanh chuyên sâu & Echo**: bổ sung bộ chọn trực quan cho **Phòng thu (Studio), Phòng kín, Phòng trà, Vang đĩa (Plate), Hội trường (Concert Hall), Đại sảnh, Nhà thờ (Cathedral), Sân vận động, Sân khấu Karaoke** kèm thanh kéo **Độ vang (Reverb 0–100%)** và **Tiếng vọng (Echo 0–60%)**.\n- **Equalizer 10 băng tần (31 Hz → 16 kHz) & 18 Preset tuyển chọn**: bổ sung đồ thị đường cong EQ trực tiếp, phân loại preset (**Thể loại**, **Phòng thu & Hát Karaoke**, **Tai nghe AutoEQ** như AirPods Pro & Chuẩn Harman), tùy chọn **Chống rè âm (Prevent Clipping)** và tự động nâng cấp cấu hình EQ 6 băng cũ.\n- **Đồng bộ Desktop & 4 ngôn ngữ**: mở rộng Reverb Desktop (`src/audio/reverb.rs`) lên 8 không gian âm thanh, bổ sung đủ 18 preset EQ (`src/audio/eq.rs`) và cập nhật bản dịch cho cả 4 ngôn ngữ (`en-US`, `vi-VN`, `zh-CN`, `zh-TW`)."
+  }
+}
