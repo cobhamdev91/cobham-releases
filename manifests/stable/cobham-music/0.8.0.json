@@ -1,0 +1,104 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "b182555d06ba033b6fdbc59ea93b83d321f9f84670fb11f8d17bfa26d677e0ce",
+      "size_bytes": 16471345,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-0.8.0-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "7ac69a4ed0358612279fc93db4f62e566651701d0da014a0bd5593cec1f4a24f",
+      "size_bytes": 15571554,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-0.8.0-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "2227a4377e255026acd06db6a4d004007c31c1f493c4dd24b30de6ca4396d3c7",
+      "size_bytes": 20958270,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-0.8.0-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "8873f8d159523304dbf172992f12147f1c725b5aea0af98c5daa2684efd93ceb",
+      "size_bytes": 17710127,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-0.8.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a full-featured native **Rust** YouTube Music desktop client powered by the `ytm-rs` engine inside the Cobham ecosystem, featuring instant startup, zero embedded browser bloat, and built-in **English / Tiếng Việt** localization.\n\n### Highlights\n- **Full Home, Explore, Artist Pages & Library**: rich home shelves, dedicated artist pages, Related tracks, playlist management, history, liked music, and scoped search.\n- **Karaoke Lyrics, Translation & Romanization**: word-by-word synced lyrics, automatic translation & romanization with disk caching, and multiple lyric sources.\n- **Custom Themes & Music Videos**: curated theme presets with live GPU shader backdrops (`WGPU`/`OpenGL`), Always-On-Top Mini Player, System Tray integration, and built-in H.264 music video playback.\n- **Casting & Audio Suite**: EQ, audio effects, loudness normalization, **AirPlay 2** & **Chromecast** streaming, song recognition, global media shortcuts, **Discord Rich Presence**, **Last.fm / ListenBrainz**, and **Listen Together (Jam)**.\n- **Offline Downloads**: save tracks locally with embedded metadata, high-resolution artwork, and live download progress tracking.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music thuần **Rust** hiệu năng cao, hợp nhất lõi engine đầy đủ từ `ytm-rs` vào hệ sinh thái Cobham với giao diện hiện đại, khởi động nhanh và hỗ trợ song ngữ **Tiếng Việt / English**.\n\n### Tính năng nổi bật\n- **Trang chủ, Khám phá, Nghệ sĩ & Thư viện đầy đủ**: đề xuất thông minh, trang chi tiết nghệ sĩ, mục Liên quan (Related), quản lý playlist, lịch sử, bài đã thích và tìm kiếm đa phạm vi.\n- **Lời bài hát Karaoke, Dịch & Phiên âm**: hỗ trợ lời đồng bộ từng chữ (word-sync), dịch lời tự động theo ngôn ngữ chọn, hiển thị phiên âm và lưu cache ngoại tuyến.\n- **Giao diện tùy biến & Video nhạc**: hàng chục theme cài sẵn kèm hiệu ứng nền động GPU shader (`WGPU`/`OpenGL`), Mini Player nổi luôn trên cùng, thu gọn xuống khay hệ thống (System Tray) và phát video H.264 ngay trong app.\n- **Kết nối & Âm thanh chuyên sâu**: EQ, hiệu ứng âm thanh, chuẩn hóa âm lượng, phát qua **AirPlay 2** / **Chromecast**, nhận diện bài hát đang phát, phím tắt toàn hệ thống, **Discord Rich Presence**, **Last.fm / ListenBrainz** và **Listen Together (Jam)**.\n- **Tải nghe ngoại tuyến**: tải kèm metadata, ảnh bìa chất lượng cao và theo dõi tiến trình tải trực tiếp."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.0/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Full-featured native Rust YouTube Music desktop client with karaoke & translated lyrics, custom themes, AirPlay/Cast, and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust hiệu năng cao với karaoke, dịch lời, giao diện tùy biến, AirPlay/Cast và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.8.0",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-16T01:26:26Z",
+  "release_notes": {
+    "en": "### Added\n- **14 Curated Mobile Theme Presets (iOS & Android)**: upgrades mobile theming with a visual gallery of 14 presets spanning signature dark, frosted & liquid glass, artistic vinyl/fullbleed/lyric-glow stages, pure OLED, and clean/pastel light themes.\n- **Light / Dark / System Appearance & Dynamic Cover Accent**: introduces full Light Mode support with adaptive system bars on both iOS and Android, plus live dynamic accent extraction from the currently playing album art.\n- **New Now Playing Presentation Styles**: adds a rotating **Spinning Vinyl** record disc, immersive blurred **Fullbleed** cover backdrop, **Lyrics Focus** layout, and luminous **Lyric Glow** highlights for active karaoke lines.\n- **Cross-Platform Seasonal, Holiday & Birthday Atmosphere Engine (Desktop, iOS & Android)**: powered by an offline Vietnamese Lunar Calendar (UTC+7) supporting all **four seasons**, **Tết Nguyên Đán** (5-petal mai/peach blossoms), **Mid-Autumn Festival** (glowing lanterns), **Hùng Kings' Day**, **Vietnamese Teachers' Day (Nov 20)**, **Women's Day (Mar 8 & Oct 20)**, **National Holidays**, **Valentine's Day**, **Halloween**, **Christmas**, **New Year**, and **Personal Birthday** confetti (stored strictly on-device).\n- **Live Preview, Intensity & Battery-Friendly Controls**: supports Auto / Manual (instant live preview of all 15 occasions) / Off modes, Subtle / Medium / Vivid density presets, non-interactive hit-test passthrough, and automatic pause under Reduce Motion or Low Power / Battery Saver modes.",
+    "vi": "### Tính năng mới\n- **Kho 14 Chủ đề Giao diện Di động đa dạng (iOS & Android)**: nâng cấp toàn diện mục Giao diện trên iOS và Android với bộ sưu tập 14 preset trực quan (Cobham Music, Apple Music Kính mờ, Kính Lỏng Liquid Glass, Đĩa Than Xoay, Bìa Nhạc Tràn Viền, Lời Nhạc Phát Sáng, Material You, Xanh Ngọc Cá Tính, Đêm Xanh Neon, Đen Thuần OLED, Nhung Hoa Đào, Phòng Thu Hổ Phách, Ánh Sáng Ban Ngày và Giấy Kem Dịu Mắt).\n- **Chế độ Sáng / Tối / Theo hệ thống & Màu nhấn động theo bìa nhạc**: hỗ trợ đầy đủ giao diện Sáng (Light Mode) cùng màu thanh trạng thái tự thích ứng trên cả iOS và Android, kèm tùy chọn tự trích xuất màu nhấn nổi bật từ ảnh bìa bài hát đang phát.\n- **Phong cách màn hình Đang phát mới (Đĩa than xoay, Tràn viền & Lời phát sáng)**: thêm hiệu ứng đĩa than quay mượt theo nhịp phát nhạc (Spinning Vinyl), nền ảnh bìa mờ tràn viền (Fullbleed), chế độ Tập trung lời bài hát và ánh sáng karaoke (Lyric Glow).\n- **Hiệu ứng 4 Mùa, Lễ hội Việt Nam & Sinh nhật trên cả Máy tính, iOS và Android**: tích hợp lịch Âm Việt Nam chính xác (múi giờ UTC+7) tự động nhận diện và hiển thị hiệu ứng cánh hoa/hạt nhẹ nhàng cùng lời chúc cho **4 mùa (Xuân, Hạ, Thu, Đông)**, **Tết Nguyên Đán** (hoa mai/hoa đào 5 cánh), **Tết Trung Thu** (đèn lồng), **Giỗ Tổ Hùng Vương**, **Ngày Nhà giáo Việt Nam 20/11** (hoa hướng dương), **8/3 & 20/10**, **30/4–1/5 & Quốc khánh 2/9**, **Valentine**, **Halloween**, **Giáng sinh**, **Tết Dương lịch** và **Sinh nhật cá nhân** (lưu hoàn toàn cục bộ trên thiết bị).\n- **Tùy chỉnh linh hoạt & tiết kiệm pin**: cho phép chọn chế độ Tự động / Tự chọn (xem thử trực tiếp mọi mùa và dịp lễ quanh năm) / Tắt, điều chỉnh mật độ hạt (Nhẹ nhàng / Vừa phải / Rực rỡ), tự động tạm dừng khi bật Tiết kiệm pin hoặc Giảm chuyển động hệ thống và không bao giờ cản thao tác chạm."
+  }
+}
