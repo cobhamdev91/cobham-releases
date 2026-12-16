@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "924feddbfdcc319271eaaa34334e61eb3f66707d368f508a64e4e9846c20fa92",
+      "size_bytes": 12417332,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.7.0/cobham-video-studio-0.7.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.7.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-16T10:26:04Z",
+  "release_notes": {
+    "en": "### Added\n- **Live Timeline Playback & Real-Time Cancelable Render Progress**: Added smooth Spacebar play/pause scrubbing on the timeline, true voice-clip durations on the audio track, Undo/Redo and quick-save keyboard shortcuts, in-inspector ambient audio auditioning, and stage-by-stage render progress with instant cancellation.\n- **Automatic External AI Sync & One-Click Voice-to-Video Bridge**: Automatically detects external project edits made by AI Agents with a non-destructive reload banner, and lets you send any clip from Voice Studio History directly into your active video project in one click.\n- **Scene Cropping, Multi-Layer Overlays & Hardware-Accelerated Export**: Added per-scene crop framing, timed transparent overlay tracks, automatic hardware H.264 encoding (NVENC, QSV, VideoToolbox, VAAPI) with lossless final muxing, and peak audio limiting to prevent clipping.\n- **CC0 Audio Bed Looping & Lean MCP Toolset Profiles**: Added seamless crossfade looping for CC0 music beds with built-in synth fallback, optional lean MCP toolset profiles for focused AI Agent sessions, and cryptographic signature verification support for app updates.\n\n### Fixed & Improved\n- **Hardened Local Security & Windows Reliability**: Strengthened local file access boundaries for media serving and MCP tools, ensured clean background worker teardown on Windows, resolved Windows path handling during rendering, and expanded Blender 4.4–5.1 auto-detection.\n- **Persistent Workspace State & Daylight Theme Polish**: Preserved in-progress edits when switching workspaces, added unsaved-changes guardrails on reload or close, and refined Daylight theme contrast and keyboard accessibility.",
+    "vi": "### Tính năng mới\n- **Phát xem trước trực tiếp trên Timeline & Tiến trình xuất video thời gian thực**: Hỗ trợ phát và tạm dừng timeline bằng phím Space, theo dõi độ rộng thực tế của từng đoạn giọng đọc trên track âm thanh, Hoàn tác / Làm lại (Undo/Redo), lưu nhanh bằng phím tắt, nghe thử nhạc nền ngay trong bảng thuộc tính và theo dõi thanh tiến trình render theo từng giai đoạn kèm nút **Hủy xuất video** bất cứ lúc nào.\n- **Tự động đồng bộ dự án với AI Agent & Cầu nối 1 chạm từ Phòng thu Giọng**: Tự động nhận diện thay đổi khi AI Agent chỉnh sửa dự án bên ngoài với thông báo tải lại không làm mất dữ liệu đang nhập, đồng thời cho phép đưa bản ghi âm từ Lịch sử Phòng thu Giọng thẳng vào dự án video chỉ với 1 lần nhấn.\n- **Cắt khung hình, lớp phủ đa tầng & Tăng tốc phần cứng khi xuất video**: Hỗ trợ cắt khung hình từng cảnh, phủ lớp đồ họa trong suốt theo khoảng thời gian, tự động tận dụng bộ mã hóa H.264 phần cứng (NVENC, QSV, VideoToolbox, VAAPI) và bộ giới hạn chống méo tiếng khi trộn giọng đọc cùng nhạc nền.\n- **Nhạc nền bản quyền mở CC0 & Cấu hình bộ công cụ MCP tinh gọn**: Hỗ trợ vòng lặp nhạc nền chất lượng cao với chuyển tiếp mượt mà (tự động dự phòng bằng bộ tổng hợp tích hợp), bổ sung chế độ bộ công cụ MCP tinh gọn cho AI Agent và hỗ trợ xác thực chữ ký số cho gói cập nhật ứng dụng.\n\n### Sửa lỗi & Cải thiện\n- **Tăng cường bảo mật & Độ ổn định trên Windows**: Siết chặt phạm vi truy cập tệp nội bộ cho máy chủ phát media và MCP, dọn dẹp triệt để tiến trình nền khi thoát ứng dụng, sửa lỗi đường dẫn Windows khi dựng video và tự động nhận diện Blender 4.4–5.1.\n- **Giữ nguyên ngữ cảnh làm việc & Hoàn thiện giao diện Sáng**: Chuyển qua lại giữa các không gian làm việc không làm mất dữ liệu đang chỉnh sửa, cảnh báo trước khi đóng ứng dụng nếu còn thay đổi chưa lưu và cải thiện độ tương phản khi dùng giao diện Sáng."
+  }
+}
