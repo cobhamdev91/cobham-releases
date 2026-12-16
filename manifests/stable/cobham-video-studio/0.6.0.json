@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "ca0269ca9b443a4ae2c0b289e96f0533cd71636f99006e16bafa589e7733b0f4",
+      "size_bytes": 12360591,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.6.0/cobham-video-studio-0.6.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.6.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-16T08:11:34Z",
+  "release_notes": {
+    "en": "### Added\n- **All-New Pro Cinema Studio UI/UX**: Redesigned color-accurate dark-first workstation (with Daylight mode option), streamlined top workspace bar across **Edit**, **Research & Script**, **Library & 3D**, and **Voice Suite**, resizable 3-pane editing layout, and a **9:16 Safe-Zone Overlay** for TikTok, Reels, and Shorts.\n- **Interactive Timeline v2 & One-Click MCP Sync**: Added timeline zoom controls, dynamic timecode ruler, interactive playhead scrubbing synced to preview, right-edge clip duration trimming, drag-to-reorder scenes, and an **MCP Sync** reload action for seamless AI Agent collaboration.\n- **Built-In Auto-Update Detection & Verified Self-Installer**: Automatically detects new releases on Stable or Beta channels, displays bilingual release notes, verifies SHA-256 checksums, and installs updates in-app with automatic restart for standalone installs (or routes cleanly to Cobham Hub when Hub-managed).\n- **Offline 2D/3D Scene Template Library & Viral Blueprint Repository**: Browse and customize embedded 2D motion, chart/bento, and offline 3D WebGL templates (with art-direction themes, camera rigs, and lighting presets), preview live at 60fps, explore a local viral swipe-file database across YouTube Shorts and TikTok, and leverage optional headless Blender 3D rendering.\n\n### Fixed & Improved\n- **Leaner Builds & Sharper Offline Typography**: Optimized renderer build profiles, bundled offline variable fonts with full Vietnamese glyph support, and improved multi-scene editing responsiveness.",
+    "vi": "### Tính năng mới\n- **Giao diện Pro Cinema Studio hoàn toàn mới**: Nâng cấp sang ngôn ngữ thiết kế tối chuẩn màu sắc dựng phim (hỗ trợ cả giao diện Sáng), thanh điều hướng gọn trên đỉnh chia 4 không gian làm việc (**Dựng phim**, **Trend & Kịch bản**, **Thư viện & 3D**, **Phòng thu Giọng**) và bố cục 3 khung kéo thả co giãn linh hoạt kèm khung phủ **Vùng an toàn 9:16** cho TikTok/Reels/Shorts.\n- **Timeline tương tác v2 & Đồng bộ MCP 1 chạm**: Hỗ trợ thu phóng timeline, thước timecode động, kéo thanh phát (playhead) đồng bộ cảnh xem trước, kéo mép phải clip để chỉnh thời lượng trực tiếp, kéo thả đổi thứ tự cảnh và nút **Đồng bộ MCP** tải lại dự án ngay sau khi AI Agent chỉnh sửa.\n- **Tự động phát hiện & cài đặt cập nhật trong ứng dụng**: Tự động kiểm tra bản phát hành mới theo kênh Stable/Beta, hiển thị ghi chú phát hành song ngữ, tải về kèm xác thực SHA-256 và tự cập nhật khởi động lại cho bản cài độc lập (hoặc mở thẳng Cobham Hub khi chạy trong hệ sinh thái Hub).\n- **Thư viện mẫu cảnh 2D/3D offline & Kho Viral Blueprint**: Duyệt trực tiếp các mẫu biểu đồ, bento, motion 2D và cảnh 3D WebGL offline (tùy chỉnh chủ đề mỹ thuật, góc máy, ánh sáng), hỗ trợ xem trước 60fps ngay trong ứng dụng, kèm kho lưu trữ thẻ phân tích video viral từ YouTube Shorts, TikTok, Reddit và hỗ trợ dựng 3D Blender tùy chọn.\n\n### Sửa lỗi & Cải thiện\n- **Tối ưu hiệu năng và dung lượng build**: Giảm kích thước biên dịch bộ dựng video, tối ưu hiển thị font tiếng Việt offline sắc nét và nâng cao độ ổn định khi làm việc với dự án nhiều cảnh."
+  }
+}
