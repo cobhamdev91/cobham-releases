@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "linux-amd64-webkit41": {
+      "archive_type": "tar.zst",
+      "sha256": "471dfe0d427fb2296d2bf83a75e32fbb1eddcefddda6419c978a4c0cc6b7a37f",
+      "size_bytes": 22025543,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.1.0/workflowhub-1.1.0-linux-amd64-webkit41.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "47d7788c47ca2948502d95d6e1bd44c7a5d7eb28ebf4173c9454709ca769388e",
+      "size_bytes": 22622156,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.1.0/workflowhub-1.1.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.1.0",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-17T15:26:48Z",
+  "release_notes": {
+    "en": "### Added\n- **Standalone Built-in Check & Self-Update for Desktop and CLI:**\n  - Automatically checks for new releases in the background and surfaces an update notification in the top bar plus a dedicated **App Updates** tab in Global Settings with Stable and Beta channel selection.\n  - Downloads release bundles directly, verifies SHA-256 checksums, and safely replaces the desktop app, background daemon, and CLI binaries on both Linux and Windows without requiring a separate hub launcher or GitHub tokens.\n  - Added direct CLI update commands (`wfh update check` and `wfh update apply`).\n- **Code Call Graph, Impact Analysis & Ephemeral External GitHub Repo Knowledge Graph:**\n  - Upgraded the local project Knowledge Graph with cross-file call relationships so AI agents can query callers, callees, and blast-radius impact analysis before modifying code.\n  - Added on-demand structural and code-graph analysis for public external GitHub repositories stored in an ephemeral auto-expiring cache, allowing AI agents to inspect architecture and selectively read targeted line ranges while saving tokens.\n  - Added a built-in workflow template and graph-first research skill to guide AI agents through structured repository exploration.",
+    "vi": "### Tính năng mới\n- **Tự kiểm tra & Tự cập nhật Độc lập ngay trong Ứng dụng và CLI:**\n  - Ứng dụng tự động kiểm tra phiên bản mới ở chế độ nền và hiển thị thông báo ngay trên thanh tiêu đề cùng mục **Cập nhật ứng dụng** trong Cài đặt chung (hỗ trợ kênh Stable và Beta).\n  - Hỗ trợ tải trực tiếp gói phát hành, xác thực toàn vẹn SHA-256 và tự thay thế ứng dụng, dịch vụ nền và công cụ dòng lệnh an toàn trên cả Linux và Windows mà không cần mở trình quản lý trung gian hay cấu hình mã truy cập GitHub.\n  - Bổ sung lệnh kiểm tra và áp dụng cập nhật trực tiếp từ dòng lệnh (`wfh update check` và `wfh update apply`).\n- **Đồ thị lời gọi hàm (Call Graph), Phân tích tác động & Phân tích Kho GitHub qua Bộ nhớ đệm tạm:**\n  - Nâng cấp Đồ thị tri thức mã nguồn cho dự án cục bộ: lập chỉ mục lời gọi giữa các hàm/phương thức và cho phép AI truy vấn nhanh chuỗi gọi hai chiều cũng như danh sách tệp/thành phần bị ảnh hưởng trước khi chỉnh sửa mã nguồn.\n  - Bổ sung khả năng phân tích cấu trúc và đồ thị mã nguồn của kho GitHub công khai bên ngoài vào bộ nhớ đệm tạm tự hết hạn, giúp AI nắm bắt kiến trúc thực tế và đọc có chọn lọc từng đoạn mã cần thiết thay vì tiêu tốn ngữ cảnh cho toàn bộ kho lưu trữ.\n  - Bổ sung mẫu workflow và kỹ năng hướng dẫn AI khai thác đồ thị mã nguồn trước khi đọc tệp chi tiết để tối ưu hóa mức sử dụng token."
+  }
+}
