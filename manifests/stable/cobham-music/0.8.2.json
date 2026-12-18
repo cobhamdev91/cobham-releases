@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "cf57231932c7d5c55e10386656b6e8a4d33656cbbac96869acf182aa6b707b1b",
+      "size_bytes": 20991324,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-0.8.2-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "98980a50deb6795bc762b560f3febf662e6911986480f6f18221fd3ef6323844",
+      "size_bytes": 17698071,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-0.8.2-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a full-featured native **Rust** YouTube Music desktop client powered by the `ytm-rs` engine inside the Cobham ecosystem, featuring instant startup, zero embedded browser bloat, and built-in **English / Tiếng Việt** localization.\n\n### Highlights\n- **Full Home, Explore, Artist Pages & Library**: rich home shelves, dedicated artist pages, Related tracks, playlist management, history, liked music, and scoped search.\n- **Karaoke Lyrics, Translation & Romanization**: word-by-word synced lyrics, automatic translation & romanization with disk caching, and multiple lyric sources.\n- **Custom Themes & Music Videos**: curated theme presets with live GPU shader backdrops (`WGPU`/`OpenGL`), Always-On-Top Mini Player, System Tray integration, and built-in H.264 music video playback.\n- **Casting & Audio Suite**: EQ, audio effects, loudness normalization, **AirPlay 2** & **Chromecast** streaming, song recognition, global media shortcuts, **Discord Rich Presence**, **Last.fm / ListenBrainz**, and **Listen Together (Jam)**.\n- **Offline Downloads**: save tracks locally with embedded metadata, high-resolution artwork, and live download progress tracking.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music thuần **Rust** hiệu năng cao, hợp nhất lõi engine đầy đủ từ `ytm-rs` vào hệ sinh thái Cobham với giao diện hiện đại, khởi động nhanh và hỗ trợ song ngữ **Tiếng Việt / English**.\n\n### Tính năng nổi bật\n- **Trang chủ, Khám phá, Nghệ sĩ & Thư viện đầy đủ**: đề xuất thông minh, trang chi tiết nghệ sĩ, mục Liên quan (Related), quản lý playlist, lịch sử, bài đã thích và tìm kiếm đa phạm vi.\n- **Lời bài hát Karaoke, Dịch & Phiên âm**: hỗ trợ lời đồng bộ từng chữ (word-sync), dịch lời tự động theo ngôn ngữ chọn, hiển thị phiên âm và lưu cache ngoại tuyến.\n- **Giao diện tùy biến & Video nhạc**: hàng chục theme cài sẵn kèm hiệu ứng nền động GPU shader (`WGPU`/`OpenGL`), Mini Player nổi luôn trên cùng, thu gọn xuống khay hệ thống (System Tray) và phát video H.264 ngay trong app.\n- **Kết nối & Âm thanh chuyên sâu**: EQ, hiệu ứng âm thanh, chuẩn hóa âm lượng, phát qua **AirPlay 2** / **Chromecast**, nhận diện bài hát đang phát, phím tắt toàn hệ thống, **Discord Rich Presence**, **Last.fm / ListenBrainz** và **Listen Together (Jam)**.\n- **Tải nghe ngoại tuyến**: tải kèm metadata, ảnh bìa chất lượng cao và theo dõi tiến trình tải trực tiếp."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.2/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Full-featured native Rust YouTube Music desktop client with karaoke & translated lyrics, custom themes, AirPlay/Cast, and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust hiệu năng cao với karaoke, dịch lời, giao diện tùy biến, AirPlay/Cast và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.8.2",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-18T14:48:50Z",
+  "release_notes": {
+    "en": "### Added\n- **Linux Mini Player Lyrics Card Popup (X11 & Wayland)**: unlocks the full 252px expandable pill card on Linux at parity with Windows — including multi-line synced karaoke lyrics, blurred album art backdrop, chrome auto-hide, seek bar, volume controls, and quick actions menu.\n- **Linux X11 XShape Input Masking & Work Area Support**: clips X11/XWayland input regions (`SK::INPUT`) to the rounded pill/card for true click-through outside the pill and uses `_NET_WORKAREA` for upward/downward expansion; native Wayland expands smoothly downward in place without cursor/position jumps.\n\n### Fixed & Improved\n- **Fixed Pill Lyrics Overlapping Hover Controls (Windows & Linux)**: clips the pill lyric area to the available text slot and syncs opacity fade-out while `Prev / Play / Next` buttons slide in on hover.\n- **Targeted Desktop Release Matrix**: adds `windows-linux-amd64` target filtering to the desktop release workflow.",
+    "vi": "### Tính năng mới\n- **Popup Card lời bài hát trên Mini Player Linux (X11 & Wayland)**: mở khóa đầy đủ chế độ Card mở rộng (252px) cho máy nghe nhạc mini dạng viên thuốc trên Linux ngang bằng Windows — bao gồm lời karaoke đồng bộ nhiều dòng, ảnh bìa làm mờ phía sau, tự ẩn thanh điều khiển, thanh tua, âm lượng và menu thao tác nhanh.\n- **Tích hợp X11 XShape & vùng làm việc màn hình trên Linux**: cắt vùng nhận chuột khớp đúng hình viên thuốc/Card để click xuyên vùng trong suốt, đồng thời tự chọn hướng bung lên hoặc xuống theo `_NET_WORKAREA` trên X11/XWayland; trên Wayland mở rộng mượt mà tại chỗ không nhảy vị trí.\n\n### Sửa lỗi & Cải thiện\n- **Sửa lỗi chữ lời bài hát đè lên nút điều khiển khi di chuột vào Mini Player (Windows & Linux)**: cắt mép vùng vẽ lời theo khung chữ khả dụng và đồng bộ hiệu ứng mờ khi cụm nút `Prev / Play / Next` trượt ra.\n- **Phát hành chọn lọc nền tảng Desktop**: hỗ trợ xây dựng và phát hành riêng gói `windows-amd64` và `linux-amd64` qua workflow phát hành."
+  }
+}
