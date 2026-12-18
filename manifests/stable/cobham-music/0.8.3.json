@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "ab0720aa0cc7601206f9864153b11940adcf3ed00fd54477800f681f49efecec",
+      "size_bytes": 21186150,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-0.8.3-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "8b97a3636b8221b5fe06650b8d247fc35050d9e46ebf31fb4f0b68a2522bd84b",
+      "size_bytes": 17703785,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-0.8.3-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a full-featured native **Rust** YouTube Music desktop client powered by the `ytm-rs` engine inside the Cobham ecosystem, featuring instant startup, zero embedded browser bloat, and built-in **English / Tiếng Việt** localization.\n\n### Highlights\n- **Full Home, Explore, Artist Pages & Library**: rich home shelves, dedicated artist pages, Related tracks, playlist management, history, liked music, and scoped search.\n- **Karaoke Lyrics, Translation & Romanization**: word-by-word synced lyrics, automatic translation & romanization with disk caching, and multiple lyric sources.\n- **Custom Themes & Music Videos**: curated theme presets with live GPU shader backdrops (`WGPU`/`OpenGL`), Always-On-Top Mini Player, System Tray integration, and built-in H.264 music video playback.\n- **Casting & Audio Suite**: EQ, audio effects, loudness normalization, **AirPlay 2** & **Chromecast** streaming, song recognition, global media shortcuts, **Discord Rich Presence**, **Last.fm / ListenBrainz**, and **Listen Together (Jam)**.\n- **Offline Downloads**: save tracks locally with embedded metadata, high-resolution artwork, and live download progress tracking.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music thuần **Rust** hiệu năng cao, hợp nhất lõi engine đầy đủ từ `ytm-rs` vào hệ sinh thái Cobham với giao diện hiện đại, khởi động nhanh và hỗ trợ song ngữ **Tiếng Việt / English**.\n\n### Tính năng nổi bật\n- **Trang chủ, Khám phá, Nghệ sĩ & Thư viện đầy đủ**: đề xuất thông minh, trang chi tiết nghệ sĩ, mục Liên quan (Related), quản lý playlist, lịch sử, bài đã thích và tìm kiếm đa phạm vi.\n- **Lời bài hát Karaoke, Dịch & Phiên âm**: hỗ trợ lời đồng bộ từng chữ (word-sync), dịch lời tự động theo ngôn ngữ chọn, hiển thị phiên âm và lưu cache ngoại tuyến.\n- **Giao diện tùy biến & Video nhạc**: hàng chục theme cài sẵn kèm hiệu ứng nền động GPU shader (`WGPU`/`OpenGL`), Mini Player nổi luôn trên cùng, thu gọn xuống khay hệ thống (System Tray) và phát video H.264 ngay trong app.\n- **Kết nối & Âm thanh chuyên sâu**: EQ, hiệu ứng âm thanh, chuẩn hóa âm lượng, phát qua **AirPlay 2** / **Chromecast**, nhận diện bài hát đang phát, phím tắt toàn hệ thống, **Discord Rich Presence**, **Last.fm / ListenBrainz** và **Listen Together (Jam)**.\n- **Tải nghe ngoại tuyến**: tải kèm metadata, ảnh bìa chất lượng cao và theo dõi tiến trình tải trực tiếp."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.3/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Full-featured native Rust YouTube Music desktop client with karaoke & translated lyrics, custom themes, AirPlay/Cast, and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust hiệu năng cao với karaoke, dịch lời, giao diện tùy biến, AirPlay/Cast và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.8.3",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-18T15:08:38Z",
+  "release_notes": {
+    "en": "### Added\n- **Desktop — Spotify-Style Collapsible Right Panel Rail (`Arrow Left Inset`)**: on wide windows (`>= 1000px`), collapsing the right queue drawer smoothly shrinks it into a sleek `44px` inset rail with a crisp left-arrow expand button (`←|`), mini album art preview, and queue count badge.\n- **Mobile (iOS & Android) — Spotify-Style Fullscreen Lyrics**: adds a one-tap fullscreen lyrics mode from the inline Lyrics card and live lyric preview pill — dynamic album-art color backdrop, large high-contrast synced typography, tap-any-line to seek with haptics, quick Translate/Romanize/AA/offset controls, and a pinned minimal bottom transport dock.\n\n### Improved\n- **Faster CI Pipelines (Desktop, Android & iOS)**: adopts `mold` linker and `OPENSSL_NO_VENDOR=1` for Linux checks, tightens mobile path triggers to avoid unnecessary macOS/Android runs on desktop-only changes, installs `cargo-ndk` directly, enables Gradle `--build-cache`, and skips Homebrew auto-updates on macOS.",
+    "vi": "### Tính năng mới\n- **Desktop — Right Panel thu gọn kiểu Spotify (`Arrow Left Inset`)**: trên cửa sổ rộng (`>= 1000px`), khi thu gọn bảng hàng đợi bên phải, thanh sẽ thu hẹp mượt thành dải rail gọn `44px` có nút mũi tên hướng trái inset (`←|`) cùng ảnh bìa mini & số lượng bài trong hàng đợi để mở lại chỉ với 1 chạm.\n- **Mobile (iOS & Android) — Lời bài hát Toàn màn hình kiểu Spotify**: thêm nút bung toàn màn hình ngay trên thẻ Lời bài hát và dòng xem trước ở màn hình Đang phát — nền màu động theo ảnh bìa, chữ karaoke cỡ lớn rõ độ tương phản, chạm bất kỳ dòng nào để tua kèm phản hồi rung, thanh thao tác nhanh (Dịch / Phiên âm / Cỡ chữ / ±0.2s) và cụm điều khiển phát tối giản ghim ở đáy.\n\n### Cải thiện\n- **Tối ưu quy trình build CI (Desktop, Android & iOS)**: dùng `mold` linker và `OPENSSL_NO_VENDOR=1` cho bước kiểm thử Linux, tinh gọn bộ lọc `paths` tránh kích hoạt nhầm Mobile CI khi chỉ sửa Desktop, cài trực tiếp `cargo-ndk`, bật Gradle build cache và tắt auto-update Homebrew trên macOS."
+  }
+}
