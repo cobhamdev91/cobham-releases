@@ -1,0 +1,104 @@
+{
+  "artifacts": {
+    "darwin-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "759fe64b775f22a16105fa698f1003c09bd61f7495e37fdab16ec0ec20aec812",
+      "size_bytes": 17504505,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-0.8.6-darwin-amd64.tar.zst"
+    },
+    "darwin-arm64": {
+      "archive_type": "tar.zst",
+      "sha256": "6110d148aefc0cc91eeac76a5fd0b081d5a7f4ce91666d7e04732402c2900aba",
+      "size_bytes": 16494843,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-0.8.6-darwin-arm64.tar.zst"
+    },
+    "linux-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "dea62c730d38b19aeb7a8a4ad4e28c34be043d6fb9c505b222f385ef1668539f",
+      "size_bytes": 22107790,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-0.8.6-linux-amd64.tar.zst"
+    },
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "63b27e7976764efb8edbe7034ba18d06e6380e78227504a02953e5c68af1d988",
+      "size_bytes": 18663652,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-0.8.6-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "category": "media",
+    "description": {
+      "en": "**Cobham Music** is a full-featured native **Rust** YouTube Music desktop client powered by the `ytm-rs` engine inside the Cobham ecosystem, featuring instant startup, zero embedded browser bloat, and built-in **English / Tiếng Việt** localization.\n\n### Highlights\n- **Full Home, Explore, Artist Pages & Library**: rich home shelves, dedicated artist pages, Related tracks, playlist management, history, liked music, and scoped search.\n- **Karaoke Lyrics, Translation & Romanization**: word-by-word synced lyrics, automatic translation & romanization with disk caching, and multiple lyric sources.\n- **Custom Themes & Music Videos**: curated theme presets with live GPU shader backdrops (`WGPU`/`OpenGL`), Always-On-Top Mini Player, System Tray integration, and built-in H.264 music video playback.\n- **Casting & Audio Suite**: EQ, audio effects, loudness normalization, **AirPlay 2** & **Chromecast** streaming, song recognition, global media shortcuts, **Discord Rich Presence**, **Last.fm / ListenBrainz**, and **Listen Together (Jam)**.\n- **Offline Downloads**: save tracks locally with embedded metadata, high-resolution artwork, and live download progress tracking.",
+      "vi": "**Cobham Music** là ứng dụng nghe nhạc YouTube Music thuần **Rust** hiệu năng cao, hợp nhất lõi engine đầy đủ từ `ytm-rs` vào hệ sinh thái Cobham với giao diện hiện đại, khởi động nhanh và hỗ trợ song ngữ **Tiếng Việt / English**.\n\n### Tính năng nổi bật\n- **Trang chủ, Khám phá, Nghệ sĩ & Thư viện đầy đủ**: đề xuất thông minh, trang chi tiết nghệ sĩ, mục Liên quan (Related), quản lý playlist, lịch sử, bài đã thích và tìm kiếm đa phạm vi.\n- **Lời bài hát Karaoke, Dịch & Phiên âm**: hỗ trợ lời đồng bộ từng chữ (word-sync), dịch lời tự động theo ngôn ngữ chọn, hiển thị phiên âm và lưu cache ngoại tuyến.\n- **Giao diện tùy biến & Video nhạc**: hàng chục theme cài sẵn kèm hiệu ứng nền động GPU shader (`WGPU`/`OpenGL`), Mini Player nổi luôn trên cùng, thu gọn xuống khay hệ thống (System Tray) và phát video H.264 ngay trong app.\n- **Kết nối & Âm thanh chuyên sâu**: EQ, hiệu ứng âm thanh, chuẩn hóa âm lượng, phát qua **AirPlay 2** / **Chromecast**, nhận diện bài hát đang phát, phím tắt toàn hệ thống, **Discord Rich Presence**, **Last.fm / ListenBrainz** và **Listen Together (Jam)**.\n- **Tải nghe ngoại tuyến**: tải kèm metadata, ảnh bìa chất lượng cao và theo dõi tiến trình tải trực tiếp."
+    },
+    "entrypoints": {
+      "darwin-amd64": "cobham-music",
+      "darwin-arm64": "cobham-music",
+      "linux-amd64": "cobham-music",
+      "windows-amd64": "cobham-music.exe"
+    },
+    "icon": "build/appicon.png",
+    "icon_url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-icon.png",
+    "id": "cobham-music",
+    "links": {
+      "homepage": "https://github.com/cobhamdev91/cobham-releases",
+      "issues": "https://github.com/cobhamdev91/cobham-releases/issues"
+    },
+    "media_dir": "docs/cobham-hub",
+    "name": "Cobham Music",
+    "schema_version": 1,
+    "screenshot_items": [
+      {
+        "caption": {
+          "en": "Main library with Spotify-style Now Playing panel, synced lyrics preview and artist card",
+          "vi": "Giao diện chính với bảng Đang phát, lời bài hát đồng bộ và giới thiệu nghệ sĩ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-shot-01-01-now-playing.png"
+      },
+      {
+        "caption": {
+          "en": "Immersive fullscreen Now Playing stage with dual-tone cover backdrop and synced lyrics",
+          "vi": "Chế độ Now Playing toàn cửa sổ với nền chuyển màu theo ảnh bìa và lời bài hát chạy đồng bộ"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-shot-02-02-fullscreen-lyrics.png"
+      },
+      {
+        "caption": {
+          "en": "Real-time 6-band parametric equalizer with frequency-response graph and 8 presets",
+          "vi": "Bộ chỉnh âm 6 băng tần thời gian thực với đồ thị đáp tuyến tần số và 8 preset"
+        },
+        "platform": "linux-amd64",
+        "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-shot-03-03-equalizer.png"
+      }
+    ],
+    "screenshots": [
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-shot-01-01-now-playing.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-shot-02-02-fullscreen-lyrics.png",
+      "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-music-v0.8.6/cobham-music-shot-03-03-equalizer.png"
+    ],
+    "sidecars": [
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Full-featured native Rust YouTube Music desktop client with karaoke & translated lyrics, custom themes, AirPlay/Cast, and offline downloads",
+      "vi": "Ứng dụng nghe nhạc YouTube Music thuần Rust hiệu năng cao với karaoke, dịch lời, giao diện tùy biến, AirPlay/Cast và tải nghe ngoại tuyến"
+    },
+    "tags": [
+      "music",
+      "youtube-music",
+      "audio",
+      "lyrics",
+      "equalizer",
+      "rust"
+    ],
+    "version": "0.8.6",
+    "wm_class": "cobham-music"
+  },
+  "published_at": "2026-12-19T10:07:47Z",
+  "release_notes": {
+    "en": "### Added\n- **New 10-Icon Cobham Music Logo Family**: replaces all legacy icons with a cohesive `C` + soundwave play emblem across Cobham, Crimson, Pearl, Copper, Emerald, Graphite, Amber, Ocean, Aurora, and Sunset (4x4 supersampled squircles, full `16–256 px` ICO entries, macOS Dock icon, `build/appicon.png`, and circular badges).\n- **Live Seasonal Logo Overlays (15 Occasions)**: automatically follows `SeasonalMode` (`Auto` / `Manual`) across the sidebar, Settings › App Icon grid, taskbar/tray preview, About page, and OS window/taskbar/system tray icons (winter snow cap, Christmas Santa hat, Tết blossoms, Mid-Autumn moon, Halloween witch hat, Valentine heart, Birthday party hat, autumn leaf, summer sun, and more).\n\n### Fixed & Improved\n- **Appearance Settings Text Overlap Fix**: fixes swapped `value` / `note` arguments on the Seasonal Effects section header.\n- **Theme Library Cleanup (22 Curated Themes)**: removes 8 invalid/duplicate themes (`ad-nextgen`, `wolfthee-theme-bytm`, `burn`, `spicy-for-ytm`, `youtube-tv-theme`, `apple-music`, `minimal`, `classic`), updates `fluent`'s creator to `Cobham Music`, and adds a custom cover for `cobham-music`.\n- **Complete Localization Parity (`en-US`, `vi-VN`, `zh-CN`, `zh-TW`)**: extracts the hardcoded taskbar note and fills all 128 missing keys across Vietnamese, Simplified Chinese, and Traditional Chinese (including default-browser login & cookie paste strings).",
+    "vi": "### Tính năng mới\n- **Bộ 10 logo Cobham Music mới**: thay thế toàn bộ icon cũ bằng bộ nhận diện chữ `C` + sóng âm thống nhất (Cobham Flagship, Crimson, Pearl, Copper, Emerald, Graphite, Amber, Ocean, Aurora, Sunset) với mask squircle siêu mượt và đầy đủ size `16–256 px` trong ICO, cùng `build/appicon.png`, `icon-macos.png` và `site/badge/*.png`.\n- **Phụ kiện theo mùa trực tiếp trên logo (15 dịp lễ/mùa)**: tự động hiển thị theo `SeasonalMode` (`Auto` / `Manual`) trên cả Sidebar, Settings › App Icon, Xem trước Taskbar/Tray, About và icon Taskbar/System Tray của hệ điều hành (tuyết phủ mùa đông, mũ Noel, hoa mai/đào Tết, hoa anh đào, mặt trời hè, lá phong thu, trăng Trung thu, mũ phù thủy Halloween, tim Valentine, mũ sinh nhật, pháo hoa…).\n\n### Cải thiện & Sửa lỗi\n- **Sửa lỗi đè chữ tab Giao diện (`Settings › Appearance`)**: hiển thị đúng vị trí huy hiệu Âm lịch và dòng mô tả mục *Hiệu ứng mùa & lễ hội*.\n- **Tinh gọn thư viện chủ đề (22 theme sạch)**: loại bỏ 8 theme không hợp lệ/trùng lặp (`ad-nextgen` đổi `logo_text`, `wolfthee-theme-bytm`, `burn`, `spicy-for-ytm`, `youtube-tv-theme`, `apple-music`, `minimal`, `classic`), cập nhật `creators` của `fluent` và thêm cover riêng cho `cobham-music`.\n- **Bản địa hóa đầy đủ Anh / Việt / Trung (`en-US`, `vi-VN`, `zh-CN`, `zh-TW`)**: tách chuỗi hardcode ghi chú thanh tác vụ sang Fluent và bổ sung đủ 128 key còn thiếu (bao gồm luồng đăng nhập trình duyệt mặc định *Mở trong trình duyệt* / *Dán cookie*)."
+  }
+}
