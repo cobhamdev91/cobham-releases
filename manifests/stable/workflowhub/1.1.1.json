@@ -1,0 +1,64 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "f334ab61f43e6d7dc373cf90da13240576eac967ef4ae781bba44c2fd9aac893",
+      "size_bytes": 22660822,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.1.1/workflowhub-1.1.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.1.1",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-20T16:41:55Z",
+  "release_notes": {
+    "en": "### Added & Improved\n- **GitHub Metadata & Tech Stack Synchronization in Project Full Sync:**\n  - Added a new built-in workflow action **GitHub Sync Metadata** (`builtin:github_sync_metadata` / template `GitHub Sync Metadata`) that fetches all repository languages from GitHub (without percentage filtering, ordered by byte count descending) to replace the project's `tech_stack`, and backfills `brief_summary` from the GitHub repository description when empty.\n  - Upgraded the **Project Full Sync** composite DAG template to run 4 parallel branches (`Sync Repo Docs`, `GitHub Pull PRs`, `GitHub Pull Issues`, `GitHub Sync Metadata`) ahead of `Rebuild Knowledge Graph`, keeping project CAG, `context_brief`, and `AGENTS.md` automatically aligned with repository metadata.",
+    "vi": "### Tính năng mới & Cải thiện\n- **Đồng bộ Metadata & Tech Stack từ GitHub ngay trong Project Full Sync:**\n  - Bổ sung hành động quy trình tích hợp mới **Đồng bộ Metadata GitHub** (`builtin:github_sync_metadata` / mẫu `GitHub Sync Metadata`) để kéo toàn bộ danh sách ngôn ngữ lập trình của kho GitHub (không lọc tỉ trọng, sắp xếp theo dung lượng mã nguồn giảm dần) và thay thế trực tiếp `tech_stack` của dự án, đồng thời tự động bổ sung mô tả kho GitHub vào `brief_summary` nếu hiện đang trống.\n  - Nâng cấp mẫu quy trình tổng hợp **Project Full Sync** chạy song song 4 nhánh (`Sync Repo Docs`, `GitHub Pull PRs`, `GitHub Pull Issues`, `GitHub Sync Metadata`) trước bước dựng lại Đồ thị tri thức (`Rebuild Knowledge Graph`), giúp CAG, `context_brief` và `AGENTS.md` luôn phản ánh đúng tech stack thực tế của dự án."
+  }
+}
