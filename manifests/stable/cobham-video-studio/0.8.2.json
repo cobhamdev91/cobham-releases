@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "e5669f30e07ca246ae149b64818d726e4d8b0d5212cddaa7c633215ce5df0503",
+      "size_bytes": 12881248,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.8.2/cobham-video-studio-0.8.2-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.8.2",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-21T15:11:47Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Fixed Windows In-App Auto-Update**: Resolved an issue where replacing files aborted early when updating existing folders in the installation directory, ensuring smooth in-app upgrades, automatic cleanup of staged packages, and reliable app relaunch.\n- **Hardened In-Place Upgrade Reliability**: Added automatic retry for transiently locked files during shutdown, full Unicode and special-character install path support, and preservation of existing local AI runtime environments.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Khắc phục lỗi tự động cập nhật trong ứng dụng trên Windows**: Sửa lỗi quá trình thay thế tệp bị dừng sớm khi ghi đè các thư mục sẵn có trong bản cài đặt, giúp ứng dụng cập nhật trọn vẹn, tự dọn bộ cài tạm và khởi động lại phiên bản mới ổn định.\n- **Tăng độ tin cậy khi cập nhật tại chỗ**: Tự động thử lại khi tệp ứng dụng bị khóa tạm thời trong lúc thoát, hỗ trợ đường dẫn cài đặt có dấu tiếng Việt hoặc ký tự đặc biệt, và giữ nguyên môi trường AI đã cài sẵn."
+  }
+}
