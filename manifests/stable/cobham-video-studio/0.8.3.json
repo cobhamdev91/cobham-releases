@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "2d5f75377992e0a8f8ddbddf5e7466a8dd142a59fe090e7a3333226c82a6d765",
+      "size_bytes": 12961217,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.8.3/cobham-video-studio-0.8.3-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.8.3",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-21T17:09:15Z",
+  "release_notes": {
+    "en": "### Added\n- **Searchable Voice Picker Dropdown with Preview & Speaker Casting**: Replaced plain text voice entry with a searchable dropdown powered by live system and cloned voices, featuring instant search, gender/region/cloned filter chips, inline voice preview, per-character voice casting, and per-cue voice overrides.\n- **One-Click Series Batch Run & Granular Pipeline Controls**: Added a **Run Full Series (1 → N)** queue action (sharing terminology glossary and character voice cast across episodes), per-stage toggle switches, custom Model and Base URL fields for Ollama / OpenAI-compatible endpoints, cue add/split/delete and glossary term removal, plus a live **Source vs. Dubbed Output** video preview switcher.\n\n### Fixed & Improved\n- **Up to 5.6× Faster End-to-End Translation & Dubbing**: Optimized multi-threaded hardsub OCR scanning (1 FPS with noise filtering and automatic switch to local speech recognition for videos longer than 3 minutes), parallelized free Google translation requests, and upgraded single-pass MP4 export with 2-track voice/BGM mixing, hardsub masking, and crisp 9:16 vertical subtitle sizing.\n- **Fixed Windows Remote Ingest, Media Preview, and Export Reliability**: Added automatic on-demand downloading for queued catalog episodes, automatic discovery of Hub-managed FFmpeg and yt-dlp sidecars, fixed AI worker authentication and synthesized audio staging, bundled local ASR/OCR dependencies, and fixed desktop video/audio preview playback with click-to-seek subtitle synchronization.",
+    "vi": "### Tính năng mới\n- **Bộ chọn Giọng Lồng Tiếng dạng Dropdown có Tìm kiếm & Nghe thử**: Chọn giọng trực tiếp từ danh sách giọng thực tế (bao gồm giọng hệ thống và giọng Clone), hỗ trợ tìm nhanh, lọc theo giới tính/vùng miền/Clone, nghe thử ngay trong danh sách, phân vai giọng riêng cho từng nhân vật và đổi giọng ngay trên từng dòng phụ đề.\n- **Chạy cả bộ Series (1 → N) & Tùy chỉnh giai đoạn xử lý**: Bổ sung nút chạy tự động toàn bộ các tập trong hàng đợi (chia sẻ bảng thuật ngữ và phân vai giọng xuyên suốt), công tắc bật/tắt từng bước xử lý, cấu hình tên Model và Base URL cho Ollama / OpenAI-compatible, thêm/tách/xóa dòng phụ đề, xóa thuật ngữ và chuyển nhanh giữa **Video gốc** và **Video đã lồng tiếng** ngay trong trình biên tập.\n\n### Sửa lỗi & Cải thiện\n- **Tăng tốc toàn luồng Dịch & Lồng tiếng lên ~5.6×**: Tối ưu quét phụ đề OCR đa luồng (1 FPS, lọc ký tự rác, tự chuyển sang nhận diện giọng nói cục bộ với phim dài > 3 phút), dịch Google Free song song đa luồng, và xuất video MP4 một lượt duy nhất kèm trộn 2 kênh âm thanh (giọng lồng tiếng + nhạc nền), che phụ đề gốc và cỡ chữ phụ đề tối ưu cho video dọc 9:16.\n- **Khắc phục triệt để lỗi tải nguồn, phát video xem trước và xuất MP4 trên Windows**: Tự động tải video nguồn theo yêu cầu cho các tập phim xếp hàng từ kho khám phá, tự nhận diện công cụ FFmpeg và yt-dlp đi kèm từ Cobham Hub, sửa lỗi xác thực và lưu âm thanh khi gọi AI Worker, tích hợp sẵn thư viện nhận diện giọng nói/phụ đề cục bộ, và sửa trình phát video/âm thanh xem trước kèm tự động tua theo dòng phụ đề đang chọn."
+  }
+}
