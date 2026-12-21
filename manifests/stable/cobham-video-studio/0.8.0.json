@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "d10519e6dc3e2d8bac9f704894b3adbd75262624988c9f9994132cff43a2a7f1",
+      "size_bytes": 12853656,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.8.0/cobham-video-studio-0.8.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.8.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-21T14:20:16Z",
+  "release_notes": {
+    "en": "### Added\n- **Integrated Video Translation & AI Dubbing Workspace**: Added a full end-to-end localization studio directly inside Cobham Video Studio supporting local files, multi-episode series folders, and remote links (Bilibili, YouTube, Douyin, TikTok, Facebook), complete with a Bilibili series discovery browser and multi-episode importer.\n- **3-Tier Offline-First Subtitle Extraction**: Automatically prioritizes native captions/embedded softsubs, fast frame-diff hardsub OCR tuned for burned-in Chinese drama subtitles, and warm-VRAM local GPU chunked ASR (SenseVoice / Faster-Whisper) with an optional cloud BcutASR toggle.\n- **2-Pass Context-Aware Translation, Duration Control & Smart Caching**: Extracts episode/series glossaries and addressing rules for consistent character names across episodes, translates in parallel with sliding continuity context, trims overly long Vietnamese lines before dubbing, and caches cue translations for instant re-runs after edits.\n- **Multi-Role VieNeu-TTS Dubbing, In-Memory Voice Mixing & GPU Hardsub Masking**: Supports automatic multi-voice casting, 5-second speaker clip slicing for voice cloning, audio-first timing alignment, sub-second in-memory 48kHz stereo voice track mixing, single-pass GPU export with fast hardsub masking (Delogo, BoxBlur, SolidBar), and dual-layer bilingual subtitles.\n- **3-Checkpoint Interactive Editing, Series Queue & One-Pass Compilation**: Supports optional review checkpoints after extraction, translation, and dubbing, one-click Send to Edit handoff into the main timeline editor, crash-resumable multi-episode series batch processing, and single-pass full-series video compilation.\n- **Hybrid Motion/3D Engine & Extended MCP Localization Tools**: Added transparent-background WebScene overlays, pre-flight scene linting, live preview timeline scrubbing, 3D character pack discovery with multi-angle Blender inspection, explainer animation primitives, video pacing comparison, and 4 new MCP tools for agent-driven localization.\n\n### Fixed & Improved\n- **Export Speed & Audio Reliability**: Eliminated heavy multi-layer audio filtergraph stalls during long dubbing exports, preserved custom subtitle vertical margins, and maintained peak-protected sidechain ducking.\n- **Hardened Network & Workspace Confinement**: Extended redirect/host safety guards and strict workspace path confinement across all new media ingestion, translation, and dubbing render flows.",
+    "vi": "### Tính năng mới\n- **Không gian làm việc Dịch Video & Lồng Tiếng AI (Translate & Dub)**: Tích hợp trọn bộ quy trình dịch và lồng tiếng video đa nguồn ngay trong ứng dụng — hỗ trợ nhập tệp cục bộ, thư mục phim nhiều tập và liên kết từ Bilibili, YouTube, Douyin, TikTok, Facebook kèm trình khám phá và chọn nhanh nhiều tập trên Bilibili.\n- **Tách phụ đề 3 tầng ưu tiên ngoại tuyến (Offline-First)**: Tự động tận dụng phụ đề gốc (CC/Softsub), quét phụ đề cứng siêu nhanh bằng OCR lọc khung hình tĩnh cho phim ngắn/phim AI Trung Quốc, tự động chuyển sang nhận diện giọng nói GPU cục bộ (SenseVoice / Faster-Whisper) kèm tùy chọn BcutASR đám mây.\n- **Dịch thoại 2 lượt theo ngữ cảnh, Tự động rút gọn thời lượng & Bộ nhớ đệm thông minh**: Tự trích xuất bảng thuật ngữ tên nhân vật và quy tắc xưng hô dùng chung xuyên suốt cả bộ series, dịch song song giữ ngữ cảnh liền mạch, tự rút gọn câu thoại tiếng Việt dài trước khi lồng tiếng và tái sử dụng bộ nhớ đệm khi chỉnh sửa từng dòng.\n- **Lồng tiếng nhiều nhân vật VieNeu-TTS, Trộn âm trong RAM & Che phụ đề gốc trên GPU**: Hỗ trợ phân vai nhiều giọng nói, cắt nhanh đoạn mẫu 5 giây để nhân bản giọng nhân vật, tự cân khớp thời lượng thoại mượt mà, trộn toàn bộ giọng lồng tiếng trong bộ nhớ cực nhanh và xuất video đơn luồng GPU kèm chế độ che phụ đề gốc (Delogo, Mờ kính, Thanh đen) cùng phụ đề song ngữ Trung–Việt.\n- **Chế độ kiểm duyệt 3 chặng, Hàng đợi Series & Ghép trọn bộ**: Cho phép tạm dừng biên tập sau từng bước tách chữ, dịch thuật và lồng tiếng, đưa thẳng dự án sang không gian Dựng phim (Edit) để trau chuốt thêm, chạy hàng loạt nhiều tập với tự động khôi phục sau khi tắt máy và ghép thành một video trọn bộ Full Tập.\n- **Động cơ dựng cảnh lai (WebScene Alpha, 3D & Explainer) và Công cụ MCP mở rộng**: Bổ sung xuất lớp phủ WebScene nền trong suốt, kiểm tra tĩnh trước khi dựng, thanh tua trực tiếp trong khung xem trước, trình quản lý gói nhân vật 3D kèm kiểm tra đa góc Blender, hiệu ứng vẽ nét/nhấn mạnh theo phong cách thuyết giảng, so sánh nhịp độ video và 4 công cụ MCP mới cho quy trình dịch & lồng tiếng.\n\n### Sửa lỗi & Cải thiện\n- **Hiệu năng và độ ổn định khi xuất video**: Giảm tối đa tải đồ thị lọc âm thanh khi xuất video lồng tiếng nhiều câu thoại, giữ nguyên vị trí lề phụ đề tùy chỉnh và bảo vệ chống tràn âm thanh.\n- **An toàn đường dẫn và mạng cục bộ**: Mở rộng kiểm tra an toàn URL chống chuyển hướng không hợp lệ và giới hạn phạm vi tệp cho toàn bộ tính năng nhập, dịch và xuất video mới."
+  }
+}
