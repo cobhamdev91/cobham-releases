@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "cff56be2d673ba5990ddfad29d0ca38aadaff10ccbdca83b6cc265c223255025",
+      "size_bytes": 12876962,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.8.1/cobham-video-studio-0.8.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.8.1",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-21T14:46:37Z",
+  "release_notes": {
+    "en": "### Added\n- **Auto-Loaded Multi-Source Movie & Series Catalog**: Automatically displays a ready-to-pick 16:9 poster grid upon opening the **Translate & Dub** workspace, supporting **Bilibili**, **YouTube Short Dramas**, and **Custom JSON Feeds** with quick genre filter chips, pagination (**Load More**), one-click **Translate Now**, and bulk multi-episode selection.\n- **Custom Feed Manager & Browser Cookies Option**: Added persistent custom JSON feed / local catalog management plus an optional browser-cookies selector (Chrome, Edge, Firefox, Brave) for smoother authenticated downloads from Douyin and TikTok links.\n\n### Fixed & Improved\n- **More Reliable Bilibili Discovery & Cover Posters**: Added lightweight session cookie initialization with graceful fallback to trending videos under rate limits, and ensured Bilibili cover thumbnails render reliably inside the desktop webview.",
+    "vi": "### Tính năng mới\n- **Kho Phim & Series Hiện Sẵn Đa Nguồn**: Tự động nạp sẵn lưới poster phim 16:9 ngay khi mở tab **Dịch & Lồng tiếng**, hỗ trợ chuyển nhanh giữa **Bilibili**, **YouTube Phim Ngắn**, và **Nguồn Riêng (JSON / Playlist)** kèm thanh chip lọc thể loại (*Phim AI Hot*, *Tu Tiên*, *Cổ Trang*, *Viễn Tưởng AI*, *Hoạt Hình 3D*, *Thịnh Hành*), nút **Xem thêm phim**, nút **Dịch ngay** và chọn nhanh nhiều tập.\n- **Quản lý Nguồn Phim Riêng & Tùy chọn Cookie Trình Duyệt**: Cho phép lưu URL nguồn JSON hợp lệ hoặc tệp danh sách phim cục bộ để duyệt chung trong kho phim, đồng thời bổ sung tùy chọn dùng cookie từ trình duyệt đang đăng nhập (Chrome, Edge, Firefox, Brave) giúp tải video từ Douyin/TikTok ổn định hơn.\n\n### Sửa lỗi & Cải thiện\n- **Tăng độ ổn định tìm kiếm và hiển thị ảnh Bilibili**: Tự động khởi tạo phiên duyệt Bilibili nhẹ với chế độ dự phòng mượt sang danh sách Thịnh Hành khi bị giới hạn tốc độ, đồng thời khắc phục lỗi chặn ảnh bìa trong giao diện ứng dụng."
+  }
+}
