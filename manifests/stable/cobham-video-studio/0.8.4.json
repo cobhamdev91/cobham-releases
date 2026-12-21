@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "69613fc22ddf5be30745ebecc3b03d8ea326d723a944cdc129ceb0b5b08838f5",
+      "size_bytes": 12961458,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.8.4/cobham-video-studio-0.8.4-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.8.4",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-21T17:17:12Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Fixed Windows In-App Updater Exiting Without Applying Update or Relaunching**: Resolved a Windows process-launch flag conflict that caused the background update helper to terminate before replacing files, ensuring in-app updates (including when launched from a pinned Taskbar shortcut) cleanly install the new version, clean up temporary files, and relaunch automatically.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Khắc phục triệt để lỗi tự động cập nhật thoát app nhưng không cài bản mới và không mở lại trên Windows**: Sửa lỗi khởi chạy trình hỗ trợ cập nhật nền bị Windows dừng sớm trước khi kịp thay thế tệp, giúp quá trình cập nhật ngay trong ứng dụng (bao gồm khi mở từ biểu tượng ghim trên Taskbar) thay thế phiên bản mới trọn vẹn, dọn tệp tạm và tự động mở lại ứng dụng ổn định."
+  }
+}
