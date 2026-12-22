@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "5387af9981c93830775bed19f2e3e3694df91a6ac997b85aa4f37adcfa86a210",
+      "size_bytes": 13343797,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.9.0/cobham-video-studio-0.9.0-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.9.0",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-22T17:44:52Z",
+  "release_notes": {
+    "en": "### Added\n- **Redesigned Two-Tier Studio Sidebar Workspace**: Launches directly into Media with a full-width canvas, replaces redundant top and bottom bars with a compact primary icon rail and collapsible/resizable secondary sidebars, introduces a shared right-hand voice inspector across voice creation tabs, and unifies application preferences into a single dedicated Settings page.\n- **Upgraded Dub & Sub Workstation**: Always-visible Source vs. Dubbed preview toggle with live synchronized dubbed audio playback before final export, auto-scrolling active script timeline, searchable video switcher across all queued items, and a streamlined right-panel action dock.\n- **Self-Managed Runtime & Tools Settings**: Independently discovers, verifies, and lets users browse custom paths for FFmpeg, yt-dlp, the local video renderer, and optional AI extensions directly inside Settings, surfacing actionable notifications with official download links whenever a tool is missing.\n- **Dual-Aspect 16:9 & 9:16 Explainer Templates & Automated Frame QA**: Added 14 curated Knowledge, Tech, and Product templates with live 16:9 / 9:16 preview switching, genre filters, and automated runtime visual checks for text clipping, overlap, and frozen frames prior to rendering.\n- **SEO Export Package & Optional Local AI Extensions in Deliver**: Copyable YouTube/TikTok title, chapters, and hashtag pack; storage folder reveal and disk-cleanup option when deleting tasks; plus strictly optional permissive-licensed AI add-ons for 2x/4x upscaling (Real-ESRGAN), smooth 60fps interpolation (RIFE), royalty-free instrumental background music (ACE-Step 1.5), and 3D character animation (Kimodo).\n\n### Fixed & Improved\n- Fixed the Open in Editor action from the Deliver queue to navigate directly to the selected job in Dub & Sub.\n- Fixed preview controls layout so the Source / Dubbed switcher remains accessible at all window sizes.\n- Improved local renderer version detection and overall workspace responsiveness.",
+    "vi": "### Tính năng mới\n- **Giao diện phòng thu 2 tầng Sidebar mới**: Khởi động mặc định vào trang Khám phá & Tài nguyên (Media), loại bỏ thanh tiêu đề thừa để mở rộng tối đa không gian làm việc, hỗ trợ thu gọn/mở rộng và kéo chỉnh độ rộng thanh bên phụ, bổ sung bảng chọn giọng nói dùng chung bên phải cho toàn bộ nhóm Giọng nói và gom Cài đặt thành một trang duy nhất.\n- **Trình biên tập Dub & Sub thông minh hơn**: Chuyển nhanh giữa video gốc và bản đã lồng tiếng kèm phát đồng bộ âm thanh lồng tiếng trực tiếp trước khi xuất phim, thanh tiến độ kịch bản tự cuộn theo vị trí phát, bộ lọc tìm kiếm nhanh giữa tất cả video trong hàng đợi và cụm nút chạy quy trình đặt gọn ở bảng phải.\n- **Tự quản lý công cụ & môi trường chạy**: Tự động dò tìm, kiểm tra và cho phép chọn đường dẫn thủ công cho FFmpeg, yt-dlp, bộ kết xuất video và các tiện ích AI mở rộng ngay trong Cài đặt, hiển thị thông báo kèm liên kết tải chính thức khi thiếu thư viện.\n- **Thư viện mẫu video 16:9 & 9:16 + Kiểm định khung hình tự động**: Thêm 14 mẫu cảnh giải thích và trình diễn (Kiến thức, Công nghệ, Sản phẩm) hỗ trợ chuyển đổi trực tiếp giữa khung hình ngang 16:9 và dọc 9:16, bộ lọc theo thể loại và cơ chế kiểm tra tự động lỗi cắt chữ, chồng chữ hoặc khung hình đứng trước khi xuất phim.\n- **Gói SEO đầu ra & Tiện ích AI tùy chọn tại trang Xuất phim (Deliver)**: Tạo và sao chép nhanh tiêu đề, mốc thời gian YouTube và hashtag; mở nhanh thư mục lưu video và tùy chọn dọn tệp trên ổ đĩa khi xóa tác vụ; tích hợp thêm các công cụ AI mã nguồn mở tùy chọn gồm nâng độ phân giải 2x/4x (Real-ESRGAN), bù mượt 60fps (RIFE), tạo nhạc nền không lời (ACE-Step 1.5) và tạo chuyển động nhân vật 3D (Kimodo).\n\n### Sửa lỗi & Cải thiện\n- Khắc phục nút Mở biên tập từ hàng đợi xuất phim chuyển thẳng tới đúng video cần chỉnh sửa trong Dub & Sub.\n- Cải thiện hiển thị trình phát xem trước để không bị che khuất thanh chuyển đổi Video gốc / Video đã lồng tiếng.\n- Cải thiện kiểm tra phiên bản bộ kết xuất cục bộ và tối ưu tốc độ phản hồi giao diện toàn ứng dụng."
+  }
+}
