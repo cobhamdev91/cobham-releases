@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "9171e03265f27ba5b59878d032c94b09115cf327d0eba1fc3d354d8b931b8698",
+      "size_bytes": 15103071,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.9.3/cobham-video-studio-0.9.3-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp",
+      "./renderer"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.9.3",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-22T18:31:10Z",
+  "release_notes": {
+    "en": "### Added\n- **Built-in 1-Click Runtime & Tool Installer in Settings**: Added direct **Install** / **Reinstall** buttons with live download progress, cancellation, and an **Install Missing Required** action for system tools (FFmpeg, uv, yt-dlp, Chrome/Edge, Blender) and optional AI add-ons (Real-ESRGAN, RIFE, ACE-Step 1.5, Kimodo), automatically activating installed tools without manual downloads or restarting the app.\n- **Bulk Selection & Batch Deletion in Queue**: Added multi-select checkboxes, Select All, `Shift + Click` range selection, quick filters for completed or failed jobs, and batch deletion with optional disk folder cleanup.\n\n### Fixed & Improved\n- **Searchable Default Voice Selector in Settings**: Replaced the plain dropdown under Playback & Defaults with a searchable voice picker supporting instant voice preview and refresh.\n- **Cleaner Settings Interface**: Removed obsolete legacy effects/performance options and duplicate theme switcher buttons from Appearance settings.",
+    "vi": "### Tính năng mới\n- **Cài đặt 1-click thư viện & công cụ hệ thống ngay trong Cài đặt**: Bổ sung nút **Cài đặt** / **Cài lại** trực tiếp kèm thanh tiến trình tải, nút **Hủy** và nút **Cài mục bắt buộc thiếu** cho các công cụ hệ thống (FFmpeg, uv, yt-dlp, trình duyệt Chrome/Edge, Blender) cùng các tiện ích AI tùy chọn (Real-ESRGAN, RIFE, ACE-Step 1.5, Kimodo), tự động nhận diện ngay sau khi cài mà không cần tìm trang tải thủ công hay khởi động lại ứng dụng.\n- **Chọn hàng loạt & xóa nhiều tác vụ ở Hàng đợi**: Hỗ trợ chọn nhiều tác vụ bằng checkbox, chọn tất cả, chọn theo dải bằng `Shift + Click`, lọc nhanh các tác vụ đã xong hoặc bị lỗi và xóa đồng loạt kèm tùy chọn dọn sạch thư mục tệp tải về trên ổ đĩa.\n\n### Sửa lỗi & Cải thiện\n- **Chọn giọng đọc mặc định có tìm kiếm trong Cài đặt**: Nâng cấp mục giọng mặc định ở phần Phát lại & Mặc định sang danh sách thả xuống hỗ trợ tìm kiếm nhanh, nghe thử giọng trực tiếp và làm mới danh sách.\n- **Làm gọn giao diện Cài đặt**: Gỡ bỏ các tùy chọn hiệu ứng/hiệu năng cũ không còn sử dụng và nút đổi chủ đề Sáng/Tối bị trùng lặp trong mục Giao diện."
+  }
+}
