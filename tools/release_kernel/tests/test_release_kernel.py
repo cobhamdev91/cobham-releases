@@ -215,6 +215,21 @@ class ReleaseKernelTest(unittest.TestCase):
             self.assertEqual(payload["client_payload"]["app_id"], "sample-app")
             self.assertEqual(payload["client_payload"]["release"]["release_notes"]["vi"], "- Tính năng A")
 
+    def test_parse_cargo_bin_name_supports_package_and_explicit_bin(self) -> None:
+        from release_kernel.builders import _parse_cargo_bin_name
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg_toml = Path(tmp) / "Cargo.toml"
+            pkg_toml.write_text('[package]\nname = "cvt-renderer"\nversion = "0.9.1"\n', encoding="utf-8")
+            self.assertEqual(_parse_cargo_bin_name(pkg_toml), "cvt-renderer")
+
+            bin_toml = Path(tmp) / "CargoBin.toml"
+            bin_toml.write_text(
+                '[package]\nname = "my-crate"\n\n[[bin]]\nname = "custom-bin"\npath = "src/main.rs"\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(_parse_cargo_bin_name(bin_toml), "custom-bin")
+
 
 if __name__ == "__main__":
     unittest.main()

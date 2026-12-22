@@ -773,6 +773,32 @@ jobs:
               comp_str = str(comp).strip()
               if not comp_str:
                   continue
+              comp_path = Path(comp_str).resolve()
+              cargo_toml = comp_path / "Cargo.toml"
+              if cargo_toml.is_file():
+                  import tomllib
+                  cargo_data = tomllib.loads(cargo_toml.read_text(encoding="utf-8"))
+                  bins = cargo_data.get("bin") or []
+                  bin_stem = (bins[0].get("name") if bins and isinstance(bins[0], dict) else None) or (cargo_data.get("package") or {}).get("name") or comp_path.name
+                  bin_name = f"{bin_stem}.exe" if target_goos == "windows" else str(bin_stem)
+                  rust_tmp = stage.parent / f"rust-target-{bin_stem}"
+                  subprocess.run(
+                      ["cargo", "build", "--release", "--manifest-path", str(cargo_toml), "--target-dir", str(rust_tmp)],
+                      check=True,
+                  )
+                  built_bin = rust_tmp / "release" / bin_name
+                  out_bin = companion_dir / bin_name
+                  out_bin.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(built_bin, out_bin)
+                  if target_goos != "windows":
+                      out_bin.chmod(0o755)
+                  if target_goos == "darwin":
+                      root_copy = stage / str(bin_stem)
+                      if not root_copy.exists():
+                          shutil.copy2(out_bin, root_copy)
+                          root_copy.chmod(0o755)
+                  shutil.rmtree(rust_tmp, ignore_errors=True)
+                  continue
               name = Path(comp_str).name
               if target_goos == "windows" and not name.lower().endswith(".exe"):
                   name += ".exe"

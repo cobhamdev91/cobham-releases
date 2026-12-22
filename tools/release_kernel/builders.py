@@ -8,6 +8,7 @@ import plistlib
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 from .manifest import AppReleaseConfig
@@ -268,6 +269,121 @@ def _build_wails_main(
             shutil.rmtree(build_bin_dir, ignore_errors=True)
 
 
+def _parse_cargo_bin_name(cargo_toml: Path) -> str:
+    """Extract the primary binary name from a Rust crate's Cargo.toml."""
+    raw = cargo_toml.read_text(encoding="utf-8")
+    try:
+        import tomllib  # Python 3.11+
+
+        data = tomllib.loads(raw)
+        bins = data.get("bin")
+        if isinstance(bins, list) and bins and isinstance(bins[0], dict):
+            name = str(bins[0].get("name") or "").strip()
+            if name:
+                return name
+        pkg = data.get("package")
+        if isinstance(pkg, dict):
+            name = str(pkg.get("name") or "").strip()
+            if name:
+                return name
+    except Exception:
+        pass
+    match = re.search(r'(?m)^\s*name\s*=\s*"([^"]+)"', raw)
+    if match:
+        return match.group(1).strip()
+    return cargo_toml.parent.name
+
+
+def _rust_target_triple(goos: str, goarch: str) -> str:
+    mapping = {
+        ("windows", "amd64"): "x86_64-pc-windows-gnu",
+        ("linux", "amd64"): "x86_64-unknown-linux-gnu",
+        ("darwin", "arm64"): "aarch64-apple-darwin",
+        ("darwin", "amd64"): "x86_64-apple-darwin",
+    }
+    return mapping.get((goos, goarch), "")
+
+
+def _select_windows_rust_toolchain() -> str:
+    """Prefer installed GNU toolchain on Windows when MSVC link.exe is unavailable."""
+    if shutil.which("link"):
+        return ""
+    if not shutil.which("rustup"):
+        return ""
+    res = subprocess.run(
+        ["rustup", "toolchain", "list"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if res.returncode != 0:
+        return ""
+    for line in res.stdout.splitlines():
+        name = line.strip().split()[0] if line.strip() else ""
+        if name == "stable-x86_64-pc-windows-gnu":
+            return name
+    for line in res.stdout.splitlines():
+        name = line.strip().split()[0] if line.strip() else ""
+        if "x86_64-pc-windows-gnu" in name:
+            return name
+    return ""
+
+
+def _build_rust_companion(
+    config: AppReleaseConfig,
+    target: TargetSpec,
+    stage_dir: Path,
+    companion_dir: Path,
+    comp_dir: Path,
+) -> None:
+    """Compile a Rust crate declared in companion_binaries into companion_dir."""
+    cargo_toml = comp_dir / "Cargo.toml"
+    bin_stem = _parse_cargo_bin_name(cargo_toml)
+    bin_name = f"{bin_stem}.exe" if target.goos == "windows" else bin_stem
+
+    host_os = normalize_host_os()
+    cmd = ["cargo"]
+    cross_triple = ""
+
+    if host_os == "windows" and target.goos == "windows":
+        gnu_tc = _select_windows_rust_toolchain()
+        if gnu_tc:
+            cmd.append(f"+{gnu_tc}")
+    elif (host_os == "linux" and target.goos != "linux") or (
+        host_os == "macos" and target.goos != "darwin"
+    ) or (host_os == "windows" and target.goos != "windows"):
+        cross_triple = _rust_target_triple(target.goos, target.goarch)
+        if not cross_triple:
+            raise RuntimeError(
+                f"unsupported Rust cross-compilation from {host_os} to {target.goos}/{target.goarch}"
+            )
+
+    with tempfile.TemporaryDirectory(prefix=f"cobham-rust-{bin_stem}-") as rust_target_tmp:
+        cmd.extend(["build", "--release", "--manifest-path", str(cargo_toml), "--target-dir", rust_target_tmp])
+        if cross_triple:
+            cmd.extend(["--target", cross_triple])
+        _run_cmd(cmd, cwd=config.app_dir)
+
+        built_bin = (
+            Path(rust_target_tmp) / cross_triple / "release" / bin_name
+            if cross_triple
+            else Path(rust_target_tmp) / "release" / bin_name
+        )
+        if not built_bin.is_file():
+            raise RuntimeError(f"Rust companion build succeeded but binary not found: {built_bin}")
+
+        out_bin = companion_dir / bin_name
+        out_bin.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(built_bin, out_bin)
+        if target.goos != "windows":
+            out_bin.chmod(0o755)
+        if target.goos == "darwin":
+            root_copy = stage_dir / bin_stem
+            if not root_copy.exists():
+                shutil.copy2(out_bin, root_copy)
+                root_copy.chmod(0o755)
+
+
 def _build_companions(
     config: AppReleaseConfig,
     target: TargetSpec,
@@ -287,6 +403,10 @@ def _build_companions(
     for comp in config.manifest.get("companion_binaries") or []:
         comp_str = str(comp).strip()
         if not comp_str:
+            continue
+        comp_path = (config.app_dir / comp_str).resolve()
+        if (comp_path / "Cargo.toml").is_file():
+            _build_rust_companion(config, target, stage_dir, companion_dir, comp_path)
             continue
         name = Path(comp_str).name
         if target.goos == "windows" and not name.lower().endswith(".exe"):
