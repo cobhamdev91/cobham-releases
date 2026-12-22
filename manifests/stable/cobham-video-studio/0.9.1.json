@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "c0483ab764d1beef7841e9d2244c822f1d3234fb2f2f2386b3faffd09cc3b27a",
+      "size_bytes": 15025582,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.9.1/cobham-video-studio-0.9.1-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp",
+      "./renderer"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.9.1",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-22T17:55:12Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Bundled Local Video Renderer (cvt-renderer) Inside Release Packages**: Fixed an issue where freshly installed or self-updated releases reported a missing local video renderer; the renderer binary is now built and packaged directly alongside the main application executable for out-of-the-box export support.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Đóng gói sẵn bộ kết xuất video cục bộ (cvt-renderer) trong gói phát hành**: Khắc phục lỗi ứng dụng báo thiếu trình kết xuất video khi cài mới hoặc tự động cập nhật bản phát hành; trình kết xuất được biên dịch và đi kèm trực tiếp ngay cạnh tệp thực thi ứng dụng để sẵn sàng xuất phim ngay khi mở."
+  }
+}
