@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "820a03be84fc138ef322ea72908342b13d9e47941f7547c1c28ec0adfe15854e",
+      "size_bytes": 15047390,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.9.2/cobham-video-studio-0.9.2-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp",
+      "./renderer"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.9.2",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-22T18:06:32Z",
+  "release_notes": {
+    "en": "### Added\n- **Faster HTML/3D Scene Rendering & Real Shutter Motion Blur**: Upgraded the built-in web scene renderer with hardware-accelerated H.264 encoding, automatic GPU transform compositing with crisp-text guards, parallel multi-tab segment rendering for longer clips, and optional shutter-angle motion blur—all built in with zero extra runtime dependencies.\n\n### Fixed & Improved\n- **Fixed Voice Inspector Right-Panel List Height**: Removed the fixed height cap on the Voice tab's right-side voice selector so the search bar and filters stay pinned at the top while the voice list expands smoothly to fill the full panel height on every screen size.\n- Improved frame timing consistency and per-frame capture latency for animated scenes.",
+    "vi": "### Tính năng mới\n- **Tăng tốc kết xuất cảnh HTML/3D và hỗ trợ Motion Blur màn trập thật**: Nâng cấp trình kết xuất cảnh web sang mã hóa H.264 bằng GPU phần cứng, tự động tối ưu lớp đồ họa khi có chuyển động, hỗ trợ chia đoạn chạy song song nhiều luồng cho clip dài và tùy chọn hiệu ứng nhòe chuyển động theo góc màn trập (Motion Blur) giúp cảnh giải thích và 3D mượt mà hơn mà không cần cài thêm phần mềm bên thứ ba.\n\n### Sửa lỗi & Cải thiện\n- **Khắc phục chiều cao danh sách giọng nói ở bảng phải trang Giọng nói**: Gỡ giới hạn chiều cao cố định của danh sách chọn giọng, ghim gọn ô tìm kiếm và bộ lọc ở phía trên để danh sách giọng nói co giãn kín toàn bộ chiều cao cửa sổ ở mọi kích thước màn hình.\n- Cải thiện độ ổn định đồng bộ khung hình và tốc độ chuyển khung khi kết xuất các cảnh động."
+  }
+}
