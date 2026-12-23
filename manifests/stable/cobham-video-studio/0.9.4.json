@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "9ac70217d15acc5571197af4d749b46ff908d02317062de1886e2c3f9b9d5f29",
+      "size_bytes": 15099739,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.9.4/cobham-video-studio-0.9.4-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp",
+      "./renderer"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.9.4",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-23T06:06:38Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Fixed Settings Sidebar Shift When Jumping to Sections**: Resolved an issue where clicking lower sections such as **MCP Server** pulled both the left navigation sidebar and the main content area downward together.\n- **Independent Sidebar and Main Content Scrolling**: Isolated the primary sidebar, secondary navigation sidebar, and main Settings content into independent scroll containers with automatic active-section tracking as you scroll.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Khắc phục lỗi kéo trượt thanh bên khi chuyển mục trong Cài đặt**: Sửa lỗi bấm vào các mục cuối trang như **MCP Server** làm trượt cả thanh điều hướng bên trái lẫn phần nội dung chính xuống cùng lúc.\n- **Tách riêng vùng cuộn thanh bên và nội dung chính**: Thanh bên trái và khung nội dung chính nay cuộn hoàn toàn độc lập với nhau, đồng thời tự động đánh dấu đúng mục đang xem ở thanh bên khi bạn cuộn trong trang Cài đặt."
+  }
+}
