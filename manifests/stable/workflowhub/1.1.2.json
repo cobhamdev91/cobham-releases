@@ -1,0 +1,64 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "9c2f2a6a87a111fc4114ad6febaba8e71f2cb1ddac2a64185a4a8c9d2787af40",
+      "size_bytes": 22651519,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/workflowhub-v1.1.2/workflowhub-1.1.2-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2200,
+        "description": {
+          "en": "Installs LanceDB, Docling, and Sentence-Transformers for semantic Hybrid RAG search and Knowledge Graph extraction.",
+          "vi": "Cài đặt LanceDB, Docling và Sentence-Transformers để bật tìm kiếm ngữ nghĩa Hybrid RAG và trích xuất Đồ thị tri thức."
+        },
+        "id": "ai-rag",
+        "title": {
+          "en": "AI RAG & Document Parsing Pack (LanceDB + Docling)",
+          "vi": "Gói AI RAG & Phân tích tài liệu (LanceDB + Docling)"
+        },
+        "uv_extra": "ml"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "wfh",
+        "target": "wfh"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/wfh-daemon",
+      "./cmd/wfh"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "workflowhub-v3",
+      "windows-amd64": "workflowhub-v3.exe"
+    },
+    "env": {
+      "WFH_HOME": "${COBHAM_DATA_DIR}"
+    },
+    "icon": "apps/desktop/assets/appicon.png",
+    "id": "workflowhub",
+    "name": "Cobham Workflowhub",
+    "python": {
+      "project_dir": "python/ai_worker",
+      "required": false,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "summary": {
+      "en": "Local-first AI workspace & knowledge control plane (Desktop + TUI + MCP + AI RAG)",
+      "vi": "Trạm điều phối không gian làm việc & trí thức cục bộ (Desktop + TUI + MCP + AI RAG)"
+    },
+    "version": "1.1.2",
+    "wm_class": "workflowhub-v3"
+  },
+  "published_at": "2026-12-23T17:56:05Z",
+  "release_notes": {
+    "en": "### Fixed & Improved\n- **Automatic Upgrade of Legacy `Project Full Sync` Workflows Across Existing Projects:**\n  - Added database migration `028` to automatically detect project-scoped `project-full-sync` workflows cloned prior to `v1.1.1` (using the legacy 3-branch DAG), provision or reuse the project's `GitHub Sync Metadata` (`builtin:github_sync_metadata`) sub-workflow, and wire `sync_metadata` as the 4th parallel branch before `Rebuild Knowledge Graph`.\n  - Preserves all user-customized `project-full-sync` DAGs untouched while ensuring existing projects automatically synchronize GitHub `tech_stack` and fallback descriptions on their next `Project Full Sync` run.",
+    "vi": "### Sửa lỗi & Cải thiện\n- **Tự động nâng cấp quy trình `Project Full Sync` cho toàn bộ dự án đã tạo trước `v1.1.1`:**\n  - Bổ sung bước di trú cơ sở dữ liệu `028` tự động phát hiện các quy trình `project-full-sync` cấp dự án đang dùng cấu trúc 3 nhánh cũ (`Sync Repo Docs`, `GitHub Pull PRs`, `GitHub Pull Issues` → `Rebuild Knowledge Graph`), tự tạo (hoặc tái sử dụng) bước con `GitHub Sync Metadata` (`builtin:github_sync_metadata`) và nối vào nhánh chạy song song thứ 4 trước bước dựng lại Đồ thị tri thức.\n  - Bảo toàn nguyên vẹn mọi quy trình `project-full-sync` đã được người dùng tùy biến thủ công và đảm bảo `tech_stack` của các dự án hiện có tự động được đồng bộ ngay khi chạy lại `Project Full Sync`."
+  }
+}
