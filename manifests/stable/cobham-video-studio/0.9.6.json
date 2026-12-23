@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "484c27d4438743a56c745dff852bb2a1a0815a87e7147cf8330e2b2369a4c6cc",
+      "size_bytes": 15248454,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.9.6/cobham-video-studio-0.9.6-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp",
+      "./renderer"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.9.6",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-23T14:07:24Z",
+  "release_notes": {
+    "en": "### Added\n- **Configurable Root Data Directory & Non-Destructive Migration in Settings**: Move downloaded videos, translations, cloned voices, AI model caches, and 1-click runtime tools to any drive directly from **Settings → Storage & Data Directory**, with safe non-destructive migration and a 1-click restart button.\n- **Shared Persistent AI Python Environment Across App Updates**: Stores the managed AI Python environment inside the root Data Directory so upgrading to newer app releases reuses existing dependencies immediately without re-syncing.\n- **Live Voice Catalog & Gender-Aware Auto Multi-Voice Casting**: Queries the live voices available on the running VieNeu-TTS v3 model for multi-character dubbing, assigns male/female voices automatically from scene character context, and normalizes compound speaker labels into a clean frequency-sorted Voice Cast list.\n\n### Fixed & Improved\n- **Fixed Voice-Not-Found Errors in Multi-Voice Dubbing & Cue Audition**: Removed remaining legacy voice fallbacks that failed on VieNeu-TTS v3 during multi-voice synthesis and single-cue auditioning.\n- **Fixed Sticky Cold-Boot Worker Error Banner**: Automatically clears startup error notices once the AI worker becomes healthy and voices finish loading.\n- **Fixed Repeat Navigation in Media & Preview Volume Restoration**: Clicking **Dub Now** or **Import Series** reliably navigates on every subsequent use, and video preview volume now restores automatically as soon as cue audition playback finishes.\n- **UI & Workflow Polish**: Prevented **Studio (MCP)** label truncation in the primary sidebar, corrected the Opening Title Overlay description, localized 2D/3D template parameter labels, hardened the **Compile Full Series** action, and isolated the MCP allowed-folder picker from audio export settings.",
+    "vi": "### Tính năng mới\n- **Tùy chỉnh Thư mục Dữ liệu Gốc trong Cài đặt & Di chuyển Dữ liệu An toàn**: Cho phép chuyển toàn bộ kho phim tải về, bản dịch, giọng nhân bản, mô hình AI và công cụ cài 1-click sang ổ đĩa khác ngay trong mục **Cài đặt → Lưu file & Thư mục Dữ liệu**, kèm tùy chọn sao chép dữ liệu hiện có không phá huỷ và nút khởi động lại nhanh.\n- **Dùng chung Môi trường AI Python qua Mọi Bản Cập nhật**: Lưu môi trường thực thi AI trực tiếp trong Thư mục Dữ liệu Gốc độc lập với thư mục cài ứng dụng, giúp mỗi lần nâng cấp phiên bản mới khởi động nhanh hơn và không phải tải lại thư viện.\n- **Tự động Chia Đa Giọng Theo Giới Tính Nhân Vật & Danh Mục Giọng Thực Tế**: Khi bật chế độ đa giọng, hệ thống tự truy vấn danh sách giọng đang có trên mô hình VieNeu-TTS v3 và phân bổ giọng nam/nữ hợp lý theo bối cảnh nhân vật, đồng thời gom gọn nhân vật ghép trong bảng Phân vai theo tần suất xuất hiện.\n\n### Sửa lỗi & Cải thiện\n- **Khắc phục triệt để lỗi thiếu giọng khi chạy đa giọng & nghe thử câu thoại**: Loại bỏ hoàn toàn các mã giọng cũ không còn tồn tại trên VieNeu-TTS v3 khi lồng tiếng nhiều nhân vật hoặc bấm nghe thử từng dòng thoại.\n- **Sửa lỗi dính thông báo đỏ AI Worker khi mới mở ứng dụng**: Tự động ẩn cảnh báo khởi động ngay khi mô hình AI tải xong thay vì giữ nguyên trên đầu trang.\n- **Khắc phục lỗi điều hướng lần thứ hai ở trang Media & âm lượng nghe thử**: Đảm bảo bấm **Dịch ngay** hoặc **Nhập Series** luôn mở đúng trang biên tập/hàng đợi ở mọi lần thao tác, và tự khôi phục âm lượng video xem trước ngay sau khi nghe thử một dòng thoại kết thúc.\n- **Hoàn thiện giao diện & trải nghiệm**: Chống cắt chữ nhãn **Studio (MCP)** trên thanh bên, sửa mô tả cho mục **Thẻ tiêu đề mở đầu**, Việt hoá nhãn tham số trong **Thư viện Template 2D/3D**, hoàn thiện nút **Ghép Trọn Bộ Series**, và tách riêng bộ chọn thư mục cho máy chủ MCP để không ảnh hưởng thư mục lưu âm thanh."
+  }
+}
