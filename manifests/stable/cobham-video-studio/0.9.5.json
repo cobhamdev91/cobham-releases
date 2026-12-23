@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "windows-amd64": {
+      "archive_type": "tar.zst",
+      "sha256": "0a34a7f6ab85b44291187aa5f72d9635b8ee4faa7794f21fd378839e8091a6b1",
+      "size_bytes": 15227179,
+      "url": "https://github.com/cobhamdev91/cobham-releases/releases/download/cobham-video-studio-v0.9.5/cobham-video-studio-0.9.5-windows-amd64.tar.zst"
+    }
+  },
+  "manifest": {
+    "addons": [
+      {
+        "approx_size_mb": 2500,
+        "auto_recommend": "nvidia_gpu",
+        "description": {
+          "en": "Installs PyTorch & CUDA runtime dependencies for NVIDIA GPU voice synthesis acceleration.",
+          "vi": "Cài đặt PyTorch & CUDA cho VieNeu-TTS để chạy các mô hình giọng nói GPU nhanh hơn CPU."
+        },
+        "id": "gpu-cuda",
+        "platforms": [
+          "windows-amd64",
+          "linux-amd64-webkit41"
+        ],
+        "title": {
+          "en": "NVIDIA GPU Acceleration (PyTorch/CUDA)",
+          "vi": "Tăng tốc GPU NVIDIA (PyTorch/CUDA)"
+        },
+        "uv_group": "gpu"
+      }
+    ],
+    "cli_shims": [
+      {
+        "name": "cvs-mcp",
+        "target": "cvs-mcp"
+      }
+    ],
+    "companion_binaries": [
+      "./cmd/cvs-mcp",
+      "./renderer"
+    ],
+    "entrypoints": {
+      "linux-amd64-webkit41": "cobham-video-studio",
+      "windows-amd64": "cobham-video-studio.exe"
+    },
+    "icon": "build/appicon.png",
+    "id": "cobham-video-studio",
+    "name": "Cobham Video Studio",
+    "python": {
+      "project_dir": "pyworker",
+      "required": true,
+      "version": "3.12"
+    },
+    "schema_version": 1,
+    "sidecars": [
+      "ffmpeg",
+      "yt-dlp"
+    ],
+    "summary": {
+      "en": "Local-first AI Video & Voice Production Studio (Storyboard, 4-Track Timeline, VieNeu-TTS & MCP)",
+      "vi": "Phòng thu sản xuất Video & Giọng nói AI cục bộ (Storyboard, Timeline 4-Track, VieNeu-TTS & MCP)"
+    },
+    "version": "0.9.5",
+    "wm_class": "cobham-video-studio"
+  },
+  "published_at": "2026-12-23T07:06:25Z",
+  "release_notes": {
+    "en": "### Added\n- **Transcript & Translation Export/Import + AI Agent Handover Bundle**: Added an **Export / Import** menu directly on the Dub & Sub Editor toolbar supporting source exports (`.srt`, `.txt`, `.json`), Vietnamese/bilingual/styled ASS exports, self-contained **Agent Handover Bundles** with automatic 3×3 video keyframe contact sheets, and external `.json`/`.srt` translation import with 1-click Undo.\n- **Centralized AI Model & Local CLI Agent Profiles in Settings**: Manage API providers (Gemini, Claude, DeepSeek, OpenAI/OpenRouter, Ollama live model discovery) and locally installed CLI agents (`claude`, `codex`, `gemini` CLI) with local secret storage and live connection testing shared across every episode.\n- **Visual Scene & Character Context Analysis + 3-Role Multi-Agent Translation Pipeline**: Assign dedicated models or agents to **Scene Analyzer (Vision)** (extracting genre, characters, pronoun matrix, and scene beats), **Dialogue Translator** (grounded in visual scene context), and **Selective QC Reviewer** (automatically repairing untranslated characters, missing glossary terms, and speaking-time overflows).\n\n### Fixed & Improved\n- **Fixed Horizontal Shift When Opening Compact Voice Dropdowns**: Upgraded searchable voice dropdowns to viewport-clamped floating popovers with automatic edge alignment and upward flipping so opening per-line voice pickers never shifts the subtitle list horizontally.\n- **Deduplicated Stage Controls & Completed GPU Export Tab**: Removed redundant stage switches from the Pipeline tab and populated the GPU Export tab with input media specs, output resolution & FPS presets, active mix badges, 1-click MP4 export, and output/source folder shortcuts.",
+    "vi": "### Tính năng mới\n- **Xuất & Nhập file tách chữ, bản dịch và Gói bàn giao AI Agent**: Thêm menu **Xuất / Nhập** ngay trên thanh công cụ biên tập Lồng tiếng, hỗ trợ xuất tách chữ gốc (`.srt`, `.txt`, `.json`), xuất phụ đề tiếng Việt/song ngữ/ASS, xuất **Gói bàn giao Agent** kèm lưới ảnh cảnh phim 3×3 trích tự động từ video, và nhập lại bản dịch `.json`/`.srt` với khả năng Hoàn tác (Undo) 1 bấm.\n- **Quản lý tập trung Mô hình AI & CLI Agents trong Cài đặt**: Lưu cục bộ cấu hình API (Gemini, Claude, DeepSeek, OpenAI/OpenRouter, Ollama tự quét model trên máy) và tự động nhận diện CLI Agents đã cài (`claude`, `codex`, `gemini` CLI) kèm nút **Kiểm tra kết nối** để dùng chung cho mọi video mà không cần nhập lại API Key từng tập.\n- **Phân tích cảnh phim & nhân vật bằng Vision + Pipeline dịch Multi-Agent 3 vai trò**: Hỗ trợ phân vai riêng cho **Agent Phân tích cảnh phim (Vision)** (nhận diện thể loại, nhân vật, ma trận xưng hô, bối cảnh từng phân đoạn), **Agent Dịch thoại chính** bám sát ngữ cảnh cảnh phim và **Agent Soát lỗi QC** tự lọc viết lại các dòng sót chữ gốc, lệch thuật ngữ hoặc đọc quá dài so với khung thời gian.\n\n### Sửa lỗi & Cải thiện\n- **Khắc phục lệch khung danh sách thoại khi mở dropdown chọn giọng**: Chuyển menu chọn giọng sang cửa sổ nổi tự căn mép theo khung nhìn và tự lật lên khi sát đáy, ngăn danh sách thoại bị trượt ngang hoặc che khuất nội dung.\n- **Dọn lặp & hoàn thiện tab Xuất GPU trong biên tập Lồng tiếng**: Gỡ bỏ khối công tắc chọn bước bị lặp ở tab Pipeline và bổ sung đầy đủ thông số video đầu vào, tùy chọn độ phân giải & tốc độ khung hình (FPS), nút xuất MP4 nhanh và lối mở thư mục tệp ngay trong tab Xuất GPU."
+  }
+}
